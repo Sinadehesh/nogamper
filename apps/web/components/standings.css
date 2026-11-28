@@ -1,0 +1,271 @@
+/* ---------------------------------------------------------------------------
+   The player ranking: <Standings /> on public pages and the signed-in
+   ranking view share this table (components/StandingsTable.tsx).
+
+   In the `components` layer, after the kit and before Tailwind's utilities.
+   The order is stated again because a page's own stylesheet can reach the
+   browser before globals.css in development.
+
+   Colour is ink at three strengths and hairlines. The bar is neutral: the
+   accent means Yes on this site, and a ranking is not a yes. The top three
+   are a tint and a larger rank, nothing else.
+   -------------------------------------------------------------------------- */
+
+@layer theme, base, kit, components, utilities;
+
+@layer components {
+  .st {
+    display: grid;
+    gap: var(--s-4);
+    max-width: 56rem;
+  }
+
+  .st-head {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .st-panel {
+    display: grid;
+    gap: var(--s-3);
+    padding-inline: var(--dp-panel-pad, var(--s-5));
+  }
+
+  .st-count {
+    font-size: var(--t-small);
+    color: var(--muted);
+  }
+
+  .st-wrap {
+    overflow-x: auto;
+    border-radius: var(--r-md);
+  }
+
+  .st-wrap:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .st-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--t-small);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .st-table caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .st-table thead th {
+    padding: 0 var(--s-3) var(--s-3);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .st-table :is(td, tbody th) {
+    padding: var(--s-3);
+    border-top: 1px solid var(--line);
+    vertical-align: middle;
+    text-align: left;
+    font-weight: 400;
+  }
+
+  .st-table tbody th.st-own__head {
+    padding: var(--s-5) var(--s-3) var(--s-2);
+    border-top: 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .st-rank {
+    width: 3.25rem;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .st-num {
+    width: 5rem;
+    text-align: right !important;
+  }
+
+  .st-table thead .st-num {
+    text-align: right;
+  }
+
+  .st-label {
+    display: inline-flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 var(--s-2);
+  }
+
+  .st-initial {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .st-code {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+
+  .st-code::before {
+    content: "· ";
+  }
+
+  .st-you {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 8px;
+    border: 1px solid color-mix(in oklab, var(--ink) 50%, transparent);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .st-net {
+    width: 38%;
+    min-width: 7.5rem;
+    text-align: right;
+  }
+
+  .st-table tbody .st-net {
+    text-align: right;
+  }
+
+  .st-net__fig {
+    display: block;
+    color: var(--ink);
+  }
+
+  /* Net points against the leader's. A track the full width of the cell, a
+     fill from the left. Hidden from assistive technology: the figure above
+     it says the same. */
+  .st-bar {
+    display: block;
+    height: 6px;
+    margin-top: 6px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--ink) 10%, transparent);
+    overflow: hidden;
+  }
+
+  .st-bar > span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--ink) 45%, transparent);
+  }
+
+  /* The top three: a tint, a larger rank, a stronger bar. No medals. */
+  .st-table tr[data-top] > :is(td, th) {
+    background: color-mix(in oklab, var(--ink) 5%, transparent);
+  }
+
+  .st-table tr[data-top] .st-rank {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .st-table tr[data-top] .st-bar > span {
+    background: color-mix(in oklab, var(--ink) 78%, transparent);
+  }
+
+  .st-table tr[data-top] > :first-child {
+    border-top-left-radius: var(--r-md);
+    border-bottom-left-radius: var(--r-md);
+  }
+
+  .st-table tr[data-top] > :last-child {
+    border-top-right-radius: var(--r-md);
+    border-bottom-right-radius: var(--r-md);
+  }
+
+  /* The reader's own row: the accent edge the signed-in tables already use. */
+  .st-table tr[data-me] > :is(td, th) {
+    background: color-mix(in oklab, var(--accent) 9%, transparent);
+  }
+
+  .st-table tr[data-me] > :first-child {
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+
+  .st-of {
+    display: none;
+  }
+
+  .st-label {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 639px) {
+    .st-table thead th {
+      padding-inline: var(--s-2);
+      white-space: normal;
+      vertical-align: bottom;
+    }
+    .st-table :is(td, tbody th) {
+      padding-inline: var(--s-2);
+    }
+    .st-rank {
+      width: 2.5rem;
+    }
+    .st-num {
+      width: 3.25rem;
+    }
+    .st-net {
+      width: auto;
+      min-width: 5.5rem;
+    }
+  }
+
+  @media (max-width: 399px) {
+    .st-table {
+      font-size: 13px;
+    }
+    .st-table thead th,
+    .st-table :is(td, tbody th) {
+      padding-inline: 4px;
+    }
+    .st-rank {
+      width: 2rem;
+    }
+    .st-settled {
+      display: none;
+    }
+    .st-of {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .st-num {
+      width: 3rem;
+    }
+    .st-net {
+      min-width: 4.75rem;
+    }
+    tr[data-top] .st-rank {
+      font-size: 1.05rem;
+    }
+    .st-label {
+      gap: 0 4px;
+    }
+  }
+}

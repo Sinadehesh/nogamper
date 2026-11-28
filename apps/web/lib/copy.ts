@@ -109,7 +109,7 @@ export const t = {
   fieldEmailMissing: "Enter your email.",
   fieldPasswordMissing: "Enter your password.",
   fieldPasswordChoose: "Choose a password.",
-  fieldDisplayNameHint: "2 to 24 characters. Only its first letter is shown on the leaderboard.",
+  fieldDisplayNameHint: "2 to 24 characters. Only its first letter, with a short code, is shown in the ranking.",
   noResetNote:
     "There is no password reset yet, because nothing here sends email. Keep your password " +
     "somewhere safe.",
@@ -210,7 +210,7 @@ export const t = {
   tabMarketsName: "Questions to forecast",
   tabHistory: "Your forecasts",
   tabHistoryShort: "Forecasts",
-  tabLeaderboard: "Leaderboard",
+  tabLeaderboard: "Ranking",
   tabSafer: "Safer play",
   tabAccount: "Account",
   // The questions view's line, in two sentences: a phone shows the second.
@@ -358,27 +358,65 @@ export const t = {
   insuredNote: "A miss within the cover this slip carried. Your stake was returned.",
   resolvedAs: (answer: string) => `Answer: ${answer}`,
 
-  // ----- leaderboard --------------------------------------------------------
-  leaderboardTitle: (season: string) => `${season} leaderboard`,
-  leaderboardEnds: (when: string) => `This season ends ${when}.`,
+  // ----- player ranking -------------------------------------------------------
+  leaderboardTitle: (season: string) => `Player ranking, ${season}`,
+  leaderboardEnds: (when: string) => `The month closes on ${when}.`,
   leaderboardIntro:
-    "The score is your net points on forecasts settled this month, plus a share for your " +
+    "The score is your net points on predictions settled this month, plus a share for your " +
     "return on what you staked. There are no prizes.",
   leaderboardMinimum: (amount: string) =>
-    `Stake at least ${amount} points on settled forecasts to be ranked.`,
+    `Stake at least ${amount} points on settled predictions to be ranked.`,
   leaderboardEmpty:
-    "Nobody is ranked yet this season. Standings update every hour as forecasts settle.",
-  leaderboardYou: (rank: number) => `You are ranked ${rank} this season.`,
-  leaderboardUnranked: "You are not ranked yet this season.",
+    "Nobody is ranked yet this month. The count runs every hour as predictions settle.",
+  leaderboardYou: (rank: number) => `You are ranked ${rank} this month.`,
+  leaderboardUnranked: "You are not ranked yet this month.",
   leaderboardYourNet: (net: string, staked: string) =>
-    `Your net this season: ${net} points, on ${staked} staked.`,
+    `Your net this month: ${net} points, on ${staked} staked.`,
   leaderboardCaption: (season: string) =>
-    `${season}: rank, player, forecasts right of those settled, points staked and net points.`,
+    `Player ranking for ${season}: rank, player, predictions settled, predictions right and net points.`,
   colRank: "Rank",
   colPlayer: "Player",
   colRecord: "Right / settled",
   colStaked: "Staked",
   colNet: "Net points",
+  colSettled: "Settled",
+  colRight: "Right",
+  notRanked: "Not ranked",
+  rightOf: (settled: number) => `of ${settled}`,
+
+  standingsTitleBare: "Player ranking",
+  standingsLede: "The players who predicted best this month. Nobody is named.",
+  standingsRule: (minimum: string) =>
+    `Rank follows net points and return on points staked, from predictions settled this month, ` +
+    `and a player needs ${minimum} points staked to be ranked.`,
+  standingsCount: (ranked: number) =>
+    ranked === 1 ? "1 player is ranked this month." : `${ranked} players are ranked this month.`,
+  standingsPlayerHelp:
+    "A player is a first initial and a four-character code. The code changes every month, " +
+    "tells rows apart and names nobody.",
+  standingsEmpty: (minimum: string) =>
+    `Nobody is ranked yet this month. A player appears after predictions settle with ${minimum} ` +
+    "points staked on them. The table is counted every hour.",
+  standingsUnavailable:
+    "The ranking could not be read just now. Reload in a minute and it should be back.",
+  standingsBarNote: "The bar compares each player's net points with the leader's.",
+  standingsYourRow: "Your row",
+  standingsSeeRanking: "See the full ranking",
+  rankingYou: (place: string, ranked: number) =>
+    `You are ${place} of ${ranked} ranked players this month.`,
+  rankingNone: "You have no settled predictions this month yet.",
+  rankingProgress: (staked: string, minimum: string) =>
+    `${staked} of ${minimum} points staked on settled predictions`,
+  rankingProgressHelp: (minimum: string) =>
+    `A player is ranked once ${minimum} points have been staked on predictions that settled this month.`,
+  rankingMeaningTitle: "What the columns mean",
+  rankingMeaning: [
+    ["Rank", "Your place this month, by net points and return on points staked."],
+    ["Player", "A first initial and a code that changes every month. It names nobody."],
+    ["Settled", "Predictions that have a result this month."],
+    ["Right", "Of those, the ones that came true."],
+    ["Net points", "Points paid back minus points staked. The bar compares each player with the leader."],
+  ] as const,
 
   // ----- safer play ---------------------------------------------------------
   saferIntro:

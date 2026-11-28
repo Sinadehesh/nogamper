@@ -3,16 +3,18 @@
 import { useEffect, useState } from "react";
 
 import { usePlayer } from "@/components/PlayerProvider";
-import { Figure } from "@/components/viz/Figure";
+import { StandingsTable } from "@/components/StandingsTable";
 import { getLeaderboard } from "@/lib/api";
 import { errorMessage, t } from "@/lib/copy";
-import { dateTimeUtc, points, seasonName, signedPoints } from "@/lib/format";
+import { dateUtc, ordinal, points, seasonName, signedPoints } from "@/lib/format";
 import type { Leaderboard } from "@/lib/types";
 
 /**
- * The season's standings. Initials only, and no prizes: the table exists to
- * give being right something to show for itself, and nothing more. Net
- * points are ink either way; a loss is not drawn red, nor a gain green.
+ * The month's player ranking, with the reader's own row marked and always in
+ * view: inside the table when they are in the top rows, after it when they
+ * are not. No prizes, nothing to chase: the table exists to give being right
+ * something to show for itself. Net points are ink either way; a loss is not
+ * drawn red, nor a gain green.
  */
 export function LeaderboardPanel() {
   const { refresh } = usePlayer();
@@ -50,6 +52,12 @@ export function LeaderboardPanel() {
   }
 
   const season = seasonName(board.season);
+  const minimumMinor = board.min_volume_to_rank.minor;
+  const stakedMinor = board.my_total_staked.minor;
+  const ranked = board.my_rank !== null && board.my_rank !== undefined;
+  const inTable = board.rows.some((row) => row.is_me);
+  const ownRow = board.me && !inTable && board.me.rank !== null ? board.me : null;
+  const progress = minimumMinor > 0 ? Math.min(100, Math.round((stakedMinor / minimumMinor) * 100)) : 100;
 
   return (
     <section className="gm-feed" aria-labelledby="gm-board-title">
@@ -58,24 +66,38 @@ export function LeaderboardPanel() {
           <h2 id="gm-board-title" className="gm-h">
             {t.leaderboardTitle(season)}
           </h2>
-          <p className="gm-small">{t.leaderboardEnds(dateTimeUtc(board.ends_at))}</p>
+          <p className="gm-small">{t.leaderboardEnds(dateUtc(board.ends_at))}</p>
         </header>
 
-        {/* The threshold is only worth saying to somebody who has not met it. */}
-        <div className="gm-note gm-note--line">
-          <p>
-            {board.my_rank
-              ? t.leaderboardYou(board.my_rank)
-              : `${t.leaderboardUnranked} ${t.leaderboardMinimum(board.min_volume_to_rank.display)}`}
-          </p>
-          {board.my_total_staked.minor > 0 ? (
+        {/* Where the reader stands, in a sentence, then what is left to be ranked. */}
+        <div className="gm-note gm-note--line gm-standing">
+          {ranked && board.my_rank !== null ? (
+            <p className="gm-standing__line">
+              {t.rankingYou(ordinal(board.my_rank), board.ranked_players)}
+            </p>
+          ) : stakedMinor > 0 ? (
+            <>
+              <p className="gm-standing__line">{t.leaderboardUnranked}</p>
+              <div className="gm-progress">
+                <progress
+                  value={Math.min(stakedMinor, minimumMinor)}
+                  max={minimumMinor}
+                  aria-valuetext={`${progress}%`}
+                  aria-label={t.rankingProgress(points(stakedMinor), points(minimumMinor))}
+                />
+                <p className="gm-small">{t.rankingProgress(points(stakedMinor), points(minimumMinor))}</p>
+              </div>
+              <p className="gm-small">{t.rankingProgressHelp(points(minimumMinor))}</p>
+            </>
+          ) : (
+            <>
+              <p className="gm-standing__line">{t.rankingNone}</p>
+              <p className="gm-small">{t.rankingProgressHelp(points(minimumMinor))}</p>
+            </>
+          )}
+          {stakedMinor > 0 ? (
             <p className="gm-small mt-1">
-              <Figure
-                text={t.leaderboardYourNet(
-                  signedPoints(board.my_net_profit.minor),
-                  points(board.my_total_staked.minor),
-                )}
-              />
+              {t.leaderboardYourNet(signedPoints(board.my_net_profit.minor), points(stakedMinor))}
             </p>
           ) : null}
         </div>
@@ -83,53 +105,25 @@ export function LeaderboardPanel() {
         {board.rows.length === 0 ? (
           <p className="gm-empty">{t.leaderboardEmpty}</p>
         ) : (
-          <div className="gm-board">
-            <table>
-              <caption>{t.leaderboardCaption(season)}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{t.colRank}</th>
-                  <th scope="col">{t.colPlayer}</th>
-                  <th scope="col" className="num">
-                    {t.colRecord}
-                  </th>
-                  <th scope="col" className="num">
-                    {t.colStaked}
-                  </th>
-                  <th scope="col" className="num">
-                    {t.colNet}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {board.rows.map((row) => (
-                  <tr
-                    key={`${row.rank}-${row.player}-${row.total_staked.minor}`}
-                    data-me={row.is_me ? "" : undefined}
-                    aria-current={row.is_me ? "true" : undefined}
-                  >
-                    <td className="rank">{row.rank ?? "—"}</td>
-                    <td>
-                      <span className="inline-flex items-center gap-2">
-                        {row.player}
-                        {row.is_me ? <span className="gm-tag">{t.you}</span> : null}
-                      </span>
-                    </td>
-                    <td className="num">
-                      {row.slips_won} / {row.slips_settled}
-                    </td>
-                    <td className="num">
-                      <Figure text={points(row.total_staked.minor)} />
-                    </td>
-                    <td className="num">
-                      <Figure text={signedPoints(row.net_profit.minor)} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <StandingsTable
+            rows={board.rows}
+            ownRow={ownRow}
+            caption={t.leaderboardCaption(season)}
+            labelledBy="gm-board-title"
+          />
         )}
+
+        <div className="gm-meaning">
+          <h3 className="gm-h gm-h--sm">{t.rankingMeaningTitle}</h3>
+          <dl>
+            {t.rankingMeaning.map(([term, meaning]) => (
+              <div key={term}>
+                <dt>{term}</dt>
+                <dd>{meaning}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   );

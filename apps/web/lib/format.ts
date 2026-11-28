@@ -292,3 +292,11 @@ export function parsePoints(input: string): number {
   const whole = Number(digits.slice(0, 12));
   return Number.isFinite(whole) ? whole * MINOR_PER_POINT : 0;
 }
+
+/** A place as a word: "1st", "2nd", "3rd", "12th", "101st". */
+export function ordinal(place: number): string {
+  const lastTwo = place % 100;
+  const suffix =
+    lastTwo >= 11 && lastTwo <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" } as const)[place % 10 as 1 | 2 | 3] ?? "th";
+  return `${WHOLE.format(place)}${suffix}`;
+}

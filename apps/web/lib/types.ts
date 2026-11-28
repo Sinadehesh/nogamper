@@ -223,10 +223,22 @@ export type Leaderboard = {
   season: string;
   ends_at: string;
   min_volume_to_rank: Money;
+  ranked_players: number;
   rows: LeaderboardRow[];
+  /** The reader's own row, in or out of `rows`. */
+  me: LeaderboardRow | null;
   my_rank: number | null;
   my_net_profit: Money;
   my_total_staked: Money;
+};
+
+/** The same table for a reader who is not signed in (GET /v1/economy/standings). */
+export type Standings = {
+  season: string;
+  ends_at: string;
+  min_volume_to_rank: Money;
+  ranked_players: number;
+  rows: LeaderboardRow[];
 };
 
 export type CalibrationBucket = {

@@ -1570,97 +1570,82 @@
 
   /* ----- leaderboard ------------------------------------------------------------ */
 
-  .gm-board {
-    overflow-x: auto;
+  /* The ranking view: the table is the shared one (components/standings.css).
+     Here, only where the reader stands and what the columns mean. */
+  .gm-standing {
+    display: grid;
+    gap: var(--s-2);
   }
 
-  .gm-board table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: var(--t-small);
-  }
-
-  .gm-board caption {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-  }
-
-  .gm-board th {
-    padding: 0 var(--s-3) var(--s-3);
-    font-size: 13px;
+  .gm-standing__line {
+    font-size: var(--t-body);
     font-weight: 500;
-    text-align: left;
-    color: var(--gm-ink-2);
-    white-space: nowrap;
+    line-height: 1.4;
   }
 
-  .gm-board td {
-    padding: var(--s-3);
+  .gm-progress {
+    display: grid;
+    gap: 6px;
+  }
+
+  .gm-progress progress {
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border: 0;
+    border-radius: 999px;
+    overflow: hidden;
+    background: color-mix(in oklab, var(--ink) 12%, transparent);
+    color: color-mix(in oklab, var(--ink) 70%, transparent);
+  }
+
+  .gm-progress progress::-webkit-progress-bar {
+    background: color-mix(in oklab, var(--ink) 12%, transparent);
+  }
+
+  .gm-progress progress::-webkit-progress-value {
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--ink) 70%, transparent);
+  }
+
+  .gm-progress progress::-moz-progress-bar {
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--ink) 70%, transparent);
+  }
+
+  .gm-meaning {
+    display: grid;
+    gap: var(--s-3);
+    padding-top: var(--s-4);
     border-top: 1px solid var(--line);
-    vertical-align: middle;
-    white-space: nowrap;
   }
 
-  .gm-board :is(th, td):first-child {
-    padding-left: 0;
-    width: 3.5rem;
+  .gm-meaning dl {
+    display: grid;
+    gap: var(--s-2);
+    margin: 0;
   }
 
-  .gm-board :is(th, td):last-child {
-    padding-right: 0;
+  .gm-meaning dl > div {
+    display: grid;
+    gap: 2px var(--s-4);
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    font-size: var(--t-small);
+    line-height: 1.5;
   }
 
-  .gm-board .num {
-    text-align: right;
+  .gm-meaning dt {
+    font-weight: 500;
   }
 
-  .gm-board .rank {
-    font-family: var(--font-mono);
-    font-size: 13px;
+  .gm-meaning dd {
+    margin: 0;
     color: var(--gm-ink-2);
-  }
-
-  .gm-board tr[data-me] td {
-    background: color-mix(in oklab, var(--accent) 8%, transparent);
-  }
-
-  .gm-board tr[data-me] td:first-child {
-    box-shadow: inset 2px 0 0 var(--accent);
-    padding-left: var(--s-3);
-  }
-
-  .gm-board .rank,
-  .gm-board .num {
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* On a phone all five columns fit: tighter cells, the headings allowed a
-     second line, so nothing hides past the panel's edge. */
-  @media (max-width: 639px) {
-    .gm-board th {
-      white-space: normal;
-      vertical-align: bottom;
-    }
-    .gm-board :is(th, td) {
-      padding-inline: var(--s-2);
-    }
-    .gm-board :is(th, td):first-child {
-      width: 2.5rem;
-    }
   }
 
   @media (max-width: 399px) {
-    .gm-board table {
-      font-size: 13px;
-    }
-    .gm-board :is(th, td) {
-      padding-inline: 4px;
-    }
-    .gm-board :is(th, td):first-child {
-      width: 2rem;
+    .gm-meaning dl > div {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 

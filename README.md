@@ -337,6 +337,13 @@ image can be run twice, as an API and a separate worker, when there is traffic
 to justify it — every job takes a lease, so that is safe. The site is a Next.js
 app deployed from `apps/web`.
 
+### Keeping the back end awake
+
+- [`.github/workflows/keep-awake.yml`](.github/workflows/keep-awake.yml) asks the public site's `/api/awake` route every five minutes, and the route asks the back end's `/health/ready`. That is what stops Render's free server sleeping after fifteen quiet minutes. You can also run it by hand from the Actions tab.
+- It costs nothing on a public repository, and the back end's address is not in the repository: the workflow goes through the site.
+- One always-on server fits Render's 750 free hours a month (a 31-day month has 744), as long as nothing else on the account is also running all month.
+- To turn it off, disable the workflow in the Actions tab (or delete the file). The server then sleeps again when it is quiet.
+
 | Where | Variable | Value |
 | --- | --- | --- |
 | API | `DATABASE_URL`, `REDIS_URL` | Filled in by the Blueprint. With a database of your own, use a direct or session-mode connection string, not a transaction pooler |
