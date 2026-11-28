@@ -502,10 +502,26 @@ class LeaderboardPage(BaseModel):
     season: str
     ends_at: datetime
     min_volume_to_rank: Money
+    ranked_players: int = 0
+    """How many players are ranked this season, however many rows are sent."""
     rows: list[LeaderboardRow] = Field(default_factory=list)
+    me: LeaderboardRow | None = None
+    """The reader's own row, whether or not it is among `rows`. Null until
+    they have a settled prediction this season."""
     my_rank: int | None = None
     my_net_profit: Money
     my_total_staked: Money
+
+
+class StandingsPage(BaseModel):
+    """The same table, for a reader who is not signed in. Nobody in it is
+    named, and nothing marks any row as the reader's."""
+
+    season: str
+    ends_at: datetime
+    min_volume_to_rank: Money
+    ranked_players: int = 0
+    rows: list[LeaderboardRow] = Field(default_factory=list)
 
 
 # ----- reality check --------------------------------------------------------
