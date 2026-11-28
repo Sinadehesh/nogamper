@@ -521,7 +521,7 @@ export const t = {
   spendTitle: "Spending limit",
   spendIntro: (cap: string) =>
     `Real money, not points. Nobody can spend more than ${cap} a month here, and you can set ` +
-    "yourself a lower limit — or close the shop for yourself altogether.",
+    "yourself a lower limit, or close the shop for yourself altogether.",
   spendThisMonth: "Spent this month",
   spendAllTime: "Spent in total",
   spendYourLimit: "Your limit",
@@ -530,7 +530,7 @@ export const t = {
   spendChange: "Change my monthly limit",
   spendChoose: "Choose…",
   spendOption: (amount: string) => `${amount} a month`,
-  spendOptionZero: "Nothing — close the shop for me",
+  spendOptionZero: "Nothing: close the shop for me",
   spendOptionNone: (cap: string) => `No limit of my own (${cap})`,
   spendRule:
     "A limit can be lowered at once. Raising or removing it takes effect only after it has " +
@@ -548,7 +548,7 @@ export const t = {
   limitRemove: "Remove limit",
   limitRule:
     "Lowering a limit takes effect at once. Raising or removing one only works after it has " +
-    "been in place for 24 hours — the moment you most want a limit gone is the moment it is " +
+    "been in place for 24 hours. The moment you most want a limit gone is the moment it is " +
     "doing its job.",
   limitLockedUntil: (when: string) => `This limit can be raised or removed after ${when}.`,
   limitSaved: "Limit saved.",
@@ -678,8 +678,8 @@ export const t = {
   fieldArticleBodyHint:
     "Markdown. Start a line with ## for a heading or - for a list; write [text](https://…) for a link.",
   lengthRange: (count: number, min: number, max: number) =>
-    `${count.toLocaleString("en-US")} characters — between ${min.toLocaleString("en-US")} and ` +
-    `${max.toLocaleString("en-US")}`,
+    `${count.toLocaleString("en-US")} characters (between ${min.toLocaleString("en-US")} and ` +
+    `${max.toLocaleString("en-US")})`,
   writeTabEdit: "Write",
   writeTabPreview: "Preview",
   writeTabs: "Show the text or a preview",
@@ -694,7 +694,7 @@ export const t = {
   writeWithdraw: "Withdraw",
   writeDelete: "Delete",
   writeDeleteTitle: "Delete this article?",
-  writeDeleteBody: "It is removed for good — and from the site, if it is published.",
+  writeDeleteBody: "It is removed for good, and from the site if it is published.",
   writeDeleteConfirm: "Delete it",
   writeDeleteKeep: "Keep it",
   writeDiscard: "You have unsaved changes. Leave without saving them?",
@@ -735,7 +735,7 @@ export const t = {
   adminArticlePublish: "Publish",
   adminArticleReject: "Send back",
   adminArticleRemove: "Take down",
-  adminArticleNote: "Reason — the author will see this",
+  adminArticleNote: "Reason (the author will see this)",
   adminArticleRead: "Read it",
   adminArticleHide: "Hide",
   adminArticleByline: (name: string, code: string) => `${name} · ${code}`,
@@ -852,7 +852,7 @@ export const t = {
  * What to say for each error the API can return.
  *
  * Keyed on the stable `code`, never on the API's English `detail`, so the
- * wording here can change without anyone touching the server — and so a new
+ * wording here can change without anyone touching the server, and so a new
  * code with no entry falls back to something neutral rather than to a raw
  * message written for a log.
  */
