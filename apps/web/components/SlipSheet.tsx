@@ -10,7 +10,7 @@ import { useFocusTrap } from "@/components/game/trap";
 import { SlipFigures } from "@/components/viz";
 import { Figure } from "@/components/viz/Figure";
 import { placeSlip, quoteSlip, type SlipBody } from "@/lib/api";
-import { errorMessage, t } from "@/lib/copy";
+import { errorMessage, t, viz } from "@/lib/copy";
 import { chance, points, readPoints, sideChance } from "@/lib/format";
 import type { MarketRules, MarketSummary, Side, SlipQuote } from "@/lib/types";
 import type { SlipLegInput } from "@/lib/viz";
@@ -522,7 +522,7 @@ function SlipPanel({
             </p>
           ) : null}
           <p className="gm-receipt__big">
-            {payout ? <Figure text={t.slipPaysLine(payout)} /> : quoting ? t.quoting : "—"}
+            {payout ? <Figure text={t.slipPaysLine(payout)} /> : quoting ? t.quoting : viz.missing}
           </p>
           {chanceRight ? (
             <p className="gm-receipt__big">

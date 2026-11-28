@@ -19,11 +19,11 @@ sources:
 
 A prediction market is a place where people trade on the answer to a question about the future. Will the central bank cut rates next month? Will this candidate win? Will a film take more than a hundred million on its opening weekend? Each question has a price, the price moves as people buy and sell, and at any moment that price can be read as the crowd's estimate of how likely the thing is to happen.
 
-That last part is the point. A prediction market is less a way to bet than a way to *measure* — to turn a lot of scattered opinions into one number.
+That last part is the point. A prediction market is less a way to bet than a way to *measure*, to turn a lot of scattered opinions into one number.
 
 ## How a prediction market works
 
-Most markets ask a yes-or-no question and sell two kinds of share: **yes** and **no**. When the question is settled, the winning share pays a fixed amount — say one dollar, or one point — and the losing share pays nothing.
+Most markets ask a yes-or-no question and sell two kinds of share: **yes** and **no**. When the question is settled, the winning share pays a fixed amount (say one dollar, or one point) and the losing share pays nothing.
 
 Because a winning share is worth exactly one, the price of a share before the result is known behaves like a probability:
 
@@ -49,13 +49,13 @@ Three things make a market price better than most single opinions.
 
 The best-known evidence comes from the Iowa Electronic Markets, run by the University of Iowa since 1988 as a research and teaching project. Its researchers compared the market's forecast with 964 national polls across five US presidential elections, from 1988 to 2004. The market was closer to the final result about three times in four, and the gap was widest months before polling day.
 
-The economists Justin Wolfers and Eric Zitzewitz reviewed that record and others in 2004 and found a similar pattern in sport, in company sales forecasts and in film takings: market prices were usually accurate, and beat most of the benchmarks they were compared with. Not everyone reads the evidence so generously — other researchers have argued that polls, read carefully, do about as well. The fair summary is that a busy market is a very good forecaster and not a magic one.
+The economists Justin Wolfers and Eric Zitzewitz reviewed that record and others in 2004 and found a similar pattern in sport, in company sales forecasts and in film takings: market prices were usually accurate, and beat most of the benchmarks they were compared with. Not everyone reads the evidence so generously, other researchers have argued that polls, read carefully, do about as well. The fair summary is that a busy market is a very good forecaster and not a magic one.
 
 ## What a price does not tell you
 
 A market price is an estimate, and it is worth being clear about its limits.
 
-**70% is not “will happen”.** Things priced at 70% should fail to happen about three times in ten. When one of them does fail, the market was not necessarily wrong — it may have been exactly right about the odds. You can only judge a forecaster over many forecasts. We wrote more about this in [what a 70% chance really means](/articles/how-to-read-prediction-market-odds).
+**70% is not “will happen”.** Things priced at 70% should fail to happen about three times in ten. When one of them does fail, the market was not necessarily wrong, it may have been exactly right about the odds. You can only judge a forecaster over many forecasts. We wrote more about this in [what a 70% chance really means](/articles/how-to-read-prediction-market-odds).
 
 **Thin markets are noisy.** A question that a handful of people have traded can be moved a long way by one of them. Prices on popular questions with a lot of money behind them deserve more trust than prices on obscure ones.
 
@@ -79,11 +79,11 @@ We go through the well-known examples of both in [the best prediction markets, c
 
 Because forecasting is a skill, and one worth having.
 
-Committing to a number — not “I reckon he'll win” but “I think it is 60%” — and then finding out what happened is a quick way to learn how well you actually understand something. Do it for a few months and you start to notice your own habits: overconfidence about things you care about, a weakness for long shots, a reluctance to change your mind when the evidence moves.
+Committing to a number, not “I reckon he'll win” but “I think it is 60%”, and then finding out what happened is a quick way to learn how well you actually understand something. Do it for a few months and you start to notice your own habits: overconfidence about things you care about, a weakness for long shots, a reluctance to change your mind when the evidence moves.
 
 That is useful well beyond the game. It is, more or less, what good judgement is.
 
-This site exists to offer that part on its own. The questions and prices here come from real markets, the odds are exact — one divided by the probability, with nothing taken out — and the points cannot be bought, sold or cashed in. If you would like to see how your judgement holds up, you can start without signing up for anything.
+This site exists to offer that part on its own. The questions and prices here come from real markets, the odds are exact (one divided by the probability, with nothing taken out) and the points cannot be bought, sold or cashed in. If you would like to see how your judgement holds up, you can start without signing up for anything.
 
 ## The short version
 

@@ -45,7 +45,7 @@ Two things follow that are worth holding on to. First, “it's legal” and “i
 
 Here the markets have a real case, and it is worth being fair to it.
 
-At a sportsbook you bet against the house. The house sets the price, builds a margin into it, and makes its money when you lose. It can — and does — limit or close the accounts of customers who win too often. ([The bookmaker's margin, explained](/articles/bookmaker-margin-explained) covers how.)
+At a sportsbook you bet against the house. The house sets the price, builds a margin into it, and makes its money when you lose. It can, and does, limit or close the accounts of customers who win too often. ([The bookmaker's margin, explained](/articles/bookmaker-margin-explained) covers how.)
 
 A prediction market is different in each of those respects:
 
@@ -98,4 +98,4 @@ Second, for some people in recovery, odds and stakes of *any* kind are a trigger
 - Mechanically, a prediction market is fairer than a sportsbook: no house, no built-in margin, no ban on winners.
 - For the person risking money, it is gambling, with the same hooks and often with weaker protections.
 - Most of the trading is now on sport.
-- Without money, it is a game — and still not the right game for everyone.
+- Without money, it is a game, and still not the right game for everyone.

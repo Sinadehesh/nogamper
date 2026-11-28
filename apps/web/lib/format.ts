@@ -6,6 +6,8 @@
  * not as a courtesy.
  */
 
+import { viz } from "@/lib/copy";
+
 const LOCALE = "en-US";
 
 const WHOLE = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 0 });
@@ -112,7 +114,7 @@ export function chance(probability: string | number): string {
  */
 export function chancePair(yesProbability: string | number): { yes: string; no: string } {
   const parsed = Number(yesProbability);
-  if (!Number.isFinite(parsed)) return { yes: "—", no: "—" };
+  if (!Number.isFinite(parsed)) return { yes: viz.missing, no: viz.missing };
 
   const digits = parsed < 0.095 || parsed > 0.905 ? 1 : 0;
   const yes = Number((parsed * 100).toFixed(digits));
@@ -153,7 +155,7 @@ export function movement(
   const from = Number(was);
   const to = Number(now);
   if (!Number.isFinite(from) || !Number.isFinite(to)) {
-    return { was: "—", now: "—", points: "—", direction: "flat" };
+    return { was: viz.missing, now: viz.missing, points: viz.missing, direction: "flat" };
   }
 
   const nearAnEnd = (value: number) => value < 0.095 || value > 0.905;

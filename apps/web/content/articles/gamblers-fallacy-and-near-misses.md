@@ -19,7 +19,7 @@ sources:
     href: "https://www.psychiatry.org/patients-families/gambling-disorder/what-is-gambling-disorder"
 ---
 
-Nobody sits down intending to bet more than they can afford, or to keep going after they meant to stop. It happens anyway, to sensible people, and the reason is not weakness. It is that human minds are bad at chance in a small number of specific, well-documented ways — and that modern betting products are built by people who know exactly what those ways are.
+Nobody sits down intending to bet more than they can afford, or to keep going after they meant to stop. It happens anyway, to sensible people, and the reason is not weakness. It is that human minds are bad at chance in a small number of specific, well-documented ways, and that modern betting products are built by people who know exactly what those ways are.
 
 Knowing them will not make you immune. It does make them easier to spot while they are happening.
 
@@ -29,7 +29,7 @@ Red has come up five times in a row. Black must be due.
 
 It is not. A roulette wheel has no memory, and neither does a coin, a die or a slot machine. Each spin is as likely to be red as the last one was. The feeling that a run *has* to end is called the gambler's fallacy, and it is one of the most reliable errors people make.
 
-The psychologists Amos Tversky and Daniel Kahneman gave the best explanation of it. We expect a short run of random results to look like a long one — to have about the right mix of reds and blacks, to “balance out”. So when a short run looks lopsided, it feels as though the world owes us a correction. But chance does not correct. Over thousands of spins the proportions even out only because the early run gets *diluted*, not because anything pushed back.
+The psychologists Amos Tversky and Daniel Kahneman gave the best explanation of it. We expect a short run of random results to look like a long one, to have about the right mix of reds and blacks, to “balance out”. So when a short run looks lopsided, it feels as though the world owes us a correction. But chance does not correct. Over thousands of spins the proportions even out only because the early run gets *diluted*, not because anything pushed back.
 
 The practical damage is obvious. A person who has lost six times in a row, and believes a win is now more likely, raises the stake at precisely the moment they should be walking away.
 
@@ -37,7 +37,7 @@ The practical damage is obvious. A person who has lost six times in a row, and b
 
 The same mind that believes a loss is “due” to end will also believe that a win is on a roll. “I'm hot.” “This machine is paying out.”
 
-For independent events — the wheel, the dice, the slot — this is just as false. There is no streak to ride. It is worth noticing that the two beliefs contradict each other, and that we happily hold whichever one suggests carrying on.
+For independent events (the wheel, the dice, the slot) this is just as false. There is no streak to ride. It is worth noticing that the two beliefs contradict each other, and that we happily hold whichever one suggests carrying on.
 
 (In activities involving skill, like shooting a basketball, the picture is more interesting: a careful re-analysis in 2018 found that the “hot hand”, long dismissed as an illusion, is probably real to a small degree. That is no comfort at a roulette table, where no skill is involved.)
 
@@ -47,7 +47,7 @@ Two cherries line up and the third stops just above the line. A horse you backed
 
 In every one of these you lost. Fully, and by the same amount as if you had been nowhere near. Yet it does not *feel* like an ordinary loss. It feels like progress, like evidence that you nearly had it and should try again.
 
-That feeling has been measured. In a brain-imaging study published in 2009, Luke Clark and colleagues at Cambridge found that near misses on a slot-machine task were rated as more unpleasant than ordinary losses — and yet made people *more* eager to keep playing, and activated some of the same reward circuitry as actual wins.
+That feeling has been measured. In a brain-imaging study published in 2009, Luke Clark and colleagues at Cambridge found that near misses on a slot-machine task were rated as more unpleasant than ordinary losses, and yet made people *more* eager to keep playing, and activated some of the same reward circuitry as actual wins.
 
 In a game of skill, that reaction is useful: nearly hitting the target really does mean you are getting better. In a game of chance it is a pure malfunction. Nothing was learned and the next spin is no likelier to win. But the brain's reward system cannot tell the difference, and games of chance are free to arrange for near misses to happen as often as they like.
 
@@ -65,13 +65,13 @@ Researchers call these **losses disguised as wins**. In a study published in 201
 
 People bet more when they throw the dice themselves than when someone throws for them. They value a lottery ticket more if they picked the numbers. They trust a “system” for a game that has no system.
 
-The psychologist Ellen Langer named this the illusion of control in the 1970s: when a game of chance has the *trappings* of skill — choices to make, things to study, buttons to press at the right moment — we behave as though our skill affects the outcome.
+The psychologist Ellen Langer named this the illusion of control in the 1970s: when a game of chance has the *trappings* of skill (choices to make, things to study, buttons to press at the right moment) we behave as though our skill affects the outcome.
 
 Sports betting is especially good at producing this, because there genuinely is knowledge involved. You may really know more about a team than the next person. What is easy to forget is that the price already contains what everyone knows, and then a margin on top. Knowing a lot about football is not the same as knowing more than the odds do.
 
 ## Chasing: the most dangerous one
 
-After a loss there is a strong pull to win it back — with another bet, usually a bigger one, often a riskier one. It does not feel like gambling more. It feels like *undoing* something.
+After a loss there is a strong pull to win it back, with another bet, usually a bigger one, often a riskier one. It does not feel like gambling more. It feels like *undoing* something.
 
 It is the single most recognisable sign of gambling becoming a problem. Chasing losses is one of the criteria psychiatrists use to diagnose gambling disorder, and it is the subject of one of the classic studies of compulsive gambling, Henry Lesieur's *The Chase*.
 
@@ -79,7 +79,7 @@ The trap is arithmetical as well as emotional. The money already lost is gone wh
 
 ## Why unpredictable rewards are so hard to stop
 
-If a lever paid out every tenth pull, you would learn the rule quickly, and you would stop the moment it broke. If it pays out at random — sometimes twice in a row, sometimes not for fifty pulls — you will keep pulling for a very long time, because no particular failure tells you it has stopped working.
+If a lever paid out every tenth pull, you would learn the rule quickly, and you would stop the moment it broke. If it pays out at random (sometimes twice in a row, sometimes not for fifty pulls) you will keep pulling for a very long time, because no particular failure tells you it has stopped working.
 
 Psychologists call this a variable-ratio schedule, and it has been known since the middle of the last century to produce the most persistent behaviour of any pattern of reward. It is how slot machines pay. It is also, more or less, how betting pays.
 
@@ -93,7 +93,7 @@ None of this is a secret from the people who make betting products. Look at what
 - **In-play betting**, which shortens the gap between one bet and the next to seconds.
 - **“Cash out” buttons**, which turn waiting into a string of decisions.
 - **Streak bonuses and limited-time boosts**, which add a reason to bet today rather than when you feel like it.
-- **Celebrations** — sounds, animations, confetti — for outcomes that are, on inspection, losses.
+- **Celebrations** (sounds, animations, confetti) for outcomes that are, on inspection, losses.
 
 Each of these lines up with one of the errors above. That is not a coincidence, and it is the reason this site was built without any of them: no streaks, no boosts, no countdowns, no celebration of a result, and the chance of a forecast coming in shown beside what it would pay.
 
@@ -101,7 +101,7 @@ Each of these lines up with one of the errors above. That is not a coincidence, 
 
 You cannot think your way out of a reflex, but you can arrange things so that the reflex has less to work with.
 
-- **Decide before, not during.** How much, and for how long, settled in advance and ideally enforced by something other than willpower — a deposit limit, a timer, a block.
+- **Decide before, not during.** How much, and for how long, settled in advance and ideally enforced by something other than willpower, a deposit limit, a timer, a block.
 - **Say the fallacy out loud.** “It's due” and “I nearly had it” are recognisable sentences. Catching yourself thinking them is a cue to stop.
 - **Count in totals.** Look at the month, not the last bet. Near misses and small “wins” vanish from a monthly total; only money in and money out remain.
 - **Never bet to get back to level.** Level is not coming back that way.

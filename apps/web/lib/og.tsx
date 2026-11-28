@@ -4,16 +4,19 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 import { APP_NAME, t } from "@/lib/copy";
+import { sky } from "@/lib/palette";
 
 /**
- * The picture shown when a page is shared: its title on the site's soot
- * ground, in the site's typeface, with the mark and the name. One drawing
- * for every page, so a link from here is recognisable before it is read.
+ * The picture shown when a page is shared: its title on the site's evening
+ * sky, in the site's typeface, with the mark and the name. One drawing for
+ * every page, so a link from here is recognisable before it is read.
  *
- * Colours are written out rather than taken from the stylesheet. This is
- * rendered to a PNG on the server by a layout engine that has never heard of
- * a CSS variable. They are the dealt palette's (app/layout.tsx): soot, near
- * white, the grey, and the lime accent.
+ * Colours come from lib/palette.ts, where the site's palette is written once,
+ * rather than from the stylesheet. This is rendered to a PNG on the server by
+ * a layout engine that has never heard of a CSS variable. The ground is the
+ * page's: the deep blue overhead, a little lighter toward the horizon at the
+ * foot of the card. Every word clears its contrast on the lighter end (the
+ * title 14:1, the kicker 13:1, the tagline 6.4:1).
  *
  * The typeface is Schibsted Grotesk at 400, the site's headline weight, read
  * from lib/fonts beside this file: a static TrueType instance, because the
@@ -25,13 +28,11 @@ import { APP_NAME, t } from "@/lib/copy";
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
 
-const SOOT = "#0f0f0f";
-const INK = "#ffffff";
-const MUTED = "#8f8f8f";
-const LIME = "#dafa9c";
-
 /** The mark's colours, shared with the phone icon (app/apple-icon.tsx). */
-export const MARK_COLOURS = { ground: SOOT, lit: LIME, dim: "#686868" };
+export const MARK_COLOURS = { ground: sky.ground, lit: sky.accent, dim: sky.noMark };
+
+/** The sky behind the card: flat for its upper half, then easing to the horizon. */
+const SKY = `linear-gradient(180deg, ${sky.ground} 0%, ${sky.ground} 42%, ${sky.horizon} 100%)`;
 
 const FONT_FILE = join(process.cwd(), "lib/fonts/SchibstedGrotesk-Regular.ttf");
 let font: Promise<Buffer | null> | undefined;
@@ -66,15 +67,16 @@ export async function previewImage({ title, kicker }: { title: string; kicker?: 
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: SOOT,
-          color: INK,
+          backgroundColor: sky.ground,
+          backgroundImage: SKY,
+          color: sky.ink,
           padding: "72px 80px 64px",
           fontFamily: data ? "Schibsted Grotesk" : undefined,
         }}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
           {kicker ? (
-            <div style={{ display: "flex", fontSize: 30, color: LIME, marginBottom: 28 }}>
+            <div style={{ display: "flex", fontSize: 30, color: sky.accent, marginBottom: 28 }}>
               {kicker}
             </div>
           ) : null}
@@ -96,7 +98,7 @@ export async function previewImage({ title, kicker }: { title: string; kicker?: 
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid #2a2a2a",
+            borderTop: `1px solid ${sky.raised}`,
             paddingTop: 36,
           }}
         >
@@ -106,7 +108,7 @@ export async function previewImage({ title, kicker }: { title: string; kicker?: 
               {APP_NAME}
             </div>
           </div>
-          <div style={{ display: "flex", fontSize: 26, color: MUTED }}>{t.tagline}</div>
+          <div style={{ display: "flex", fontSize: 26, color: sky.muted }}>{t.tagline}</div>
         </div>
       </div>
     ),

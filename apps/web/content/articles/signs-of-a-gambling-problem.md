@@ -36,12 +36,12 @@ Psychiatrists diagnose gambling disorder from a list of nine signs. Four or more
 
 1. **Needing bigger stakes** to get the same excitement that smaller ones used to give.
 2. **Feeling restless or irritable** when you try to cut down or stop.
-3. **Having tried to control it, cut back or stop — more than once — and not managed.**
+3. **Having tried to control it, cut back or stop, more than once, and not managed.**
 4. **Thinking about it a great deal:** replaying past bets, planning the next one, working out where the money will come from.
-5. **Gambling when you feel bad** — anxious, low, guilty, helpless — as a way of feeling something else.
+5. **Gambling when you feel bad** (anxious, low, guilty, helpless) as a way of feeling something else.
 6. **Chasing:** after losing, going back to try to get even.
 7. **Lying** to hide how much you gamble.
-8. **Putting something important at risk or losing it** — a relationship, a job, a course, an opportunity — because of gambling.
+8. **Putting something important at risk or losing it** (a relationship, a job, a course, an opportunity) because of gambling.
 9. **Relying on other people for money** to get out of a hole that gambling dug.
 
 Fewer than four does not mean there is nothing to worry about. Two or three of these are already costing somebody something.
@@ -62,7 +62,7 @@ The clinical list is abstract. This is how the same things tend to show up.
 **Time and attention**
 
 - It takes more of your day than you meant it to, and more than you tell people.
-- You check odds or results when you are supposed to be doing something else — at work, at dinner, in bed.
+- You check odds or results when you are supposed to be doing something else, at work, at dinner, in bed.
 - Things you used to enjoy have become less interesting.
 
 **Mood**
@@ -86,7 +86,7 @@ The clinical list is abstract. This is how the same things tend to show up.
 
 One sign deserves its own heading because it is so common now.
 
-A great deal of gambling no longer looks like gambling. It looks like trading — crypto, options, a prediction market — or like a game with something to buy inside it, or like a harmless accumulator among friends. It comes with charts and jargon and a feeling of skill.
+A great deal of gambling no longer looks like gambling. It looks like trading (crypto, options, a prediction market) or like a game with something to buy inside it, or like a harmless accumulator among friends. It comes with charts and jargon and a feeling of skill.
 
 The label does not matter. The pattern does. If you are putting money at risk on outcomes you do not control, doing it more than you intend, hiding it, and going back to recover losses, every item on the list above applies to you just as it would at a roulette table. “I'm investing” is one of the things people say for a long time before they say anything else. We have written about [whether prediction markets are gambling](/articles/are-prediction-markets-gambling), and about [why the mind is so easily fooled by chance](/articles/gamblers-fallacy-and-near-misses).
 
@@ -94,7 +94,7 @@ The label does not matter. The pattern does. If you are putting money at risk on
 
 You usually cannot see the gambling. You see what it leaves behind:
 
-- money that does not add up — unexplained shortfalls, new debts, requests to borrow with vague reasons;
+- money that does not add up, unexplained shortfalls, new debts, requests to borrow with vague reasons;
 - secrecy about a phone, an inbox or the post;
 - moods that swing for no reason you can see, especially around sport or late at night;
 - pulling away from family, friends and things they used to care about;
@@ -125,5 +125,5 @@ A word about where you are reading this. This site is a forecasting game played 
 - There is no threshold of money lost. The signs are about control, honesty and consequences.
 - Two questions catch most problems early: needing to bet more and more, and lying about it.
 - Chasing losses is the clearest warning sign of all.
-- It counts whatever it is called — betting, trading, a game.
+- It counts whatever it is called, betting, trading, a game.
 - You do not need to hit bottom, and you do not need to be certain, to ask for help.

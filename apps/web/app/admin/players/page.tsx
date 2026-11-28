@@ -130,7 +130,7 @@ export default function AdminPlayersPage() {
                     {player.break_until ? (
                       <span className="block">{t.adminBreakTag(date(player.break_until))}</span>
                     ) : null}
-                    {!player.daily_limit && !player.break_until ? "—" : null}
+                    {!player.daily_limit && !player.break_until ? t.none : null}
                   </td>
                   <td className="whitespace-nowrap text-xs text-muted">
                     {timeAgo(player.last_seen_at)}

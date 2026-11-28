@@ -29,7 +29,7 @@ So this guide is mostly about barriers, in the order to put them up. The first t
 
 ## 1. Tell one person
 
-Before anything technical. Choose someone you trust — a partner, a friend, a sibling — and tell them the truth, including the number if you know it.
+Before anything technical. Choose someone you trust (a partner, a friend, a sibling) and tell them the truth, including the number if you know it.
 
 It is the step people most want to skip, and it does the most. Gambling problems live on secrecy: the hidden account, the deleted history, the explanation kept ready. Once one person knows, the secret has stopped doing its work, and you have somebody to send a message to at the moment you would otherwise place a bet.
 
@@ -54,7 +54,7 @@ Be aware of the gap. Self-exclusion covers *licensed* gambling companies in *tha
 
 **Blocking software** stops gambling sites and apps from loading on your phone, tablet and computer, whichever company runs them. BetBlocker is free, is run by a charity, works on all the main devices and needs no registration; you choose how long the block lasts. There are paid alternatives as well; in Britain one of them, Gamban, is offered free through the TalkBanStop partnership with GamCare and GAMSTOP. Install a blocker on every device you own, and choose a long period.
 
-**A block on your card** stops the money. In the UK, most banks will switch off gambling payments on your debit card from the app or over the phone, and build in a delay of 48 or 72 hours before the block can be lifted again — long enough for an urge to pass. Elsewhere, ask your bank what it offers; many will lower limits or block categories of spending if you ask.
+**A block on your card** stops the money. In the UK, most banks will switch off gambling payments on your debit card from the app or over the phone, and build in a delay of 48 or 72 hours before the block can be lifted again, long enough for an urge to pass. Elsewhere, ask your bank what it offers; many will lower limits or block categories of spending if you ask.
 
 While you are there:
 

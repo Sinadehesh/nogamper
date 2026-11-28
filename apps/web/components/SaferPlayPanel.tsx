@@ -7,7 +7,7 @@ import { usePlayer } from "@/components/PlayerProvider";
 import { SpendLimitCard } from "@/components/Shop";
 import { Figure } from "@/components/viz/Figure";
 import { getRealityCheck, setDailyLimit, takeBreak, type ApiFailure } from "@/lib/api";
-import { errorMessage, t } from "@/lib/copy";
+import { errorMessage, t, viz } from "@/lib/copy";
 import {
   count,
   dateTimeUtc,
@@ -169,7 +169,7 @@ function RecordBody({ record }: { record: RealityCheck }) {
                     <td>{t.calibrationRange(percent(bucket.low), percent(bucket.high))}</td>
                     <td className="num">{bucket.picks}</td>
                     <td className="num">{percent(bucket.correct / bucket.picks)}</td>
-                    <td className="num">{bucket.expected ? percent(bucket.expected) : "—"}</td>
+                    <td className="num">{bucket.expected ? percent(bucket.expected) : viz.missing}</td>
                   </tr>
                 ))}
               </tbody>

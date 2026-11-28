@@ -57,6 +57,13 @@ export const sky = {
   litMuted: "#46546a",
   litTone: "#3f6a92",
 
-  /** Chart series beyond Yes and No, in this order, never cycled. */
-  series: ["#5aa2ee", "#e8964f", "#35b5a2", "#e07aa6"],
+  /**
+   * Chart series beyond Yes and No: sky blue, dusk rose, sunset orange and
+   * aqua, the colours an evening sky goes through. Always in this order, a
+   * new series taking the next one, never cycled and never re-ordered: the
+   * order is what keeps neighbours apart for colour-blind readers. Proved with
+   * the dataviz validator on the page and on a panel, neighbours and every
+   * pair (the figures are in the redesign's palette notes).
+   */
+  series: ["#4687db", "#c95c86", "#dd872b", "#1cb4b6"],
 } as const;

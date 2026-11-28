@@ -7,43 +7,66 @@
    before globals.css does, in development; restating an order that already
    exists changes nothing.
 
-   Colour does one job each:
-   - the accent (#dafa9c) is Yes, the chance-of-yes line, the "now" marker and
-     a move's arrow;
-   - No is a neutral: white as a word or a marker, a mid grey as its part of
-     a split bar;
-   - everything else is ink, at three strengths, and hairlines.
+   Colour does one job each, and every colour is a token of the site's palette
+   (Evening sky: lib/palette.ts, set on :root by app/layout.tsx). Nothing here
+   is written as a number.
+   - the accent (--viz-accent, the pale lime) is Yes, the chance-of-yes line,
+     the "now" marker and a move's arrow;
+   - No is a neutral: the light neutral as a word or a marker, a mid slate
+     (--viz-no) as its part of a split bar;
+   - everything else is ink, at three strengths, and hairlines of ink;
+   - a chart that compares things that are neither Yes nor No takes
+     --viz-series-1 to -4 (sky blue, dusk rose, sunset orange, aqua), in that
+     order, never cycled, never beside the No slate.
    Up and down share one colour. Nothing is red or green.
 
-   Checked with the dataviz skill's validator (yes #dafa9c, no #6b6b6b, on
-   #0f0f0f and on #1a1a1a): CVD separation 42.9, normal-vision 43.1, both
-   marks above 3:1 on both grounds. Its band and chroma checks flag the two on
-   purpose: Yes is the brand accent and No is a neutral by decision 6, so
-   every part also prints the word Yes or No, and Yes always sits on the left.
+   Checked with the dataviz skill's validator on the page's ground and on a
+   panel's. Yes and No: CVD separation 36.6, normal-vision 37.1, both
+   marks above 3:1 on every dark ground (No's slate 4.4:1 on the page, 3.6:1
+   on a panel). Its band and chroma checks flag the two on purpose: Yes is the
+   brand accent and No is a neutral by decision 6, so every part also prints
+   the word Yes or No, and Yes always sits on the left. The four series pass
+   every check, neighbours and all pairs (worst pair CVD 8.3, normal 15.3).
    -------------------------------------------------------------------------- */
 
 @layer theme, base, kit, components, utilities;
 
 @layer components {
   :root {
-    --viz-bg: var(--p-bg, #0f0f0f);
-    --viz-surface: var(--p-surface, #1a1a1a);
+    --viz-bg: var(--p-bg);
+    --viz-surface: var(--p-surface);
     /* What rings and gaps are cut in. A card sets it to --viz-surface. */
     --viz-ground: var(--viz-bg);
-    --viz-ink: var(--p-ink, #ffffff);
-    /* Labels and small figures in a chart: APCA Lc 63 on either ground, where
-       the site's muted grey (Lc 41) is too faint at 11px. */
+    --viz-ink: var(--p-ink);
+    /* Labels and small figures in a chart: 9.9:1 on the page, 8.3:1 on a
+       panel, where the site's muted tone is too faint at 11px. */
     --viz-ink-2: color-mix(in oklab, var(--viz-ink) 38%, var(--viz-muted));
-    /* Axis ticks and units: recessive on purpose. */
-    --viz-muted: var(--p-muted, #8f8f8f);
-    --viz-accent: var(--p-accent, #dafa9c);
-    --viz-accent-ink: var(--p-accent-ink, #0f0f0f);
-    /* No's part of a split bar: 3.6:1 on soot, 3.3:1 on the surface. */
-    --viz-no: #6b6b6b;
-    --viz-grid: rgb(255 255 255 / 0.08);
-    --viz-grid-strong: rgb(255 255 255 / 0.2);
-    --viz-rail: rgb(255 255 255 / 0.18);
-    --viz-rule: rgb(255 255 255 / 0.42);
+    /* Axis ticks and units: recessive on purpose (7.2:1 and 6.0:1). */
+    --viz-muted: var(--p-muted);
+    --viz-accent: var(--p-accent);
+    --viz-accent-ink: var(--p-accent-ink);
+    /* No's part of a split bar: 4.4:1 on the page, 3.6:1 on a panel. */
+    --viz-no: var(--p-no-mark);
+    /* Hairlines are the ink, thinned: a gridline, the 50% line, a rail a
+       marker rides on, a rule that marks a moment. */
+    --viz-grid: color-mix(in oklab, var(--viz-ink) 8%, transparent);
+    --viz-grid-strong: color-mix(in oklab, var(--viz-ink) 20%, transparent);
+    --viz-rail: color-mix(in oklab, var(--viz-ink) 18%, transparent);
+    --viz-rule: color-mix(in oklab, var(--viz-ink) 42%, transparent);
+    /* A band that is a figure (the week's range): 3:1 on every dark ground
+       once laid on it (3.6:1 on the page, 3.4:1 on a panel). */
+    --viz-band: color-mix(in oklab, var(--viz-ink) 40%, transparent);
+    /* The empty part of a meter. */
+    --viz-track: color-mix(in oklab, var(--viz-ink) 6%, transparent);
+    /* What a tooltip floats on, its edge and its shadow. */
+    --viz-raised: var(--p-raised);
+    --viz-edge: color-mix(in oklab, var(--viz-ink) 12%, transparent);
+    --viz-shade: color-mix(in oklab, var(--p-night) 46%, transparent);
+    /* Series that are neither Yes nor No, in this order, never cycled. */
+    --viz-series-1: var(--p-series-1);
+    --viz-series-2: var(--p-series-2);
+    --viz-series-3: var(--p-series-3);
+    --viz-series-4: var(--p-series-4);
     --viz-font-figure: "Schibsted Grotesk", var(--font-text, system-ui), sans-serif;
     --viz-font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   }
@@ -621,8 +644,8 @@
     height: 6px;
     margin-top: -3px;
     border-radius: 3px;
-    /* 3.3:1 on either ground once composited (#656565 on soot, #6c6c6c on the surface). */
-    background: rgb(255 255 255 / 0.36);
+    /* a figure, so 3:1 on either ground once laid on it */
+    background: var(--viz-band);
   }
 
   .viz-range--large .viz-range__band {
@@ -1129,9 +1152,9 @@
     min-width: max-content;
     padding: 8px 10px;
     border-radius: 8px;
-    border: 1px solid rgb(255 255 255 / 0.12);
-    background: color-mix(in srgb, var(--viz-surface) 96%, transparent);
-    box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+    border: 1px solid var(--viz-edge);
+    background: color-mix(in srgb, var(--viz-raised) 96%, transparent);
+    box-shadow: 0 8px 24px var(--viz-shade);
     pointer-events: none;
     font-size: 11px;
     line-height: 1.2;
@@ -1536,7 +1559,7 @@
     position: relative;
     height: 10px;
     border-radius: 999px;
-    background: rgb(255 255 255 / 0.06);
+    background: var(--viz-track);
   }
 
   .viz-slip__fill {
