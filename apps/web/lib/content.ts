@@ -326,7 +326,7 @@ export const landing = {
     {
       question: "What does a 62% chance mean?",
       answer:
-        "The market expects yes about 62 times in 100, the way a forecaster says 62% chance " +
+        "People expect yes about 62 times in 100, the way a forecaster says 62% chance " +
         "of rain.",
       link: { label: "Read the guide to market odds", guide: "how-to-read-prediction-market-odds" },
     },
@@ -446,7 +446,7 @@ export const help = {
     "finding it has pushed aside work, study or people you care about",
   ],
   signsOutro:
-    "None of these is a diagnosis. They are just the things people who got help often wish " +
+    "None of these is a diagnosis. They are the things people who got help often wish " +
     "they had noticed sooner.",
 
   toolsTitle: "What this site can and cannot do",
@@ -501,8 +501,8 @@ export const about = {
   rulesTitle: "The rules",
   rulesIntro: `The figures ${APP_NAME} runs on, read from its live settings.`,
   rulesUnavailable:
-    "The live rules could not be read just now. They are the same for everyone, and this " +
-    "table shows them again as soon as they can be read.",
+    "The live rules could not be read just now. Reload in a minute and they should be back. " +
+    "They are the same for everyone.",
   // The rules at a glance: one row each, the figure in the middle.
   ruleRows: (rules: GameRules) => [
     {
@@ -591,7 +591,7 @@ export const about = {
           {
             title: "Paying is optional, and capped",
             body:
-              "You never need to pay to play. If you want a bigger balance you can buy one: " +
+              "You never need to pay. If you want a bigger balance you can buy one: " +
               `${price(rules.shop.price_per_thousand_cents, rules.shop.currency)} per 1,000 ` +
               "points, at the same rate whatever the size of the pack, so there is no reason " +
               "to buy more than you came for. No account can spend more than " +
@@ -757,12 +757,12 @@ export const mission = {
       body:
         "Guessing what happens next is one of the oldest games there is, and one of the few " +
         "that makes you better at thinking. It rewards paying attention, changing your mind " +
-        "and being honest about what you do not know. None of that needs money.",
+        "and admitting what you do not know. None of that needs money.",
     },
     {
-      title: "The harm is in the design, not the person",
+      title: "The harm is in the design",
       body:
-        "Betting products are built, carefully and by capable people, to keep someone playing " +
+        "Betting products are built by capable people to keep someone playing " +
         "past the point they meant to stop: a fee folded into every price, offers with a " +
         "clock on them, streaks that punish a day off. People hurt by them are not weak. " +
         "They are outmatched.",
@@ -786,6 +786,8 @@ export const mission = {
       figure: "1.2%",
       unit: "",
       what: "of the world's adults have a gambling disorder.",
+      who: "Adults around the world",
+      when: "December 2024",
       source: 0,
     },
     {
@@ -793,6 +795,8 @@ export const mission = {
       figure: "80",
       unit: "million",
       what: "adults live with gambling disorder or problematic gambling.",
+      who: "Adults around the world",
+      when: "2024",
       source: 1,
     },
     {
@@ -800,6 +804,8 @@ export const mission = {
       figure: "450",
       unit: "million",
       what: "adults are at some risk of harm.",
+      who: "Adults around the world",
+      when: "2024",
       source: 1,
     },
     {
@@ -807,9 +813,20 @@ export const mission = {
       figure: "$700",
       unit: "billion",
       what: "a year lost to gambling by 2028, in US dollars, as the commission expects.",
+      who: "Money lost to gambling, worldwide",
+      when: "Expected for 2028",
       source: 1,
     },
   ],
+  // The two headcounts of the Lancet commission, drawn side by side from zero.
+  scaleBars: {
+    title: "Around 80 million adults live with gambling disorder, and close to 450 million are at some risk of harm",
+    unit: "Adults around the world, in millions",
+    items: [
+      { label: "Live with gambling disorder or problematic gambling", value: 80, printed: "80 million" },
+      { label: "At some risk of harm", value: 450, printed: "450 million" },
+    ],
+  },
   scaleBy: [
     "The World Health Organization's estimate",
     "A commission in The Lancet Public Health, 2024",
@@ -849,10 +866,10 @@ export const mission = {
           : ""),
     },
     {
-      title: "Honest numbers",
+      title: "Exact numbers",
       body:
         "Odds here are exactly one divided by the probability, with nothing taken out. Every " +
-        "prediction shows the chance it comes in beside what it would pay, and a reality " +
+        "prediction shows the chance it is right beside what it would pay, and a reality " +
         "check shows your own record alongside what it would have cost at a bookmaker.",
     },
     {
@@ -865,8 +882,8 @@ export const mission = {
     {
       title: "Things worth reading",
       body:
-        "Plain-English guides to how odds, margins and prediction markets really work, and " +
-        "to stepping back from gambling. Each one is written carefully, with its sources listed. " +
+        "Plain-English guides to how odds, margins and prediction markets work, and " +
+        "to stepping back from gambling. Each one lists its sources. " +
         "Anyone with an account can write too, and everything is read before it is published.",
     },
     {
@@ -899,7 +916,7 @@ export const mission = {
   forBody: [
     "People who enjoy calling sport, politics or markets and would rather not lose money " +
     "doing it. People cutting down who want somewhere for the same itch to go. People who " +
-    "are simply curious how odds work, and would like to understand a margin before they " +
+    "are curious how odds work, and would like to understand a margin before they " +
     "ever meet one.",
   ],
   notForTitle: "And who it is not for",
@@ -912,13 +929,13 @@ export const mission = {
 
   measureTitle: "How we will know it is working",
   measureIntro:
-    "Not by how long people stay. Nothing here counts that, on purpose. We would call it " +
+    "Nothing here counts how long people stay, on purpose. We would call it " +
     "a success when:",
   measures: [
     "someone who was about to place a bet makes a prediction here instead, and that is enough;",
     "someone reads how a bookmaker's margin multiplies across an accumulator and never " +
     "builds one again;",
-    "someone sets a limit, takes a break, or closes their account, and it simply works;",
+    "someone sets a limit, takes a break, or closes their account, and it works;",
     "someone opens the help page and makes the call.",
   ],
 
@@ -933,7 +950,7 @@ export const mission = {
     "part. Their guesses ranged widely. The one in the middle, with as many guesses above " +
     "it as below, was 1,207 pounds. The ox weighed 1,198.",
     "The report called that guess “the middlemost estimate”. It is the oldest demonstration " +
-    "of something that still surprises people: ask enough of them an honest question, take " +
+    "of something that still surprises people: ask enough of them one question, take " +
     "the middle of their answers, and you will usually be closer than almost any one of " +
     "them. Later studies found that it does not take money to work, only people who are " +
     "trying to be right. That is the idea this site is built on.",
@@ -970,18 +987,18 @@ export const mission = {
 
   paidTitle: "How it is paid for",
   paid: (rules: Rules, donations: boolean) => [
-    "Not by advertising, and not by the gambling industry: no sponsorship, no affiliate " +
+    "No advertising, and nothing from the gambling industry: no sponsorship, no affiliate " +
     "links, no selling of data. Those are the usual ways a site like this earns its keep, " +
     "and each of them would put it on the wrong side of the people it is for.",
     selling(rules) || donations
       ? "That leaves the people who use it. " +
         (selling(rules) && donations
-          ? "You can donate, or buy extra points to play with."
+          ? "You can donate, or buy extra points."
           : selling(rules)
-            ? "You can buy extra points to play with."
+            ? "You can buy extra points."
             : "You can donate.") +
         " Nobody has to, the game is the same either way, and what comes in goes on servers " +
-        "and the time it takes to keep the place honest."
+        "and the time it takes to keep the place running."
       : "For now that leaves the person who built it, who pays the bills. If that changes, " +
         "this page and the support page will say so before anything is asked of you.",
   ],
@@ -1149,14 +1166,14 @@ export const asOf = {
   // Printed as "As of <the time>. Dates and times are in UTC."
   label: "As of",
   zone: "Dates and times are in UTC.",
-  looking: "That is a while ago. Newer figures are being fetched.",
-  gaveUp: "Newer figures could not be fetched just now.",
+  looking: "That is a while ago. Newer figures are loading.",
+  gaveUp: "Newer figures could not be read just now. Reload in a minute and they should be back.",
 };
 
 /** Shown inside a link to a question while its page is on the way: the first
  * after half a second, the second only if it is still not there after six. */
-export const FETCHING = "Fetching…";
-export const FETCHING_SLOWLY = "The server was resting. This can take up to a minute.";
+export const FETCHING = "Loading…";
+export const FETCHING_SLOWLY = "This is taking longer than usual. It can take up to a minute.";
 
 export const movesPage = {
   metaTitle: "What people think: the biggest changes in prediction market odds",
@@ -1241,7 +1258,7 @@ export const questionsPage = {
   others: "Other questions",
   // Where a family's questions differ, read aloud in its heading.
   slot: "…",
-  unavailable: "The list of questions could not be fetched just now. Try again in a minute or two.",
+  unavailable: "The list of questions could not be read just now. Reload in a minute and it should be back.",
   empty: "There are no questions to list yet. They are read from the market every hour.",
   count: (shown: number) => (shown === 1 ? "1 question" : `${shown} questions`),
 
@@ -1335,9 +1352,9 @@ export const questionPage = {
 
   meaningTitle: "What the number means",
   meaning: {
-    live: (inHundred: string, band: string) => `The market gives yes ${inHundred} in 100: ${band}.`,
+    live: (inHundred: string, band: string) => `People give yes ${inHundred} in 100: ${band}.`,
     last: (inHundred: string, band: string) =>
-      `At its last price, the market gave yes ${inHundred} in 100: ${band}.`,
+      `At its last price, people gave yes ${inHundred} in 100: ${band}.`,
     fewerThanOne: "fewer than 1",
     moreThan99: "more than 99",
     // For a price held on the game's band, which says only "1% or less".
@@ -1400,13 +1417,13 @@ export const questionPage = {
 export const articlesPage = {
   metaTitle: "Guides to odds, prediction markets and quitting gambling",
   metaDescription:
-    "Plain-English guides to how betting odds and prediction markets really work, and to " +
+    "Plain-English guides to how betting odds and prediction markets work, and to " +
     "stepping back from gambling, with sources and no affiliate links.",
 
   // The page's name, the word the header and every guide's trail use for it.
   title: "Guides",
   lede:
-    "How odds and prediction markets really work, and how to step back from gambling when " +
+    "How odds and prediction markets work, and how to step back from gambling when " +
     "it stops being fun. Each guide lists its sources at the end.",
 
   // The way in for somebody new: the first guide shown large, the next two
@@ -1438,13 +1455,18 @@ export const articlesPage = {
         "What they are, what a price means, and how the real-money and play-money kinds differ.",
     },
     odds: {
-      title: "How odds really work",
+      title: "How odds work",
       blurb:
         "Where a bookmaker's margin sits, why it multiplies, and what your mind does with a near miss.",
     },
     "stepping-back": {
       title: "Stepping back from gambling",
       blurb: "Practical steps, the tools that block betting, and the people who can help.",
+    },
+    // The round 2 group; its words are `gamblingGuides` below.
+    "what-gambling-does": {
+      title: "What gambling does",
+      blurb: "What it costs, how it works on the brain, and where else it now turns up.",
     },
   },
 
@@ -1480,7 +1502,7 @@ export const support = {
     `How ${APP_NAME} is paid for: no advertising and no gambling money, only optional ` +
     "support from the people who use it. What your money does, and the limits on taking it.",
 
-  title: "Keeping this going",
+  title: "Support Middlemost",
   lede:
     "There is no advertising here and no money from gambling companies. That is the point of " +
     "the place, and it means the bills are paid by the person who built it and by the " +
@@ -1522,14 +1544,14 @@ export const support = {
   pointsBody: (rules: GameRules) =>
     `You never need to: everyone starts with ${rules.signup_bonus.display} points and gets ` +
     `${rules.daily_topup.display} more every day, free. But if you would like a bigger ` +
-    "balance to play with you can buy one, and the money goes to keeping the site running.",
+    "balance you can buy one, and the money goes to keeping the site running.",
   pointsPriceLabel: "Packs",
   pointsPack: (pointsDisplay: string, cost: string) => `${pointsDisplay} points for ${cost}`,
   pointsTermsTitle: "The terms, in full",
   pointsTerms: (rules: GameRules) => [
     "Points have no cash value. They cannot be cashed out, transferred or exchanged for " +
     "anything, whether they were bought or free. You are paying to support the site and " +
-    "to have more to play with, and for nothing else.",
+    "to have more points, and for nothing else.",
     "One price per point. A bigger pack is never cheaper per point, so there is no reason " +
     "to buy more than you want.",
     `No account can spend more than ${price(rules.shop.monthly_cap_cents, rules.shop.currency)} ` +
@@ -1566,11 +1588,11 @@ export const support = {
       cta: "Write an article",
     },
     {
-      title: "Tell one person",
+      title: "Tell others about us",
       body:
         "Somebody you know likes calling elections or the price of Bitcoin, or is trying to " +
-        "bet less. A link from a friend does more than any advertisement this site will " +
-        "never buy.",
+        "bet less. A link from a friend does more than any advertisement, and this site " +
+        "buys none.",
       href: "/",
       cta: "Go to the front page",
     },
@@ -1730,18 +1752,54 @@ export const home = {
     source: (label: string) => `Source: ${label}`,
     figuresOpen: "Show the figures",
     figuresCaption: (title: string) => `The figures behind: ${title}`,
+    // The guide the explainers are drawn from, and the paper behind each
+    // picture under a short name. Every link is one of that guide's sources.
+    guideHref: "/articles/how-gambling-hacks-the-brain",
+    sources: {
+      harrigan: {
+        label: "Harrigan and Dixon, 2009, Journal of Gambling Issues",
+        href: "https://doi.org/10.4309/jgi.2009.23.5",
+      },
+      clark: {
+        label: "Clark and others, 2009, Neuron",
+        href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2658737/",
+      },
+      pisklak: {
+        label: "Pisklak, Yong and Spetch, 2020, Journal of Gambling Studies",
+        href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7214505/",
+      },
+      james: {
+        label: "James, O'Malley and Tunney, 2016, Frontiers in Psychology",
+        href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4735408/",
+      },
+    },
 
     sims: {
       // The house edge over many bets. Its arithmetic is shown in one line.
       // Amounts are money in the reader's words ("$10"), never points.
       edge: {
+        kicker: "A simulation",
         title: "The house edge always arrives",
         what: "The same small edge, taken from every bet.",
-        choose: "Choose a game",
+        // The figures, all from one paper (sources.harrigan): three versions
+        // of one video slot, by the share of the money bet that each pays
+        // back; a spin about every 3 seconds, which is 1,200 an hour; and
+        // the paper's own $1 a spin. The 40 players are the picture's choice.
+        versions: [0.962, 0.925, 0.85],
+        bets: 1200,
+        stake: 1,
+        secondsPerBet: 3,
+        players: 40,
+        intro:
+          "Three versions of one video slot look the same to a player. Each pays back a " +
+          "different share of the money bet.",
+        choose: "Choose a version",
+        version: (returns: string) => `Pays back ${returns}`,
         legend: {
           paths: "Simulated players",
           expected: "The average, by arithmetic",
           start: "Where everyone starts",
+          others: "The other two versions, on average",
         },
         result: (bets: string, stake: string, loss: string) =>
           `After ${bets} bets of ${stake}, the average player is down ${loss}.`,
@@ -1752,28 +1810,174 @@ export const home = {
             ? `None of these ${players} simulated players is ahead after ${bets} bets.`
             : `${ahead} of these ${players} simulated players ${ahead === 1 ? "is" : "are"} ` +
               `ahead after ${bets} bets.`,
+        everAhead: (ever: number, players: number) =>
+          ever === players
+            ? `All ${players} were ahead at some point on the way.`
+            : `${ever} of the ${players} were ahead at some point on the way.`,
         hook:
-          "Some players are ahead for a while. Over more bets, the edge catches up with " +
-          "almost all of them.",
+          "Being ahead for a while is common. Over more bets, the edge catches up with " +
+          "almost everyone.",
+        hour: (bets: string, seconds: string) =>
+          `${bets} bets is about an hour on a video slot, at a spin every ${seconds} seconds.`,
+        // The one place the picture is simpler than the machine.
+        model: (stake: string) =>
+          `Each simulated bet wins ${stake} or loses ${stake}. A real slot pays in many sizes, ` +
+          "and only its average is modelled here.",
+        aheadMark: (ahead: number) => `${ahead} ahead`,
+        axisBets: (bets: string) => `${bets} bets`,
+        // The chart in words, for a reader who cannot see it.
+        alt: (version: string, result: string, ahead: string, everAhead: string) =>
+          `A chart of a slot that ${version.toLowerCase()}. ${result} ${ahead} ${everAhead}`,
+        table: {
+          version: "Version",
+          edge: "House edge",
+          average: (bets: string, stake: string) => `Average after ${bets} bets of ${stake}`,
+          everAhead: (players: number) => `Ahead at some point, of ${players} simulated players`,
+          ahead: (players: number, bets: string) =>
+            `Ahead after ${bets} bets, of ${players} simulated players`,
+          exact: (bets: string) => `Chance of being ahead after ${bets} bets, by arithmetic`,
+        },
       },
       // The near miss: a field of outcomes, in the shares the cited study used.
       nearMiss: {
+        kicker: "A study from 2009",
         title: "A near miss is a loss",
         what: "What a near miss pays, and how people in a study rated it.",
+        // The study's own design (sources.clark): 60 spins, a win on 1 in 6,
+        // a near miss on 2 in 6, a clear miss on 3 in 6. A win paid £0.50 and
+        // nothing else paid. 40 volunteers rated the spins; 15 more were scanned.
+        spins: { win: 10, nearMiss: 20, miss: 30 },
+        winPays: 0.5,
+        volunteers: 40,
+        intro: (volunteers: string, spins: string) =>
+          `${volunteers} volunteers each played ${spins} spins of a simple slot game. The symbol ` +
+          "they needed stopped on the line, one step from it, or further away.",
         legend: { win: "Win", nearMiss: "Near miss", miss: "Clear miss" },
+        where: { win: "On the line", nearMiss: "One step from the line", miss: "Further away" },
+        plural: { win: "wins", nearMiss: "near misses", miss: "clear misses" },
+        of: (count: string, total: string) => `${count} of ${total}`,
+        nothing: "nothing",
+        kind: (count: string, total: string, plural: string, paid: string) =>
+          `${count} of the ${total} spins were ${plural}. Each paid ${paid}.`,
+        // One spin, when a reader points at it: "Spin 14: Near miss. It paid nothing."
+        cellPaid: (cell: string, paid: string) => `${cell}. It paid ${paid}.`,
+        // The measured response. The paper reports each difference as a
+        // test, with no averages in its text, so a row gives a direction
+        // ("up", "down") and never a size.
+        after: "After a near miss, compared with a clear miss",
+        responses: [
+          {
+            what: "How pleased people said they were",
+            result: "Less",
+            direction: "down",
+            reported: "t(39) = −2.75, p = 0.009",
+          },
+          {
+            what: "How much they wanted to keep playing",
+            result: "More",
+            direction: "up",
+            reported: "t(39) = 2.66, p = 0.011",
+          },
+          {
+            what: "Activity in two brain areas that also respond to wins",
+            result: "More",
+            direction: "up",
+            reported: "15 more volunteers, in a brain scanner",
+          },
+        ],
+        ratingsNote:
+          "The two ratings are from spins where the volunteer chose the symbol. The paper " +
+          "reports each difference as a test, so the arrows show direction and not size.",
+        machines:
+          "Machines are built to show near misses. On one real reel, the top symbol stopped " +
+          "on the line 1 time in 72. It stopped next to the line 10 times in 72.",
+        debate:
+          "Whether near misses make people gamble for longer is still debated. A 2020 review " +
+          "found “inconsistent results and inconclusive evidence”.",
+        table: {
+          outcome: "Outcome",
+          where: "Where the symbol stopped",
+          spins: (total: string) => `Spins, of ${total}`,
+          paid: "Paid",
+          measure: "Measured",
+          direction: "After a near miss, compared with a clear miss",
+          reported: "As the paper reports it",
+        },
         shares: (wins: string, nearMisses: string, misses: string, total: string) =>
           `Of ${total} spins, ${wins} win, ${nearMisses} are near misses and ${misses} are ` +
           "clear misses.",
         pays: "A near miss pays exactly what a clear miss pays: nothing.",
         cell: (index: number, kind: string) => `Spin ${index}: ${kind}`,
       },
-      // Random rewards: the same rewards on a fixed count and at random.
+      // Random rewards. The evidence compares wins that are common with wins
+      // that are rare, both at random. It does not show that random pay holds
+      // people longer than pay on a fixed count (the paper says head-to-head
+      // studies "have not shown clear differences"), so the picture is the
+      // experiment's own two groups and `debate` says what is not known.
       random: {
-        title: "Rewards at random",
-        what: "The same number of rewards, on a fixed count and at random.",
-        legend: { fixed: "On a fixed count", random: "At random" },
-        same: (rewards: string) =>
-          `Both rows pay out ${rewards} times. Only the timing differs.`,
+        kicker: "An experiment from 2016",
+        title: "Rare, random wins kept people gambling for longer",
+        what: "Two groups, paid at random on most gambles or on few. Then the wins stopped.",
+        // The experiment's design (sources.james): 122 people, wins at
+        // random on 70% or 30% of gambles, then 50 gambles on which no win
+        // was possible. The picture's own choices: 50 simulated gambles
+        // before the wins stop, and a losing run of 5 as the thing to find.
+        rates: [0.7, 0.3],
+        people: 122,
+        after: 50,
+        before: 50,
+        run: 5,
+        intro: (people: string, high: string, low: string, after: string) =>
+          `${people} people played a simulated slot machine that paid at random. Some were paid ` +
+          `on ${high} of gambles, others on ${low}. Then, with no warning, it stopped paying ` +
+          `for ${after} gambles.`,
+        finding: (low: string, after: string) =>
+          `The people paid on ${low} of gambles chose to gamble on more of those ${after}.`,
+        reason: "One likely reason: when wins are rare, a run of losses looks like normal play.",
+        paidOn: (rate: string) => `Paid on ${rate} of gambles`,
+        zones: {
+          before: (gambles: string) => `${gambles} gambles while the machine pays`,
+          after: (gambles: string) => `${gambles} gambles after the wins stop`,
+        },
+        legend: {
+          win: "A win",
+          loss: "No win",
+          run: (run: string) => `${run} or more losses in a row`,
+        },
+        // The figure over each row, and its arithmetic in one line.
+        runChance: (run: string) => `Chance that ${run} gambles in a row all lose`,
+        oneIn: (times: string) => `1 in ${times}`,
+        arithmetic: (lose: string, run: number, chance: string) =>
+          `${Array.from({ length: run }, () => lose).join(" × ")} = ${chance}`,
+        measured: {
+          label: "In the experiment",
+          high: "Stopped gambling sooner",
+          low: "Kept gambling for longer",
+        },
+        // One row in words, for a reader who cannot see it.
+        alt: (paidOn: string, wins: string, before: string, runs: number, run: string, after: string) =>
+          `${paidOn}: ${wins} wins in ${before} simulated gambles, with ` +
+          (runs === 0
+            ? `no run of ${run} or more losses`
+            : runs === 1
+              ? `1 run of ${run} or more losses`
+              : `${runs} runs of ${run} or more losses`) +
+          `. Then ${after} gambles with no win.`,
+        simulated:
+          "The dots are a simulation of the experiment's design, not its data. The paper " +
+          "gives its group averages only as a chart.",
+        debate:
+          "Whether random pay holds people longer than pay on a fixed count is less clear. " +
+          "Head-to-head studies “have not shown clear differences”, the same authors write.",
+        table: {
+          group: "Group",
+          lose: "Chance that one gamble loses",
+          run: (run: string) => `Chance that ${run} in a row all lose`,
+          oneIn: "About 1 time in",
+          runs: (run: string, before: string) =>
+            `Runs of ${run} or more losses in the ${before} simulated gambles`,
+          measured: "In the experiment, after the wins stopped",
+        },
       },
       // Optional fourth: a "win" smaller than the stake.
       lossWin: {

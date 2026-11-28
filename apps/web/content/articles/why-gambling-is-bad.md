@@ -1,7 +1,7 @@
 ---
 title: "Why gambling is bad: what it costs in money, health and lives"
 description: "Most people who gamble lose a little. A small group loses most of the money, and the harm reaches their health, their families and sometimes their lives."
-topic: stepping-back
+topic: what-gambling-does
 published: 2026-11-28
 updated: 2026-11-28
 sources:
@@ -102,7 +102,7 @@ Violence at home is part of the picture. A review of 14 studies found that 38.1%
 
 Risk depends on the product. The 2024 review compared the share of each product's users who had problematic gambling.
 
-| Product | Users with problematic gambling |
+| Product [bars: Online casino games and slots have the highest share of users with problematic gambling] | Users with problematic gambling |
 | --- | --- |
 | Online casino games or slots | 15.8% |
 | Casino gambling | 10.0% |

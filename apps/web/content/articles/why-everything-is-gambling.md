@@ -1,7 +1,7 @@
 ---
 title: "Why everything is gambling now, from sports apps to video games"
 description: "How the parts of a bet spread into sports apps, news markets, trading apps and video games, what the evidence says about harm, and where a bet begins."
-topic: stepping-back
+topic: what-gambling-does
 published: 2026-11-28
 updated: 2026-11-28
 sources:

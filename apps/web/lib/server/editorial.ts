@@ -19,7 +19,7 @@ import matter from "gray-matter";
  * lib/server/articles.ts.
  */
 
-export const TOPICS = ["prediction-markets", "odds", "stepping-back"] as const;
+export const TOPICS = ["prediction-markets", "what-gambling-does", "odds", "stepping-back"] as const;
 export type Topic = (typeof TOPICS)[number];
 
 export type EditorialSource = { label: string; href: string };

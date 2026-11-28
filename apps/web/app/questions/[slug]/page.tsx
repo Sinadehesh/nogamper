@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { QuestionFigures, StateLine, meaningOf, outcomeOf, outcomeWord } from "@/components/questions/Question";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { LineChart } from "@/components/viz";
-import { PRICE_SOURCE, questionPage } from "@/lib/content";
+import { PRICE_SOURCE, peopleThink, questionPage } from "@/lib/content";
 import { categoryLabel, t } from "@/lib/copy";
 import { dateTimeUtc } from "@/lib/format";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
@@ -260,7 +260,9 @@ export default async function QuestionPage({ params }: Props) {
           ) : null}
 
           <div className="dp-end">
-            <p className="dp-small">{PRICE_SOURCE}</p>
+            <p className="dp-small">
+              {peopleThink.who} {PRICE_SOURCE}
+            </p>
             <p>
               <Link href="/moves" className="link">
                 {questionPage.movesLink}

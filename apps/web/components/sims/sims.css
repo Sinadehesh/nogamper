@@ -1,0 +1,1249 @@
+/* ---------------------------------------------------------------------------
+   "The brain on gambling": the front page's explainers (components/sims).
+
+   In the `components` layer, after the kit and before Tailwind's utilities,
+   like components/viz/viz.css. The order is stated again because a
+   component's stylesheet can reach the browser before globals.css does.
+
+   Each explainer is a plate: a kicker, a title that states the finding, one
+   large figure, the picture in a well of the page's own evening blue, and
+   the source underneath. The layout follows the width the plate is given
+   (a container query on .sm), not the window, so the section reads the same
+   in a column beside the guides and across a whole page.
+
+   Colour is tokens only (Evening sky, lib/palette.ts). The accent marks the
+   thing being explained: the average line, a win, the direction of a
+   measured response. Everything else is ink at a few strengths. Nothing is
+   red or green, and nothing looks like a machine: marks are dots and lines.
+
+   Motion: a picture draws in once when it comes on screen and once for each
+   press, in 600 ms at most, and not at all for a reader who asks for less
+   motion. Figures never count up: they are replaced.
+   -------------------------------------------------------------------------- */
+
+@layer theme, base, kit, components, utilities;
+
+@layer components {
+  .sm {
+    --sm-hair: color-mix(in oklab, var(--ink) 9%, transparent);
+    --sm-hair-strong: color-mix(in oklab, var(--ink) 26%, transparent);
+    --sm-tint: color-mix(in oklab, var(--ink) 5%, transparent);
+    --sm-path: color-mix(in oklab, var(--ink) 24%, transparent);
+    --sm-glow: color-mix(in oklab, var(--accent) 50%, transparent);
+    /* The well a picture sits in: the page's blue, a step below the plate. */
+    --sm-well: color-mix(in oklab, var(--bg) 64%, var(--surface));
+    container: sm / inline-size;
+    display: grid;
+    gap: var(--s-4);
+    color: var(--ink);
+    font-family: var(--font-text);
+  }
+
+  .sm-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .sm-note {
+    max-width: 60ch;
+    font-size: var(--t-small);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .sm-list {
+    display: grid;
+    gap: var(--s-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* ----- the plate --------------------------------------------------------- */
+
+  .sm-plate {
+    --viz-ground: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: linear-gradient(180deg, color-mix(in oklab, var(--raised) 46%, var(--surface)) 0, var(--surface) 180px);
+    box-shadow: inset 0 1px 0 var(--edge-light);
+  }
+
+  .sm-plate > article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "main" "pic" "side" "more" "foot";
+    gap: var(--s-5);
+    padding: clamp(16px, 5.5cqi, 32px);
+  }
+
+  .sm-live,
+  .sm-view {
+    display: contents;
+  }
+
+  .sm-head {
+    grid-area: head;
+  }
+
+  .sm-main,
+  .sm-side {
+    grid-area: main;
+    display: grid;
+    align-content: start;
+    gap: var(--s-4);
+  }
+
+  /* What follows the picture on a narrow plate, and sits under the main
+     words beside it on a wide one. */
+  .sm-side {
+    grid-area: side;
+  }
+
+  /* A picture is a container of its own (smpic): what is drawn inside it
+     follows the picture's width, whichever layout the plate is in. */
+  .sm-pic {
+    container: smpic / inline-size;
+    grid-area: pic;
+    min-width: 0;
+    align-self: start;
+    padding: clamp(12px, 3.6cqi, 20px);
+    border-radius: 16px;
+    background: var(--sm-well);
+    box-shadow: inset 0 0 0 1px var(--sm-hair);
+  }
+
+  .sm-more {
+    grid-area: more;
+    display: grid;
+    gap: var(--s-3);
+    justify-items: start;
+  }
+
+  .sm-foot {
+    grid-area: foot;
+    padding-top: var(--s-2);
+    border-top: 1px solid var(--line);
+  }
+
+  @container sm (min-width: 760px) {
+    .sm-plate > article {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: var(--s-7);
+    }
+
+    .sm-plate--split > article {
+      grid-template-areas: "head pic" "main pic" "side pic" "more more" "foot foot";
+      grid-template-rows: auto auto 1fr auto auto;
+    }
+
+    .sm-plate--wide > article {
+      grid-template-areas: "head main" "pic pic" "more more" "foot foot";
+    }
+
+    .sm-more {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--s-7);
+      align-items: start;
+    }
+
+    .sm-more > .sm-figures {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* ----- words ------------------------------------------------------------- */
+
+  .sm-kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.3;
+    color: var(--ink-2);
+  }
+
+  .sm-kicker__n {
+    display: inline-grid;
+    place-items: center;
+    min-width: 30px;
+    height: 22px;
+    padding: 0 7px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 11px;
+    color: var(--ink-2);
+  }
+
+  .sm-title {
+    margin-top: var(--s-3);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.15rem + 1.9cqi, 2rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .sm-what {
+    margin-top: var(--s-2);
+    max-width: 46ch;
+    font-size: var(--t-body);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .sm-text {
+    max-width: 62ch;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .sm-lead {
+    max-width: 44ch;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+  }
+
+  .sm-small {
+    max-width: 62ch;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .sm-label {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+
+  /* The one large figure of a plate. Proportional digits through <Figure>. */
+  .sm-result {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .sm-hero {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 1.5rem + 5cqi, 4.5rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  @container sm (min-width: 760px) {
+    .sm-hero {
+      font-size: clamp(3.25rem, 0.3rem + 6.4cqi, 4.5rem);
+    }
+  }
+
+  .sm-stat {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.3rem + 2.2cqi, 2.375rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  /* A line of arithmetic, set as arithmetic. */
+  .sm-sum {
+    justify-self: start;
+    max-width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--sm-hair);
+    border-radius: 10px;
+    background: var(--sm-tint);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .sm-sum code {
+    font: inherit;
+    color: inherit;
+    background: none;
+    padding: 0;
+  }
+
+  .sm-link {
+    color: var(--ink-2);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color var(--dur) var(--ease), color var(--dur) var(--ease);
+  }
+
+  .sm-link:hover {
+    color: var(--ink);
+    text-decoration-color: currentColor;
+  }
+
+  .sm-link:focus-visible,
+  .sm-btn:focus-visible,
+  .sm-seg__opt:focus-visible,
+  .sm-kind:focus-visible,
+  .sm-figures > summary:focus-visible,
+  .sm-tablewrap:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .sm-sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  /* A link on a line of its own keeps a finger's height. */
+  .sm-sources a,
+  .sm-link--row {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .sm-link--row {
+    font-size: 14px;
+  }
+
+  /* ----- controls ---------------------------------------------------------- */
+
+  .sm-choose {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .sm-seg {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--sm-well);
+  }
+
+  .sm-seg__opt {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--ink-2);
+  }
+
+  button.sm-seg__opt {
+    cursor: pointer;
+    transition:
+      background-color var(--dur) var(--ease),
+      color var(--dur) var(--ease);
+  }
+
+  button.sm-seg__opt:hover {
+    color: var(--ink);
+    background: var(--sm-tint);
+  }
+
+  .sm-seg__opt[aria-pressed="true"],
+  .sm-seg__opt[data-on="true"] {
+    color: var(--ink);
+    background: var(--raised);
+    box-shadow:
+      inset 0 0 0 1px var(--line-strong),
+      inset 0 1px 0 var(--edge-light);
+  }
+
+  .sm-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ink);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color var(--dur) var(--ease);
+  }
+
+  .sm-btn:hover {
+    border-color: color-mix(in oklab, var(--ink) 52%, transparent);
+  }
+
+  /* A control's place at rest, before the browser has made the plate live:
+     the space without the control. */
+  .sm-ghost {
+    visibility: hidden;
+  }
+
+  .sm-under {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin-top: var(--s-4);
+  }
+
+  .sm-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+
+  .sm-key {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sm-key::before {
+    content: "";
+    flex: none;
+    width: 18px;
+    height: 0;
+    border-top: 2px solid var(--accent);
+    border-radius: 2px;
+  }
+
+  .sm-key--path::before {
+    border-top: 1px solid color-mix(in oklab, var(--ink) 56%, transparent);
+  }
+
+  .sm-key--other::before {
+    border-top: 1px dashed color-mix(in oklab, var(--ink) 56%, transparent);
+  }
+
+  .sm-key--start::before {
+    border-top: 1px solid var(--sm-hair-strong);
+  }
+
+  /* Two forms of one label: the name on a wide picture, the short form on
+     a narrow one (with the name in the legend). */
+  .sm-narrow,
+  .sm-key.sm-narrow {
+    display: none;
+  }
+
+  @container smpic (max-width: 519px) {
+    .sm-wide {
+      display: none;
+    }
+
+    .sm-narrow {
+      display: inline;
+    }
+
+    .sm-key.sm-narrow {
+      display: inline-flex;
+    }
+  }
+
+  .sm-key--win::before,
+  .sm-key--loss::before {
+    width: 8px;
+    height: 8px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .sm-key--loss::before {
+    width: 4px;
+    height: 4px;
+    margin-inline: 2px;
+    background: var(--no-mark);
+  }
+
+  .sm-key--run::before {
+    border-top: 2px solid var(--ink-2);
+  }
+
+  /* ----- 1. the house edge: a fan of paths ---------------------------------- */
+
+  .sm-edge__plot {
+    position: relative;
+    height: clamp(220px, 70cqi, 340px);
+    margin-right: 6px;
+  }
+
+  /* Beside the words, the plot is as tall as they are long. */
+  @container sm (min-width: 760px) {
+    .sm-edge__plot {
+      height: 340px;
+    }
+  }
+
+  .sm-edge__run {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* The pictures are drawn in their own units (kept points across, money
+     down) and stretched to the plot, so every stroke is non-scaling. */
+  .sm-edge__svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    overflow: visible;
+  }
+
+  .sm-edge__svg path {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .sm-edge__grid {
+    stroke: var(--sm-hair);
+    stroke-width: 1;
+  }
+
+  .sm-edge__zero {
+    stroke: var(--sm-hair-strong);
+    stroke-width: 1;
+  }
+
+  .sm-edge__other {
+    stroke: color-mix(in oklab, var(--ink) 50%, transparent);
+    stroke-width: 1;
+    stroke-dasharray: 2 5;
+  }
+
+  .sm-edge__path {
+    stroke: var(--sm-path);
+    stroke-width: 1;
+    stroke-linejoin: round;
+  }
+
+  .sm-edge__path.is-ahead {
+    stroke: color-mix(in oklab, var(--ink) 78%, transparent);
+  }
+
+  .sm-edge__avg {
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+
+  /* The glow is on the layer, in screen pixels: on the path it would be
+     stretched with the picture. */
+  .sm-edge__svg--glow {
+    filter: drop-shadow(0 0 7px var(--sm-glow));
+  }
+
+  .sm-edge__end,
+  .sm-edge__dot {
+    position: absolute;
+    right: 0;
+    border-radius: 50%;
+    translate: 50% -50%;
+  }
+
+  .sm-edge__end {
+    width: 5px;
+    height: 5px;
+    background: color-mix(in oklab, var(--ink) 46%, var(--sm-well));
+  }
+
+  .sm-edge__end[data-ahead="true"] {
+    width: 6px;
+    height: 6px;
+    background: var(--ink);
+  }
+
+  .sm-edge__dot {
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    box-shadow:
+      0 0 0 2px var(--sm-well),
+      0 0 14px var(--sm-glow);
+  }
+
+  .sm-edge__tick,
+  .sm-edge__ahead {
+    position: absolute;
+    white-space: nowrap;
+    text-shadow:
+      0 0 4px var(--sm-well),
+      0 0 4px var(--sm-well),
+      0 0 2px var(--sm-well);
+  }
+
+  .sm-edge__tick {
+    left: 0;
+    translate: 0 calc(-100% - 4px);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    color: var(--muted);
+  }
+
+  .sm-edge__tick--start {
+    color: var(--ink-2);
+  }
+
+  .sm-edge__tick--start .sm-wide {
+    font-family: var(--font-text);
+    font-size: 12px;
+  }
+
+  .sm-edge__ahead {
+    right: 12px;
+    translate: 0 calc(-100% - 6px);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .sm-edge__x {
+    position: relative;
+    height: 14px;
+    margin: 8px 6px 0 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    color: var(--muted);
+  }
+
+  .sm-edge__x span {
+    position: absolute;
+    top: 0;
+    translate: -50% 0;
+    white-space: nowrap;
+  }
+
+  .sm-edge__x span:first-child {
+    translate: 0 0;
+  }
+
+  .sm-edge__x span:last-child {
+    translate: -100% 0;
+  }
+
+  /* On a narrow plot the last two labels would touch, and the count of
+     players ahead would run into the label of the line (the sentence under
+     the chart gives the count). */
+  @container smpic (max-width: 379px) {
+    .sm-edge__x span:nth-last-child(2),
+    .sm-edge__ahead {
+      display: none;
+    }
+  }
+
+  /* ----- 2. a near miss: a field of spins ------------------------------------ */
+
+  .sm-after {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .sm-resp {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .sm-resp__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sm-resp__what {
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--ink-2);
+  }
+
+  .sm-resp__val {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 4.5em;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  /* A mark, not a word: it may wear the accent. */
+  .sm-arrow {
+    flex: none;
+    color: var(--accent);
+    filter: drop-shadow(0 0 6px var(--sm-glow));
+  }
+
+  .sm-field {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 4px;
+    margin-top: var(--s-4);
+  }
+
+  @container smpic (min-width: 360px) {
+    .sm-field {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 5px;
+    }
+  }
+
+  @container smpic (min-width: 600px) {
+    .sm-field {
+      grid-template-columns: repeat(15, minmax(0, 1fr));
+      gap: 6px;
+    }
+  }
+
+  /* One spin: the line, and where the symbol stopped against it. */
+  .sm-cell {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 6px;
+    background: var(--sm-tint);
+    transition:
+      opacity var(--dur) var(--ease),
+      box-shadow var(--dur) var(--ease);
+  }
+
+  .sm-cell::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 14%;
+    right: 14%;
+    height: 1px;
+    translate: 0 -50%;
+    background: color-mix(in oklab, var(--ink) 34%, transparent);
+  }
+
+  .sm-cell::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: calc(50% + var(--sm-at, 0) * 12.5%);
+    width: 20%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    translate: -50% -50%;
+    background: var(--no-mark);
+  }
+
+  .sm-cell--win::before {
+    background: color-mix(in oklab, var(--accent) 62%, transparent);
+  }
+
+  .sm-cell--win::after {
+    width: 30%;
+    background: var(--accent);
+    box-shadow: 0 0 9px var(--sm-glow);
+  }
+
+  .sm-cell--nearMiss::after {
+    width: 26%;
+    background: var(--ink);
+  }
+
+  .sm-field[data-live] .sm-cell {
+    cursor: pointer;
+  }
+
+  .sm-field[data-kind="win"] .sm-cell:not(.sm-cell--win),
+  .sm-field[data-kind="nearMiss"] .sm-cell:not(.sm-cell--nearMiss),
+  .sm-field[data-kind="miss"] .sm-cell:not(.sm-cell--miss) {
+    opacity: 0.32;
+  }
+
+  .sm-field[data-kind="win"] .sm-cell--win,
+  .sm-field[data-kind="nearMiss"] .sm-cell--nearMiss,
+  .sm-field[data-kind="miss"] .sm-cell--miss {
+    box-shadow: inset 0 0 0 1px var(--sm-hair-strong);
+  }
+
+  .sm-field .sm-cell[data-point] {
+    opacity: 1;
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+  }
+
+  .sm-kinds {
+    display: grid;
+    gap: 6px;
+    margin-top: var(--s-4);
+  }
+
+  .sm-kind {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    grid-template-areas: "mark name n" "mark where n";
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 1px;
+    min-height: 44px;
+    padding: 7px 12px 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    text-align: left;
+    color: var(--ink);
+  }
+
+  button.sm-kind {
+    cursor: pointer;
+    transition:
+      background-color var(--dur) var(--ease),
+      border-color var(--dur) var(--ease);
+  }
+
+  button.sm-kind:hover {
+    background: var(--sm-tint);
+  }
+
+  .sm-kind[aria-pressed="true"] {
+    border-color: var(--line-strong);
+    background: var(--raised);
+    box-shadow: inset 0 1px 0 var(--edge-light);
+  }
+
+  .sm-kind__mark {
+    grid-area: mark;
+    width: 24px;
+  }
+
+  .sm-kind__name {
+    grid-area: name;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .sm-kind__where {
+    grid-area: where;
+    font-size: 12px;
+    line-height: 1.3;
+    color: var(--muted);
+  }
+
+  .sm-kind__n {
+    grid-area: n;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  @container smpic (min-width: 400px) {
+    .sm-kind {
+      grid-template-columns: 24px 6.2em minmax(0, 1fr) auto;
+      grid-template-areas: "mark name where n";
+    }
+
+    .sm-kind__where {
+      font-size: 13px;
+    }
+  }
+
+  .sm-readout {
+    min-height: 2.9em;
+    margin-top: var(--s-3);
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  /* ----- 3. wins at random: two rows of gambles ------------------------------- */
+
+  .sm-rnd {
+    display: grid;
+    gap: var(--s-5);
+  }
+
+  .sm-rnd__group {
+    display: grid;
+    gap: var(--s-3);
+  }
+
+  .sm-rnd__group + .sm-rnd__group {
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--sm-hair);
+  }
+
+  .sm-rnd__top {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .sm-rnd__name {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .sm-rnd__stat {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 6px 16px;
+  }
+
+  @container smpic (min-width: 500px) {
+    .sm-rnd__stat {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .sm-rnd__stat .sm-small {
+      max-width: 20ch;
+    }
+  }
+
+  .sm-rnd__tape {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .sm-rnd__zone {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    padding: 10px;
+    border-radius: 10px;
+  }
+
+  /* After the wins stop: the same row, on a paler ground. */
+  .sm-rnd__zone--after {
+    background: var(--sm-tint);
+    box-shadow: inset 0 0 0 1px var(--sm-hair);
+  }
+
+  .sm-rnd__label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .sm-rnd__cells {
+    display: grid;
+    grid-template-columns: repeat(25, minmax(0, 1fr));
+    row-gap: 4px;
+  }
+
+  @container smpic (min-width: 580px) {
+    .sm-rnd__tape {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .sm-rnd__zone {
+      padding: 10px 8px 12px;
+      border-radius: 0;
+    }
+
+    .sm-rnd__zone:first-child {
+      padding-left: 0;
+    }
+
+    .sm-rnd__zone--after {
+      border-radius: 10px;
+    }
+
+    .sm-rnd__cells {
+      grid-template-columns: repeat(50, minmax(0, 1fr));
+    }
+  }
+
+  @container smpic (min-width: 940px) {
+    .sm-rnd__group {
+      grid-template-columns: 292px minmax(0, 1fr);
+      column-gap: var(--s-6);
+      align-items: start;
+    }
+
+    .sm-rnd__stat {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sm-tick::before {
+      width: 4px;
+      height: 4px;
+    }
+
+    .sm-tick--win::before {
+      width: 9px;
+      height: 9px;
+    }
+  }
+
+  /* One gamble: a dot, large and lit for a win. The rule under it marks a
+     losing run of the length the plate is about. */
+  .sm-tick {
+    position: relative;
+    display: block;
+    height: 20px;
+  }
+
+  .sm-tick::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    translate: -50% -50%;
+    background: var(--no-mark);
+  }
+
+  .sm-tick--win::before {
+    width: min(7px, 86%);
+    height: auto;
+    aspect-ratio: 1;
+    background: var(--accent);
+    box-shadow: 0 0 7px var(--sm-glow);
+  }
+
+  .sm-tick--dry::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1px;
+    height: 2px;
+    background: var(--ink-2);
+  }
+
+  .sm-rnd__found {
+    display: grid;
+    gap: 2px;
+    margin-top: 2px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .sm-rnd__found-k {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  /* ----- the figures behind a picture ---------------------------------------- */
+
+  .sm-figures {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .sm-figures > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+    list-style: none;
+    transition: border-color var(--dur) var(--ease);
+  }
+
+  .sm-figures > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sm-figures > summary:hover {
+    border-color: color-mix(in oklab, var(--ink) 52%, transparent);
+  }
+
+  .sm-figures > summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin-top: -3px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  .sm-figures[open] > summary::after {
+    margin-top: 3px;
+    transform: rotate(-135deg);
+  }
+
+  .sm-figures__body {
+    display: grid;
+    gap: var(--s-3);
+    margin-top: var(--s-3);
+  }
+
+  .sm-tablewrap {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .sm-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .sm-table th,
+  .sm-table td {
+    padding: 8px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--sm-hair);
+    text-align: left;
+    vertical-align: top;
+    font-weight: 400;
+    background: none;
+  }
+
+  .sm-table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .sm-table thead th {
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+
+  .sm-table tbody th {
+    min-width: 11em;
+    color: var(--ink-2);
+  }
+
+  .sm-table td {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ----- motion --------------------------------------------------------------
+     Only where the browser has made a plate live (.is-armed, .is-seen), and
+     only for a reader who has not asked for less motion. */
+
+  @media (prefers-reduced-motion: no-preference) {
+    .is-armed .sm-draw {
+      clip-path: inset(-16px 100% -16px -16px);
+    }
+
+    .is-seen .sm-draw {
+      animation: sm-wipe 600ms cubic-bezier(0.3, 0.7, 0.2, 1) both;
+    }
+
+    .is-armed .sm-pop,
+    .is-armed .sm-field .sm-cell,
+    .is-armed .sm-tick {
+      opacity: 0;
+    }
+
+    .is-seen .sm-pop {
+      animation: sm-fade 160ms 440ms backwards;
+    }
+
+    .is-seen .sm-field .sm-cell {
+      animation: sm-fade 220ms calc(var(--i, 0) * 6ms) backwards;
+    }
+
+    .is-seen .sm-tick {
+      animation: sm-fade 180ms calc(var(--i, 0) * 4ms) backwards;
+    }
+
+    @keyframes sm-wipe {
+      from {
+        clip-path: inset(-16px 100% -16px -16px);
+      }
+      to {
+        clip-path: inset(-16px -16px -16px -16px);
+      }
+    }
+
+    @keyframes sm-fade {
+      from {
+        opacity: 0;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sm *,
+    .sm *::after {
+      transition: none;
+    }
+  }
+
+  /* In a forced-colours mode a mark drawn as a background would vanish:
+     the marks keep their own colours there. Every picture also has its
+     words and its table. */
+  @media (forced-colors: active) {
+    .sm-cell::before,
+    .sm-cell::after,
+    .sm-tick::before,
+    .sm-tick::after,
+    .sm-edge__end,
+    .sm-edge__dot,
+    .sm-key::before {
+      forced-color-adjust: none;
+    }
+  }
+}

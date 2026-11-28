@@ -1,0 +1,84 @@
+/* ---------------------------------------------------------------------------
+   The ask: "Do you like what we do?", tell others, buy me a coffee. Inside the
+   page, never a pop-up. Two variants: the full block (a section of the front
+   page) and the compact line (the end of a guide, after a confirmed
+   prediction). Colours are tokens only.
+   --------------------------------------------------------------------------- */
+@layer theme, base, kit, components, utilities;
+
+@layer components {
+  .ask {
+    display: grid;
+    gap: var(--s-4);
+    padding: var(--s-6);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    box-shadow: inset 0 1px 0 var(--edge-light);
+  }
+  .ask__title {
+    max-width: 22em;
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .ask__body,
+  .ask__pays {
+    max-width: 46ch;
+    color: var(--ink-2);
+  }
+  .ask__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3);
+  }
+  .ask__fine {
+    max-width: 46ch;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  /* The quiet confirmation, said in words beside the buttons. The line keeps
+     its height when empty so nothing under it moves when it speaks. */
+  .ask__status {
+    min-height: 1.5em;
+    max-width: 46ch;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+
+  /* The compact variant: one line and the same buttons, no panel. */
+  .ask--compact {
+    gap: var(--s-3);
+    padding: var(--s-4) 0 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .ask--compact .ask__line {
+    max-width: 46ch;
+    color: var(--ink);
+  }
+  .ask--compact .ask__status {
+    min-height: 0;
+  }
+  .ask--compact .ask__status:empty {
+    display: none;
+  }
+  .ask--compact .btn {
+    min-height: 2.5rem;
+  }
+
+  @media (max-width: 639px) {
+    .ask {
+      padding: var(--s-5);
+    }
+    .ask--compact {
+      padding: var(--s-4) 0 0;
+    }
+  }
+}

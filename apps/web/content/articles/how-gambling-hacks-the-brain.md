@@ -1,7 +1,7 @@
 ---
 title: "How gambling hacks the brain: random rewards, near misses, speed"
 description: "Gambling products work on the way brains learn from reward: random payouts, near misses, losses that look like wins, and speed. What research shows."
-topic: odds
+topic: what-gambling-does
 published: 2026-11-28
 updated: 2026-11-28
 sources:
@@ -109,7 +109,7 @@ Machines that look identical can keep different shares. One version of a video s
 
 Fast, continuous gambling goes with the most harm. A 2021 analysis of 104 population surveys compared the odds of problem gambling among people who took part in each kind with people who did not.
 
-| Type of gambling | Odds of problem gambling |
+| Type of gambling [bars: Internet gambling goes with the highest odds of problem gambling, 7.59 times those of people who do not take part] | Odds of problem gambling, compared with people who do not take part |
 | --- | --- |
 | Internet gambling | 7.59 times |
 | Slot and gaming machines outside casinos | 7.20 times |

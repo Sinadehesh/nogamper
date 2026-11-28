@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 
+import { Ask } from "@/components/Ask";
 import { usePlayer } from "@/components/PlayerProvider";
 import { useSlip } from "@/components/SlipProvider";
 import { quotedPrices } from "@/components/game/context";
@@ -660,11 +661,13 @@ export function SlipPlaced({
   onSee,
   onDone,
   titleId,
+  donateUrl = "",
 }: {
   receipt: Receipt;
   onSee: () => void;
   onDone: () => void;
   titleId?: string;
+  donateUrl?: string;
 }) {
   const ownId = useId();
   const heading = useRef<HTMLHeadingElement>(null);
@@ -711,6 +714,8 @@ export function SlipPlaced({
           {t.placedDone}
         </button>
       </div>
+      {/* After the two buttons, so they stay in reach on a phone. */}
+      <Ask variant="compact" donateUrl={donateUrl} />
     </section>
   );
 }

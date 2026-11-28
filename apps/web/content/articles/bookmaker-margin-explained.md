@@ -95,7 +95,7 @@ There is one more property of the margin worth understanding, because it is the 
 
 When several bets are combined on one slip (a parlay, an accumulator, a same-game multi) the odds are multiplied together. So are the margins. If each pick returns, on average, 95.5% of what a fair price would, then two picks return 95.5% of 95.5%, and so on:
 
-| Picks on the slip | Average share of stakes kept |
+| Picks on the slip [bars: The more picks on one slip, the larger the share of stakes the bookmaker keeps] | Average share of stakes kept |
 | --- | --- |
 | 1 | 4.5% |
 | 2 | 8.8% |

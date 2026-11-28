@@ -126,8 +126,8 @@ const ITEMS: Item[] = [
   { id: "help", href: "/help", label: t.navHelpWord },
 ];
 
-/** The cards in the Guides panel: the three topics the guides page is in. */
-const GUIDE_TOPICS = ["prediction-markets", "odds", "stepping-back"] as const;
+/** The cards in the Guides panel: the topics the guides page is in. */
+const GUIDE_TOPICS = ["prediction-markets", "what-gambling-does", "odds", "stepping-back"] as const;
 
 /** The page's own word is "page"; the word of the section it sits in, "true". */
 function currentFor(path: string, href: string): "page" | "true" | undefined {
@@ -422,7 +422,7 @@ export function SiteHeader({ quiet = false }: { quiet?: boolean }) {
                         {GUIDE_TOPICS.map((topic) => (
                           <Link
                             key={topic}
-                            className="menu-card span-4"
+                            className="menu-card span-3"
                             href={`/articles#topic-${topic}`}
                             prefetch={false}
                           >
@@ -480,6 +480,10 @@ const FOOTER: FooterGroup[] = [
       {
         href: "/articles#topic-prediction-markets",
         label: articlesPage.topics["prediction-markets"].title,
+      },
+      {
+        href: "/articles#topic-what-gambling-does",
+        label: articlesPage.topics["what-gambling-does"].title,
       },
       { href: "/articles#topic-odds", label: articlesPage.topics.odds.title },
       { href: "/write", label: articlesPage.writeCta },

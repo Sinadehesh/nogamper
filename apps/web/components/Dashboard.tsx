@@ -54,9 +54,12 @@ export function Dashboard({
   purchase = null,
   links = {},
   asked = null,
+  donateUrl = "",
 }: {
   initialTab: Tab;
   purchase?: PurchaseReturn;
+  /** DONATE_URL, read on the server (the browser never sees the environment). */
+  donateUrl?: string;
   /** Each open question's public page, by its wording (see QuestionLinks). */
   links?: Readonly<Record<string, string>>;
   asked?: AskedQuestion | null;
@@ -72,6 +75,7 @@ export function Dashboard({
           rules={rules}
           onRules={setRules}
           asked={asked}
+          donateUrl={donateUrl}
         />
       </SlipProvider>
     </QuestionLinks>
@@ -154,12 +158,14 @@ function Screen({
   rules,
   onRules,
   asked,
+  donateUrl,
 }: {
   initialTab: Tab;
   purchase: PurchaseReturn;
   rules: MarketRules | null;
   onRules: (rules: MarketRules) => void;
   asked: AskedQuestion | null;
+  donateUrl: string;
 }) {
   const slip = useSlip();
   const wide = useWide();
@@ -291,7 +297,7 @@ function Screen({
                   {wide && hasPicks && rules ? (
                     <SlipRail rules={rules} prices={prices} onPlaced={onPlaced} onQuote={setQuote} />
                   ) : wide && placed ? (
-                    <SlipPlaced receipt={placed} onSee={seeForecasts} onDone={donePlacing} />
+                    <SlipPlaced receipt={placed} onSee={seeForecasts} onDone={donePlacing} donateUrl={donateUrl} />
                   ) : (
                     <SlipEmpty
                       maxLegs={maxLegs}
@@ -330,6 +336,7 @@ function Screen({
             titleId={placedTitleId}
             onSee={seeForecasts}
             onDone={donePlacing}
+            donateUrl={donateUrl}
           />
         </PlacedSheet>
       ) : null}

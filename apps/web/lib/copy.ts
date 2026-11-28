@@ -40,6 +40,7 @@ export const t = {
     "prediction-markets": "What a price means, and how the kinds differ",
     odds: "Where the margin sits, and why it adds up",
     "stepping-back": "Practical steps, blocking tools and real help",
+    "what-gambling-does": "What it costs, and how it works on the brain",
   },
   navPlay: "Make a prediction",
   navMission: "Mission",
@@ -238,10 +239,10 @@ export const t = {
   categoryAll: "All",
   categoryGroup: "Category",
   sortLabel: "Sort",
-  sortTossup: "Closest calls",
+  sortTossup: "Closest to even",
   sortClosing: "Closing soonest",
   sortBusiest: "Most traded",
-  marketsLoading: "Fetching questions…",
+  marketsLoading: "Loading questions…",
   marketsEmpty: "No open questions in this category right now. Try another one.",
   marketsEmptyAll:
     "No open questions right now. The list is read from the market every hour.",
@@ -261,13 +262,13 @@ export const t = {
   newTab: "(opens in a new tab)",
   pays: (multiple: string) => `pays ${multiple}`,
   onSlip: (side: string) => `${side} is on your slip.`,
-  settledAlready: "All but settled",
+  settledAlready: "Almost decided",
   settledAlreadyHint: "This is too close to certain to predict.",
   blockedSameEvent: "You already have a pick from this event on your slip.",
   blockedFull: (max: number) => `A slip holds at most ${max} picks.`,
-  blockedStale: "Picks open again once the new price is in.",
+  blockedStale: "Picks open again once the new chance is in.",
   // A price the API marks stale: when it was read, never shown as the chance now.
-  staleTitle: "New price on its way",
+  staleTitle: "New chance on its way",
   staleLine: (chance: string, when: string) => `Yes was at ${chance} when last read, ${when}.`,
   // A price on the edge of the game's band: the game deals at it, and the
   // market itself may be further out (its page shows where).
@@ -314,7 +315,7 @@ export const t = {
   stakeTooLarge: (max: string) => `The largest stake is ${max} points.`,
   balance: "Balance",
   combinedOdds: "Combined odds",
-  winChance: "Chance it comes in",
+  winChance: "Chance you are right",
   toWin: "If you are right",
   cappedAt: (amount: string) => `Payouts are capped at ${amount} points.`,
   noMargin: "Fair odds: 1 ÷ the chance. Nothing is taken out.",
@@ -328,14 +329,14 @@ export const t = {
   placedBody: "It is with your predictions now, and settles when the real answer is in.",
   placedSee: "See your predictions",
   placedDone: "Done",
-  quoting: "Pricing…",
+  quoting: "Working out what it pays…",
   keepBrowsing: "Back to the questions",
   discardOpen: "Clear slip",
   discardTitle: "Clear this slip?",
   discardBody: (count: number) =>
     count === 1 ? "Your pick will be removed." : `Your ${count} picks will be removed.`,
-  discardConfirm: "Clear it",
-  discardKeep: "Keep it",
+  discardConfirm: "Clear slip",
+  discardKeep: "Keep slip",
   notEnough: (short: string) => `That is ${short} points more than you have. Lower the stake.`,
   limitLeft: (left: string) => `${left} points left of today's limit.`,
   overLimit: (left: string) =>
@@ -367,7 +368,7 @@ export const t = {
   paidLine: (amount: string) => `Paid ${amount} points`,
   lostLine: (amount: string) => `Stake lost: ${amount} points`,
   voidNote: "Voided at the source. Your stake was returned.",
-  insuredNote: "A miss within the cover this slip carried. Your stake was returned.",
+  insuredNote: "One pick was wrong, and this slip allowed for that. Your stake was returned.",
   resolvedAs: (answer: string) => `Answer: ${answer}`,
 
   // ----- player ranking -------------------------------------------------------
@@ -463,7 +464,7 @@ export const t = {
     "market knew better, or you did.",
   calibrationBand: "Chance when you picked",
   calibrationPicks: "Picks",
-  calibrationHit: "Came in",
+  calibrationHit: "Were right",
   calibrationExpected: "Expected",
   calibrationRange: (low: string, high: string) => `${low}–${high}`,
 
@@ -511,7 +512,7 @@ export const t = {
     `Points are not for sale here. Everyone gets ${daily} free every day. The rest come from predictions that are right.`,
   shopAdultRequired: "Please confirm that you are old enough.",
   shopUnknownPack: "That pack is no longer on sale. Reload the page and choose again.",
-  shopUnavailable: "Payment is unavailable right now. Nothing was charged. Please try later.",
+  shopUnavailable: "Payment is unavailable right now. Nothing was charged. Try again later.",
   shopThanks:
     "Thank you, that is what keeps this site running. Your points will appear here within a " +
     "minute.",
@@ -1069,7 +1070,52 @@ export const viz = {
   marginColBookmaker: (margin: string) => `A bookmaker at ${margin} a pick`,
   marginColUs: APP_NAME,
   marginPicks: (count: number) => (count === 1 ? "1 pick" : `${count} picks`),
-  marginUnavailable: "The margin figures could not be read just now.",
+  marginUnavailable: "The margin figures could not be read just now. Reload in a minute and they should be back.",
+  marginTitle: (take: string, picks: number) =>
+    `On a slip of ${picks} picks, a bookmaker keeps ${take} of what is staked. ${APP_NAME} keeps nothing.`,
+  marginTitleBare: (take: string, picks: number) =>
+    `On a slip of ${picks} picks, a bookmaker keeps ${take} of what is staked.`,
+  marginRead:
+    "Each bar is the share of every stake that the bookmaker keeps on average, by the number of picks on one slip.",
+  marginSum: (margin: string, picks: number, take: string) =>
+    `The sum: 1 − (1 − ${margin}) to the power of ${picks} = ${take}.`,
+
+  // Compared bars, a field of a hundred, a big number.
+  barsSource: "Source",
+  barsSources: "Sources are listed at the end of the guide",
+  hundredIn: (count: number) => `${count} in 100`,
+  hundredSr: (count: number, what: string) => `${count} in every 100 ${what}.`,
+  hundredRounded: "Rounded to the nearest whole person in 100.",
+  bigWho: "Who was counted",
+  bigWhen: "When",
+
+  // Three figures from the guides, ready for the front page's "stop gambling" block.
+  stopShare: {
+    title: "About 16 in 100 people who use online casino games or slots have problematic gambling",
+    what: "users of online casino games or slots have problematic gambling.",
+    who: "Who was counted: the users of each product, in a 2024 review of studies.",
+    source: "Tran et al. (2024), The Lancet Public Health",
+    href: "https://hdl.handle.net/10138/592682",
+  },
+  stopConcentration: {
+    title: "In British online betting, the 10% of customers who bet most bring in 79% of the winnings",
+    unit: "Share of operators' winnings, British online betting, July 2018 to June 2019",
+    top1: "The top 1% of customers",
+    top10: "The top 10% of customers",
+    rest: "The other 90% of customers",
+    source: "Forrest, McHale and NatCen (2022), Patterns of Play, for GambleAware",
+    href: "https://natcen.ac.uk/sites/default/files/2022-12/Patterns-of-Play_Summary-Report_final.pdf",
+  },
+  stopOdds: {
+    title: "Online gambling goes with the highest odds of problem gambling, 7.59 times those of people who do not take part",
+    unit: "Odds of problem gambling, compared with people who do not take part in that kind of gambling",
+    online: "Internet gambling",
+    slots: "Slot and gaming machines outside casinos",
+    sports: "Sports betting",
+    lottery: "Weekly lottery",
+    source: "Allami et al. (2021), a review of 104 population surveys, Addiction",
+    href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8518930/",
+  },
 
   // One pick, and a slip of several.
   pickChance: (side: "YES" | "NO") => (side === "YES" ? "chance of yes" : "chance of no"),

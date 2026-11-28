@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { Ask } from "@/components/Ask";
 import { JsonLd } from "@/components/JsonLd";
 import { NotOpenYet } from "@/components/NotOpenYet";
 import { renderProse } from "@/components/Prose";
@@ -9,7 +10,7 @@ import type { ContentsEntry } from "@/components/reading/Contents";
 import { ReadingLayout } from "@/components/reading/ReadingLayout";
 import { Sources } from "@/components/reading/Sources";
 import { MainAction, SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { articlesPage } from "@/lib/content";
+import { DONATE_URL, articlesPage } from "@/lib/content";
 import { t } from "@/lib/copy";
 import { calendarDate, dateUtc } from "@/lib/format";
 import { articleLd, breadcrumbLd, pageMetadata } from "@/lib/seo";
@@ -83,12 +84,13 @@ function Trail({ section, sectionId }: { section: string; sectionId: string }) {
 }
 
 /**
- * What every article ends with: where real help is, and the game, once. A
- * guide about stepping back from gambling ends with the help alone (`quiet`):
- * it may have just asked its reader to close the tab, and nothing after that
- * invites them to play.
+ * What every article ends with: where real help is, the main action once, and
+ * the ask (tell others, buy me a coffee) as one quiet line. A guide about
+ * stepping back from gambling ends with the help alone (`quiet`): it may
+ * have just asked its reader to close the tab, and nothing after that
+ * invites them to play, share or give.
  */
-function Closing({ quiet = false }: { quiet?: boolean }) {
+function Closing({ quiet = false, path }: { quiet?: boolean; path: string }) {
   return (
     <>
       <p className="rd-note">
@@ -110,8 +112,16 @@ function Closing({ quiet = false }: { quiet?: boolean }) {
           </div>
         </aside>
       )}
+
+      {quiet ? null : <Ask variant="compact" donateUrl={DONATE_URL} path={path} />}
     </>
   );
+}
+
+/** Same topic first, then the group on what gambling does, then the rest. */
+function nearness(other: Editorial, guide: Editorial): number {
+  if (other.topic === guide.topic) return 2;
+  return other.topic === "what-gambling-does" ? 1 : 0;
 }
 
 function Guide({ guide }: { guide: Editorial }) {
@@ -122,7 +132,7 @@ function Guide({ guide }: { guide: Editorial }) {
   const quiet = guide.topic === "stepping-back";
   const related = allEditorial()
     .filter((other) => other.slug !== guide.slug)
-    .sort((a, b) => Number(b.topic === guide.topic) - Number(a.topic === guide.topic))
+    .sort((a, b) => nearness(b, guide) - nearness(a, guide))
     .slice(0, 3);
   const { body, headings } = renderProse(guide.body);
   const entries: ContentsEntry[] = [
@@ -179,7 +189,7 @@ function Guide({ guide }: { guide: Editorial }) {
             end={
               <>
                 <Sources id="sources" title={t.articleSources} sources={guide.sources} />
-                <Closing quiet={quiet} />
+                <Closing quiet={quiet} path={path} />
               </>
             }
           >
@@ -269,7 +279,7 @@ function FromReader({ article }: { article: PublishedArticle }) {
             end={
               <>
                 <p className="rd-reader-note">{t.articleReaderNote}</p>
-                <Closing />
+                <Closing path={path} />
               </>
             }
           >

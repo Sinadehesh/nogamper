@@ -32,7 +32,7 @@ All three will win one time in eight. A fair payout for a one-in-eight shot is 8
 
 You did not agree to a higher fee. You agreed to the same fee three times, and fees that are multiplied together compound:
 
-| Picks on the slip | What comes back, on average | What the sportsbook keeps |
+| Picks on the slip [bars: With 10 picks on one slip, the sportsbook keeps 36.9% of the stakes on average] | What comes back, on average | What the sportsbook keeps |
 | --- | --- | --- |
 | 1 | 95.5% | 4.5% |
 | 2 | 91.2% | 8.8% |
