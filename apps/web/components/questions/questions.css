@@ -86,7 +86,7 @@
   }
 
   .mv-kd-rail {
-    stroke: rgb(255 255 255 / 0.18);
+    stroke: var(--viz-rail);
     stroke-width: 1;
   }
 

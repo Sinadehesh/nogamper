@@ -77,20 +77,40 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Colour
+   Colour: Evening sky
 
-   Dark only: soot, near white, one grey and one lime accent, dealt with the
-   kit and set in app/layout.tsx as --p-*. The kit turns them into the tokens
-   of the ground an element stands on (--bg, --surface, --card, --ink,
-   --muted, --line, --line-strong, --accent, --accent-ink, --action,
-   --action-ink), and turns them again inside .ground-inverse and the other
-   grounds. Tailwind's colour names point at those tokens with `@theme
-   inline`, so a utility resolves where it is used: text-ink is near white on
-   the page and soot on a white band.
+   Dark only. The page is the evening sky, a deep blue that is a little
+   lighter low on the screen; a panel is a cloud, one soft step lighter; the
+   words are a white with some of that sky in it; and one pale lime does the
+   accent's work. Every colour is written once, in lib/palette.ts, and set in
+   app/layout.tsx as the kit's palette tokens (--p-*) with the site's own
+   beside them. No stylesheet writes a colour as a number: it names a token.
 
-   Every text colour clears WCAG AA, 4.5:1, on the ground and the surface it
-   sits on. The percentage on a card is the one number a player must not
-   misread.
+   The kit turns --p-* into the tokens of the ground an element stands on
+   (--bg, --surface, --card, --ink, --muted, --line, --line-strong, --accent,
+   --accent-ink, --action, --action-ink), and turns them again inside the
+   footer and the other grounds. This file adds the site's own, worked out on
+   every ground the same way (the list below). Tailwind's colour names point
+   at those tokens with `@theme inline`, so a utility resolves where it is
+   used.
+
+   Which token for which job:
+     --bg            the page                 --sunken   a well in it (a chip, code)
+     --surface       a panel or a card        --raised   what floats over a panel
+     --ink           words                    --ink-2    a label, a small figure
+     --muted         captions and units       --line     a hairline
+     --line-strong   an outlined button       --line-control  a field's own edge
+     --accent        Yes, the main action, a link's mark, the focus ring
+     --no            No as a word or marker   --no-mark  No's part of a bar
+     --danger, --warn  an error, a warning; never a figure
+     --shade-soft, --shade, --shade-deep  a shadow's colour   --scrim  a veil
+     --edge-light    the lit top edge of a panel
+
+   Contrast, WCAG 2.2 AA, proved for every pair in use (the list is in the
+   redesign's palette notes): --ink, --ink-2 and --muted clear 4.5:1 on the
+   page at its lightest, in a well, on a panel and on what floats; a field's
+   edge and No's part of a bar clear 3:1 on the same grounds. The percentage
+   on a card is the one number a player must not misread.
 
    Yes is the lime accent and No a neutral light, never green and red: one
    side is not the recommended one. Colour is never the only sign, so both
@@ -101,10 +121,13 @@
   --color-surface: var(--surface);
   --color-card: var(--card);
   --color-sunken: var(--sunken);
+  --color-raised: var(--raised);
   --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  --color-line-control: var(--line-control);
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
   --color-on-accent: var(--on-accent);
@@ -112,6 +135,7 @@
   --color-on-action: var(--action-ink);
   --color-yes: var(--yes);
   --color-no: var(--no);
+  --color-no-mark: var(--no-mark);
   --color-warn: var(--warn);
   --color-warn-bg: var(--warn-bg);
   --color-danger: var(--danger);
@@ -134,24 +158,45 @@
   .nav--tone,
   .footer--dark {
     --sunken: color-mix(in oklab, var(--bg) 50%, var(--surface));
+    --raised: var(--p-raised);
+    --ink-2: color-mix(in oklab, var(--ink) 38%, var(--muted));
     --on-accent: var(--accent-ink);
     --accent-strong: color-mix(in oklab, var(--accent) 84%, var(--bg));
-    /* The kit's own error red, pulled towards the ink: 6:1 on soot. */
-    --danger: color-mix(in oklab, #d92d20 72%, var(--ink));
-    --warn: color-mix(in oklab, #e09a2b 78%, var(--ink));
+    /* The edge of a control that has no fill of its own (a field, a
+       select): 3:1 against the ground it is cut in, where a hairline is
+       1.4:1 and an outlined button's edge 1.8:1. */
+    --line-control: color-mix(in oklab, var(--ink) 40%, transparent);
+    --danger: var(--p-danger);
+    --warn: var(--p-warn);
     --warn-bg: color-mix(in oklab, var(--warn) 9%, var(--surface));
     --yes: var(--p-accent);
-    --no: #e6e6e6;
+    --no: var(--p-no);
+    --no-mark: var(--p-no-mark);
+    /* A shadow is the night, not black: three strengths of it, and the veil
+       behind a sheet or a dialog. */
+    --shade-soft: color-mix(in oklab, var(--p-night) 22%, transparent);
+    --shade: color-mix(in oklab, var(--p-night) 46%, transparent);
+    --shade-deep: color-mix(in oklab, var(--p-night) 58%, transparent);
+    --scrim: color-mix(in oklab, var(--p-night) 66%, transparent);
+    /* The light a panel catches along its top edge. */
+    --edge-light: color-mix(in oklab, var(--ink) 6%, transparent);
   }
-  /* On the white band the lime and the light grey would vanish. */
-  .ground-inverse {
-    --yes: #4a6512;
-    --no: #4d4d4d;
-    --warn: #8a4b06;
+  /* On a light band the lime, the light neutral and the pale warning colours
+     would vanish. The footer carries the kit's inverse class and is dark on
+     this dark page, so it keeps the dark page's own. */
+  .ground-inverse:not(.footer--dark),
+  .nav--tone {
+    --raised: var(--p-inv-bg);
+    --yes: color-mix(in oklab, var(--p-accent) 38%, var(--p-inv-ink));
+    --no: color-mix(in oklab, var(--p-inv-ink) 72%, var(--p-inv-bg));
+    --no-mark: color-mix(in oklab, var(--p-inv-ink) 58%, var(--p-inv-bg));
+    --warn: color-mix(in oklab, var(--p-warn) 42%, var(--p-inv-ink));
+    --danger: color-mix(in oklab, var(--p-danger) 46%, var(--p-inv-ink));
   }
 
   /* The ground under everything, also past the page's ends when it is
-     pulled. The kit sets the body's own type and colour. */
+     pulled: the sky's one flat colour. The kit sets the body's own type and
+     colour; the sky's depth is drawn over this, further down. */
   html {
     background-color: var(--bg);
   }
@@ -166,6 +211,40 @@
    word for: a disabled button, a field that is the input itself, a notice.
    -------------------------------------------------------------------------- */
 @layer components {
+  /* ----- the sky ----------------------------------------------------------
+
+     A sky is not one flat colour: it is deepest overhead and a little
+     lighter toward the horizon. So the page's ground is --bg at the top of
+     the screen, where the header stands on it, and rises to --p-horizon low
+     on the screen: one wide dome of light in the sky's own hue, eased over
+     five stops so no ring shows, held still while the page scrolls over it.
+     Nothing on it is a picture, and it carries no grain.
+
+     It is drawn on a layer of its own behind the page, never as a background
+     image on html or body: text is judged against the ground it stands on,
+     and that ground has to stay a colour a reader (and a checker) can name.
+     Every word on the page clears its contrast against --p-horizon, the
+     lightest the ground ever gets. The body gives up the kit's flat fill so
+     the layer shows; html keeps it underneath. */
+  body {
+    background: transparent;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      170% 74% at 50% 106%,
+      var(--p-horizon) 0%,
+      color-mix(in oklab, var(--p-horizon) 78%, transparent) 26%,
+      color-mix(in oklab, var(--p-horizon) 48%, transparent) 50%,
+      color-mix(in oklab, var(--p-horizon) 18%, transparent) 74%,
+      color-mix(in oklab, var(--p-horizon) 0%, transparent) 100%
+    );
+  }
+
   /* ----- the frame: the fixed header, the skip link ---------------------- */
 
   /* The kit's header is fixed over the page. A page that opens on the kit's
@@ -499,7 +578,7 @@
     width: 100%;
     height: var(--btn-h);
     padding: 0 var(--s-3);
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--line-control);
     border-radius: var(--r-sm);
     background: var(--bg);
     color: var(--ink);
@@ -518,7 +597,7 @@
     color: color-mix(in oklab, var(--muted) 85%, transparent);
   }
   :is(input, select, textarea).field:hover {
-    border-color: color-mix(in oklab, var(--ink) 48%, transparent);
+    border-color: color-mix(in oklab, var(--ink) 58%, transparent);
   }
   /* The field's own ring in place of the outline, as the kit draws it. */
   :is(input, select, textarea).field:focus {
@@ -776,7 +855,7 @@
      closing links block (.dp-end). */
 
   .dp {
-    --dp-ink-2: color-mix(in oklab, var(--ink) 38%, var(--muted));
+    --dp-ink-2: var(--ink-2);
     --dp-panel-pad: var(--s-5);
     padding-block: var(--s-7) var(--s-9);
   }
@@ -838,6 +917,7 @@
     border: 1px solid var(--line);
     border-radius: var(--r-lg);
     background: var(--surface);
+    box-shadow: inset 0 1px 0 var(--edge-light);
     padding: var(--dp-panel-pad);
   }
 

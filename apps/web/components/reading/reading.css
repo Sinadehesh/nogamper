@@ -21,10 +21,11 @@
 
 @layer components {
   .rd {
-    /* Body text a step down from pure white: long lines of #fff on soot
-       shimmer. 15:1 on the ground, 13:1 on a panel. */
+    /* Body text a step down from the ink: long lines of the brightest
+       white on a dark ground shimmer. Still above 7:1 on the ground at its
+       lightest and on a panel. */
     --rd-body: color-mix(in oklab, var(--ink) 87%, var(--bg));
-    --rd-ink-2: color-mix(in oklab, var(--ink) 38%, var(--muted));
+    --rd-ink-2: var(--ink-2);
     --rd-measure: 68ch;
     --rd-top: calc(var(--nav) + var(--s-5));
   }
@@ -2264,8 +2265,10 @@
     background: var(--surface);
     color: var(--ink);
   }
+  /* The veil, with the night written out for the browsers whose backdrop
+     cannot yet see a custom property (before 2024). */
   .rd-dialog::backdrop {
-    background: rgb(0 0 0 / 0.6);
+    background: var(--scrim, color-mix(in oklab, CanvasText 0%, Canvas 66%));
   }
   .rd-dialog h2 {
     font-family: var(--font-text);

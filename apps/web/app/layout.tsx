@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from "next";
 import { FontPreloads } from "@/components/SiteChrome";
 import { landing } from "@/lib/content";
 import { t } from "@/lib/copy";
+import { sky } from "@/lib/palette";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -36,8 +37,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   // No maximumScale and no userScalable=false: pinch-to-zoom is how some
   // people read, and a page that forbids it has decided they should not.
-  // One ground, dark, whatever the device prefers.
-  themeColor: "#0f0f0f",
+  // One ground, dark, whatever the device prefers: the evening sky.
+  themeColor: sky.ground,
   colorScheme: "dark",
 };
 
@@ -49,9 +50,13 @@ export const viewport: Viewport = {
  * so whichever the browser meets first sets the same order. The files are
  * the kit's own, in the kit's own order.
  *
- * Then the dealt palette and type, exactly as the kit's dealer printed
- * them, after the kit's files and outside any layer, so they win over the
- * kit's defaults (layout.css resets --ly-scale on :root).
+ * Then the palette and the dealt type, after the kit's files and outside any
+ * layer, so they win over the kit's defaults (layout.css resets --ly-scale
+ * on :root). The palette is Evening sky (lib/palette.ts, where every colour
+ * is written once): the kit's own tokens first (--p-*, and the lit ground
+ * behind a drawn piece of the game, --ground-*), then the site's (the tones
+ * the kit has no word for). app/globals.css turns them into the tokens a
+ * stylesheet names.
  */
 const KIT_FILES = [
   "system.css",
@@ -65,10 +70,14 @@ const KIT_FILES = [
 const KIT_STYLE = `@layer theme, base, kit, components, utilities;
 ${KIT_FILES.map((file) => `@import url("/assets/${file}") layer(kit);`).join("\n")}
 :root {
-  --p-bg: #0f0f0f; --p-surface: #1a1a1a; --p-ink: #ffffff; --p-muted: #8f8f8f;
-  --p-accent: #dafa9c; --p-accent-ink: #0f0f0f; --p-action: #dafa9c; --p-action-ink: #0f0f0f;
-  --p-inv-bg: #ffffff; --p-inv-surface: #ececec; --p-inv-ink: #0f0f0f; --p-inv-muted: #5f5f5f;
-  --p-inv-accent: #0f0f0f; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f0f0f; --p-inv-action-ink: #ffffff;
+  --p-bg: ${sky.ground}; --p-surface: ${sky.panel}; --p-ink: ${sky.ink}; --p-muted: ${sky.muted};
+  --p-accent: ${sky.accent}; --p-accent-ink: ${sky.accentInk}; --p-action: ${sky.accent}; --p-action-ink: ${sky.accentInk};
+  --p-inv-bg: ${sky.cloud}; --p-inv-surface: ${sky.cloudPanel}; --p-inv-ink: ${sky.cloudInk}; --p-inv-muted: ${sky.cloudMuted};
+  --p-inv-accent: ${sky.cloudInk}; --p-inv-accent-ink: ${sky.cloud}; --p-inv-action: ${sky.cloudInk}; --p-inv-action-ink: ${sky.cloud};
+  --ground-bg: ${sky.lit}; --ground-surface: ${sky.litHigh}; --ground-ink: ${sky.litInk}; --ground-muted: ${sky.litMuted}; --ground-accent: ${sky.litTone};
+  --p-horizon: ${sky.horizon}; --p-raised: ${sky.raised}; --p-night: ${sky.night};
+  --p-no: ${sky.no}; --p-no-mark: ${sky.noMark}; --p-danger: ${sky.danger}; --p-warn: ${sky.warn};
+  --p-series-1: ${sky.series[0]}; --p-series-2: ${sky.series[1]}; --p-series-3: ${sky.series[2]}; --p-series-4: ${sky.series[3]};
   --font-display: "Schibsted Grotesk", system-ui, sans-serif;
   --font-text: "Schibsted Grotesk", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
