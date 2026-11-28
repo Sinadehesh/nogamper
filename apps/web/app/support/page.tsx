@@ -49,8 +49,8 @@ function Way({ way }: { way: (typeof support.other)[number] }) {
 /**
  * How the site is paid for, and how to help pay for it.
  *
- * The page has to be true in four states — donations open or not, the shop
- * open or not — so each section is shown only when the thing it describes
+ * The page has to be true in four states (donations open or not, the shop
+ * open or not), so each section is shown only when the thing it describes
  * exists. With neither, it says so plainly rather than showing a button that
  * goes nowhere.
  *

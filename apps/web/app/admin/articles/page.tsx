@@ -12,7 +12,7 @@ import type { ArticleQueue, QueuedArticle, ReviewDecision } from "@/lib/types";
  * The review queue: what readers have written, waiting to be read.
  *
  * An article opens in full, rendered exactly as the public page would render
- * it — a reviewer who approves from a title and a summary has not reviewed
+ * it: a reviewer who approves from a title and a summary has not reviewed
  * anything. Saying no needs a reason, because the author is shown it.
  */
 

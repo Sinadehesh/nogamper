@@ -135,7 +135,7 @@ export function MarketFeed({
     void load(PAGE_SIZE);
 
     // Prices move. Refresh quietly while the tab is in front, and not at all
-    // while it is not — a background tab polling once a minute is traffic
+    // while it is not: a background tab polling once a minute is traffic
     // nobody is looking at.
     const timer = window.setInterval(() => {
       if (document.visibilityState === "visible") void load(shown.current);

@@ -82,7 +82,7 @@ const sameText = (one: string, other: string) =>
  *
  * Everything here is a measurement or a plainly labelled explanation of one.
  * The page does not say why a price moved or where it is going, and its one
- * invitation — to make a forecast with points — is shown only while there is
+ * invitation (to make a prediction with points) is shown only while there is
  * a game to make it in and a question still open to make it on.
  *
  * Its order is its argument: the question and its state; the chance, how it
@@ -99,8 +99,8 @@ export default async function QuestionPage({ params }: Props) {
   if (answer.status === "unavailable") {
     // Thrown rather than shown as "not found": the question exists. A page
     // that has been built before goes on being served as it was. One that has
-    // not is answered with a server error — which is the truth, and what
-    // tells a search engine to come back rather than forget the address — and
+    // not is answered with a server error (which is the truth, and what
+    // tells a search engine to come back rather than forget the address) and
     // with the framework's own "could not load, reload to try again" page.
     // Nothing is kept, so the next request builds it.
     throw new Error("The question's figures could not be fetched.");

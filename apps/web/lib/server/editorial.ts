@@ -9,7 +9,7 @@ import matter from "gray-matter";
  * The site's own articles: Markdown files in content/articles, one per piece.
  *
  * Files rather than database rows, on purpose. A guide to quitting gambling
- * should be reviewed like code — a change to it is a diff somebody can read —
+ * should be reviewed like code (a change to it is a diff somebody can read),
  * and it should still be served when the database is having a bad day. Each
  * file states its own title, description, dates and sources at the top, and
  * a file missing any of them fails the build rather than publishing half a

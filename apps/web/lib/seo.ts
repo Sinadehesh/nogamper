@@ -7,8 +7,8 @@ import { SITE_URL, absolute } from "@/lib/site";
 /**
  * How each page describes itself to a search engine and to a link preview.
  *
- * One function, because the description of a page has several copies — the
- * title, the canonical link, the Open Graph card — and the way they go wrong
+ * One function, because the description of a page has several copies (the
+ * title, the canonical link, the Open Graph card) and the way they go wrong
  * is by drifting apart: a page whose preview shows last month's headline, or
  * whose canonical link still points at the page it was copied from.
  */
@@ -35,8 +35,8 @@ type PageMeta = {
 // Stated on every page rather than inherited from the layout, because it is
 // not inherited: a page that sets its own Open Graph card replaces the
 // layout's card whole, picture included, and its links would then be shared
-// with no image at all. A page that *does* have its own drawing — an
-// opengraph-image file beside it — overrides this.
+// with no image at all. A page that *does* have its own drawing (an
+// opengraph-image file beside it) overrides this.
 const DEFAULT_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: landing.headline };
 
 export function pageMetadata(meta: PageMeta): Metadata {

@@ -7,7 +7,7 @@ import { API_BASE_URL, INTERNAL_API_KEY } from "@/lib/server/api-address";
  * published articles.
  *
  * Separate from `callApi` on purpose. That one attaches a visitor's session
- * and address, which means it reads the request — and a page that reads the
+ * and address, which means it reads the request, and a page that reads the
  * request is rendered again for every single visitor. The pages that use
  * *this* are the ones a search engine and a stranger see first, and they
  * should be built once, served from a cache, and refreshed in the background.
@@ -93,8 +93,8 @@ const NO_EARLIER_COPY =
  * half a map".)
  *
  * On the running site this throws, on purpose. A refresh that fails leaves
- * the page as it was last built still being served — real figures, with the
- * time they are from printed on them — and is tried again shortly. A refresh
+ * the page as it was last built still being served (real figures, with the
+ * time they are from printed on them) and is tried again shortly. A refresh
  * that "succeeds" in building an apology replaces those figures with it, for
  * every visitor, because the API was asleep for a minute.
  *

@@ -7,7 +7,7 @@ import {
 } from "@/lib/server/upstream";
 
 /**
- * Create an account — or, for somebody already playing as a guest, give that
+ * Create an account or, for somebody already playing as a guest, give that
  * same account an email and a password.
  *
  * The API tells the two apart by whether a guest's session comes with the

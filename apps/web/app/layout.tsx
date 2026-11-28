@@ -114,7 +114,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <FontPreloads />
         {children}
         {/* Page views, counted by the host without cookies and without
-            identifying anybody — see /privacy. Only where the host provides
+            identifying anybody: see /privacy. Only where the host provides
             it: anywhere else the script it loads does not exist. */}
         {process.env.VERCEL ? <Analytics /> : null}
       </body>

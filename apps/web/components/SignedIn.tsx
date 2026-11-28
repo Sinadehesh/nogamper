@@ -10,7 +10,7 @@ import { GAME_OPEN } from "@/lib/site";
  *
  * Decided in the browser, from a marker cookie, so the page around them can
  * be built once and cached. The server always renders the signed-out version
- * — which is also the right one for a crawler — and a signed-in visitor sees
+ * (which is also the right one for a crawler), and a signed-in visitor sees
  * it swap a moment after the page loads.
  */
 

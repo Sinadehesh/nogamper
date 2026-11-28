@@ -14,7 +14,7 @@ export function probabilityOf(market: MarketSummary, side: Side): number {
   return Number(side === "YES" ? market.probability.yes : market.probability.no);
 }
 
-/** Truncated to six places, as the server does — never rounded up. */
+/** Truncated to six places, as the server does, never rounded up. */
 export function fairOdds(probability: number): number {
   if (!(probability > 0)) return 0;
   return Math.floor((1 / probability) * 1e6) / 1e6;

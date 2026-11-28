@@ -48,7 +48,7 @@ type SlipProps = {
 };
 
 function defaultStake(rules: MarketRules, available: number): number {
-  // A modest fixed opening stake — five times the minimum — rather than a
+  // A modest fixed opening stake (five times the minimum) rather than a
   // share of the balance. A default that scales with what you hold quietly
   // raises the stakes every time you do well.
   const preferred = rules.min_stake.minor * 5;

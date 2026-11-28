@@ -22,7 +22,7 @@ import type { Limits, UserProfile } from "@/lib/types";
  *
  * The profile arrives from the server with the page, so there is no spinner
  * before the first paint. After that it is refreshed whenever something that
- * changes it happens — a forecast, a top-up, a limit — and any refresh that
+ * changes it happens (a prediction, a top-up, a limit), and any refresh that
  * comes back "not signed in" swaps the whole screen for a way to sign in
  * again, rather than leaving a page full of buttons that all fail.
  */
@@ -59,7 +59,7 @@ export function PlayerProvider({
     const result = await getProfile();
     if (result.ok) setPlayer(result.data);
     else if (result.status === 401) setSignedOut(true);
-    // Anything else — the network, a bad minute on the server — keeps the
+    // Anything else (the network, a bad minute on the server) keeps the
     // profile already on screen. Stale is better than blank.
   }, []);
 

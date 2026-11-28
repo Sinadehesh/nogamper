@@ -64,7 +64,7 @@ export function SlipProvider({ maxLegs, children }: { maxLegs: number; children:
   const blockedBecause = useCallback(
     (market: MarketSummary): string | null => {
       if (legs.some((leg) => leg.marketId === market.id)) return null;
-      // Outcomes of one event are tied together — the server refuses the
+      // Outcomes of one event are tied together: the server refuses the
       // pair, so the page says why before the round trip rather than after.
       if (legs.some((leg) => leg.eventId === market.event.id)) return t.blockedSameEvent;
       if (legs.length >= maxLegs) return t.blockedFull(maxLegs);

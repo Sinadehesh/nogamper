@@ -27,7 +27,7 @@ export const metadata = pageMetadata({
  *
  * It reports; it does not explain and it does not predict, and the page says
  * so in as many words. Nothing on it is coloured as a gain or a loss, counts
- * down, or asks to be acted on — a list of prices that just moved is the one
+ * down, or asks to be acted on: a list of prices that just moved is the one
  * thing on this site that could be mistaken for a tip sheet, so it is built
  * not to read like one. Up and down are drawn in one colour; the arrow's
  * direction and the two figures say which way it went.

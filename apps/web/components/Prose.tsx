@@ -15,7 +15,7 @@ import { articlesPage } from "@/lib/content";
  * sanitiser because there is nothing to sanitise.
  *
  * **No images.** An image is a request from the reader's browser to whatever
- * address the author chose — a tracking pixel with a picture attached. Text
+ * address the author chose: a tracking pixel with a picture attached. Text
  * needs no third party.
  *
  * `fromReader` marks an article written by an account holder rather than by

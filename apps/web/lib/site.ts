@@ -4,7 +4,7 @@
  *
  * `NEXT_PUBLIC_SITE_URL` is the address people type. When it is not set, the
  * host's own production address is used if there is one, and localhost
- * otherwise — so a preview build and a laptop each describe themselves
+ * otherwise, so a preview build and a laptop each describe themselves
  * correctly without anybody remembering to configure them.
  *
  * It matters that this is right. A canonical link pointing at the wrong host

@@ -251,7 +251,7 @@ export function changeSize(was: number | string, now: number | string, held?: Pr
 }
 
 /**
- * "From 54% to 62%, up 8 percentage points." — a change, for a screen reader.
+ * "From 54% to 62%, up 8 percentage points.": a change, for a screen reader.
  * A held `now` has no one size, so its sentence ends at it: "From 3.5% to ≤1%."
  */
 export function changeSentence(was: number | string, now: number | string, held?: PriceBand): string {
@@ -294,7 +294,7 @@ function toMs(value: string | number | Date): number {
   return value instanceof Date ? value.getTime() : typeof value === "number" ? value : Date.parse(value);
 }
 
-/** "Dec 1" — with the year when it is not the year of `reference`. */
+/** "Dec 1", with the year when it is not the year of `reference`. */
 export function shortDateUtc(when: string | number | Date, reference?: string | number | Date): string {
   const ms = toMs(when);
   if (!Number.isFinite(ms)) return viz.missing;
@@ -310,7 +310,7 @@ export function shortDateTimeUtc(when: string | number | Date): string {
   return Number.isFinite(ms) ? SHORT_DATE_TIME.format(ms) : viz.missing;
 }
 
-/** "Closes Dec 1" — a date, never a countdown. */
+/** "Closes Dec 1": a date, never a countdown. */
 export function closesOn(closesAt: string, reference?: string): string {
   return viz.closesOn(shortDateUtc(closesAt, reference));
 }
@@ -831,7 +831,7 @@ export function extremes(points: ChartPoint[]): { low: ChartPoint; high: ChartPo
  * The chart's three widths. Its labels are laid out once for the narrowest
  * width of each (`floor`): positions there scale with the width while label
  * sizes do not, so a layout without collisions at the floor has none at any
- * width above it. The container queries in viz.css switch at `min` — keep the
+ * width above it. The container queries in viz.css switch at `min`: keep the
  * two in step.
  */
 export const LINE_CHART = {

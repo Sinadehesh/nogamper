@@ -5,7 +5,7 @@ import { callApi } from "@/lib/server/upstream";
 import type { UserProfile } from "@/lib/types";
 
 /**
- * The signed-in player, asked of the API — or null.
+ * The signed-in player, asked of the API, or null.
  *
  * Skips the round trip entirely when there is no cookie, which is the case
  * for nearly everybody arriving at the sign-in page.

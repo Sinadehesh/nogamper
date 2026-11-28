@@ -9,8 +9,8 @@ import { t } from "@/lib/copy";
  *
  * Betting products are built to make time disappear; this is the opposite
  * mechanism, the same "reality check" a regulated operator is required to
- * offer. It is a preference of this device rather than of the account — it
- * lives in localStorage — because it costs nothing to keep there and a
+ * offer. It is a preference of this device rather than of the account (it
+ * lives in localStorage) because it costs nothing to keep there and a
  * reminder is not something a server needs to enforce.
  *
  * On by default, at half an hour. Opting out is one tap, on the account view
@@ -30,7 +30,7 @@ export function readReminderMinutes(): number {
     const minutes = Number(stored);
     return (REMINDER_OPTIONS as readonly number[]).includes(minutes) ? minutes : DEFAULT_MINUTES;
   } catch {
-    // Storage can be unavailable — private windows, blocked site data. The
+    // Storage can be unavailable: private windows, blocked site data. The
     // reminder still works at its default; it just cannot be changed.
     return DEFAULT_MINUTES;
   }

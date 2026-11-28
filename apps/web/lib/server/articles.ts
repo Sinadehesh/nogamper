@@ -6,7 +6,7 @@ import { publicApi } from "@/lib/server/public";
 import type { PublishedArticle, PublishedArticlePage, PublishedArticleSummary } from "@/lib/types";
 
 /**
- * Readers' articles, as published — read from the API and cached.
+ * Readers' articles, as published: read from the API and cached.
  *
  * The cache is cleared the moment anything that could change the public
  * pages goes through this server: a review, a withdrawal, a deletion, a ban.
