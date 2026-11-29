@@ -148,6 +148,63 @@
 
   /* ----- the hero ----------------------------------------------------------- */
 
+  /* The headline: each of its two sentences on a line of its own, at the
+     kit's size where the column holds the longer one (8.07 times the font
+     size wide) and smaller where it does not, so it is two lines at every
+     width. The column is a container, so the size follows the column. */
+  .lp-hero__text {
+    container: lp-htext / inline-size;
+    /* stacked (below 1024px) the kit sets the words at their own width,
+       which a container has none of: the column's full width, then */
+    width: 100%;
+  }
+  .lp-hero .lp-h1 {
+    font-size: min(var(--ly-h1), calc(100cqi / 8.2));
+  }
+  .lp-h1__line {
+    display: block;
+  }
+  /* The question and its answer, the main button, as one block. */
+  .lp-hero__text > .lp-hero__act {
+    display: grid;
+    gap: var(--s-4);
+    margin-top: var(--s-6);
+  }
+  .lp-hero__q {
+    font-family: var(--font-display);
+    /* one line where the column holds it (17.5 times the font size wide) */
+    font-size: max(1.125rem, min(clamp(1.25rem, 1.02rem + 0.62vw, 1.5rem), 100cqi / 17.8));
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  /* A tablet held upright: the words a little closer, so the frame under
+     them is tall enough for the week's chart (620px, below). */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .lp-hero__text > .lp-hero__act {
+      gap: var(--s-3);
+      margin-top: var(--s-5);
+    }
+    .lp-hero__text > .lp-hero__note {
+      margin-top: var(--s-4);
+    }
+  }
+  /* A phone: the words closer still, so the frame under them keeps room for
+     the window (and for a longer headline: the layout check's stress). */
+  @media (max-width: 639px) {
+    .lp-hero__text > .hero__lead {
+      margin-top: var(--s-4);
+    }
+    .lp-hero__text > .lp-hero__act {
+      gap: var(--s-3);
+      margin-top: 20px;
+    }
+    .lp-hero__text > .lp-hero__note {
+      margin-top: 14px;
+    }
+  }
   /* small, and still body text: 7:1 on the ground */
   .lp-hero__note {
     font-size: var(--t-small);
@@ -243,16 +300,19 @@
     font-size: 12px;
     color: var(--u-muted);
   }
+  /* The question is the window's headline, the thing being asked: the
+     chance under it is its answer so far. */
   .lp-win__q {
-    margin-top: -6px;
-    font-size: 17px;
-    line-height: 23px;
+    margin-top: -4px;
+    font-family: var(--font-display);
+    font-size: 21px;
+    line-height: 27px;
     font-weight: 500;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     text-wrap: pretty;
   }
   .lp-win .viz-readout--header .viz-readout__yes .viz-readout__figure {
-    font-size: 56px;
+    font-size: 48px;
   }
   .lp-win .viz-readout--header .viz-readout__yes .viz-readout__words {
     font-size: 15px;
@@ -275,6 +335,10 @@
   @media (min-width: 640px) and (max-width: 1279px) {
     .lp-hero__stage {
       --fade-h: 16px;
+    }
+    .lp-win__q {
+      font-size: 19px;
+      line-height: 25px;
     }
   }
 
@@ -332,11 +396,11 @@
       width: calc(100% - 32px);
     }
     .lp-win__q {
-      font-size: 15px;
-      line-height: 21px;
+      font-size: 16px;
+      line-height: 22px;
     }
     .lp-win .viz-readout--header .viz-readout__yes .viz-readout__figure {
-      font-size: 44px;
+      font-size: 40px;
     }
     .lp-win__balance {
       display: none;
@@ -449,6 +513,22 @@
     row-gap: var(--s-4);
   }
 
+  /* The example state's one line, over the three panels: its tag, then why
+     the figures are made up. The panels give it its room (below). */
+  .lp-example {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-3);
+    margin: calc(var(--s-5) - var(--head-gap)) 0 var(--s-5);
+    font-size: var(--t-small);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .lp-example > .dp-tag {
+    flex: none;
+    color: var(--ink);
+    border-color: color-mix(in oklab, var(--accent) 60%, transparent);
+  }
   .lp-steps .panel {
     --p-h: 248px;
   }
@@ -553,12 +633,23 @@
     gap: 12px;
     padding: 14px;
   }
-  .lp-pickcard__meta {
+  .lp-pickcard__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
     font-size: 12px;
+    font-weight: 500;
     color: var(--u-muted);
   }
+  .lp-pickcard__head > .lp-muted {
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .lp-pickcard__q {
-    margin-top: -8px;
+    margin-top: -6px;
     font-size: 14px;
     line-height: 20px;
     font-weight: 500;
@@ -946,9 +1037,41 @@
     text-decoration-color: currentColor;
   }
 
+  /* The sentence a person would say: the news first and stronger, then where
+     the chance stood before. */
+  .lp-move__says {
+    font-size: 15px;
+    line-height: 1.45;
+    color: color-mix(in oklab, var(--ink) 74%, var(--sunken));
+    text-wrap: pretty;
+  }
+  .lp-move__says > strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  /* which way it went, in words, and when the question closes */
   .lp-move__meta {
+    display: flex;
+    flex-wrap: wrap;
     font-size: 13px;
     color: color-mix(in oklab, var(--ink) 66%, var(--sunken));
+  }
+  .lp-move__meta > span + span::before {
+    content: "\00b7";
+    margin: 0 6px;
+  }
+  /* Nothing changed much, or the changes could not be read: one plain
+     sentence where the list would be, in a frame no larger than it needs. */
+  .lp-movelist__empty {
+    max-width: 40ch;
+    padding: 20px 0 8px;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .lp-moved:not([data-state="list"]) .lp-moved__panel {
+    min-height: 0;
   }
   /* How many of the moves a screen lists (the moves page has every one): a
      laptop four; a tablet and a small laptop three, a small laptop's short

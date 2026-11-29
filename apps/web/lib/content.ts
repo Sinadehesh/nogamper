@@ -1746,6 +1746,15 @@ export const home = {
       "Gambling products use a few things the human brain does anyway. Three of them are " +
       "taken apart here, each with the research behind it.",
     notAGame: "These are explanations. Nothing here can be staked, spun or won.",
+    // The three explainers as a short list beside the one shown (the front
+    // page shows one at a time on a wide screen): the list's spoken name,
+    // and what each button opens.
+    tabsLabel: "The three explainers",
+    tabs: {
+      edge: "See the house edge",
+      nearMiss: "See the near miss",
+      random: "See random wins",
+    },
     // For any picture that tells the science more simply than the paper does.
     simplified: "This picture is simpler than the science. The guide has the full account.",
     again: "Run it again",
@@ -1996,6 +2005,15 @@ export const home = {
       "Four guides: what gambling costs, how it works on the brain, why so much now works " +
       "like gambling, and what researchers in Canada found when a bottle refund became a lottery.",
     guideCta: "Read the guide",
+    // The order the four are listed in (their slugs under /articles): what it
+    // costs, how it works on the brain, where else it turns up, the Canadian
+    // test. A guide of the same topic that is not named here follows them.
+    guideOrder: [
+      "why-gambling-is-bad",
+      "how-gambling-hacks-the-brain",
+      "why-everything-is-gambling",
+      "bottle-deposit-lottery-canada",
+    ],
   },
 
   // ----- stop gambling ----------------------------------------------------------
