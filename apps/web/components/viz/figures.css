@@ -267,3 +267,18 @@
     color: var(--viz-ink-2);
   }
 }
+
+/* ---- Colour where it carries meaning (owner's notes, round 3) ---------------
+   Bars take the four series colours in turn so neighbouring figures are told
+   apart; a bookmaker's share is drawn in rose against Middlemost's lime; a
+   won pick is lime and a lost one rose, never a grey that reads as nothing. */
+@layer components {
+  .viz-bars__row:nth-child(4n + 1) .viz-bars__fill { background: var(--viz-series-1); }
+  .viz-bars__row:nth-child(4n + 2) .viz-bars__fill { background: var(--viz-series-2); }
+  .viz-bars__row:nth-child(4n + 3) .viz-bars__fill { background: var(--viz-series-3); }
+  .viz-bars__row:nth-child(4n + 4) .viz-bars__fill { background: var(--viz-series-4); }
+  .viz-hundred__dot[data-on] { background: var(--viz-series-2); fill: var(--viz-series-2); }
+  .viz-margin__fill { background: var(--viz-series-2); }
+  .viz-margin tr[data-lead] .viz-margin__fill { background: var(--viz-series-3); }
+  .viz-margin__us-col .viz-margin__fill { background: var(--accent); }
+}

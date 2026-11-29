@@ -2240,3 +2240,9 @@
     }
   }
 }
+
+/* Won and lost, in colour: lime for a right pick, rose for a wrong one. */
+@layer components {
+  .gm-tleg__mark[data-state="WON"] { color: var(--accent); font-weight: 600; }
+  .gm-tleg__mark[data-state="LOST"] { color: var(--p-series-2); font-weight: 600; }
+}

@@ -14,30 +14,30 @@
  */
 export const sky = {
   /** The page: the evening sky overhead. */
-  ground: "#0b1b35",
+  ground: "#173762",
   /** The same sky low on the screen, where it is a little lighter. */
-  horizon: "#072643",
+  horizon: "#1f4677",
   /** A panel or a card: a cloud, one step lighter than the sky. */
-  panel: "#1a2b42",
+  panel: "#24497a",
   /** What floats over a panel: a menu, a sheet, a toast, a tooltip. */
-  raised: "#23364f",
+  raised: "#2d5588",
   /** The darkest tone: shadows, and the veil behind a dialog. */
   night: "#01040f",
 
   /** Words. A white with a little of the sky in it. */
   ink: "#f3f7fb",
   /** Quiet words: captions, labels, units. */
-  muted: "#99a9be",
+  muted: "#bccbe0",
 
   /** The one accent: Yes, the main button, a link's mark, the focus ring. */
   accent: "#dafa9c",
   /** Words on the accent. */
-  accentInk: "#0b1b35",
+  accentInk: "#102846",
 
   /** No as a word or a marker: a neutral light, never red. */
-  no: "#e2e8f0",
+  no: "#9fd0ff",
   /** No's part of a bar: a neutral mid tone. */
-  noMark: "#728295",
+  noMark: "#5aa9f5",
 
   /** A form error, a destructive action. Never a figure. */
   danger: "#fe8b83",

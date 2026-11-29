@@ -1639,6 +1639,9 @@
     border-radius: inherit;
     background: var(--viz-series-1);
   }
+  .lp-stop__fig .viz-bars__row:nth-child(4n + 2) .viz-bars__fill::before { background: var(--viz-series-2); }
+  .lp-stop__fig .viz-bars__row:nth-child(4n + 3) .viz-bars__fill::before { background: var(--viz-series-3); }
+  .lp-stop__fig .viz-bars__row:nth-child(4n + 4) .viz-bars__fill::before { background: var(--viz-series-4); }
   /* the count at the page's size for a figure, a step under the headings */
   .lp-stop__fig .viz-hundred__count {
     font-size: var(--t-stat);
@@ -2281,4 +2284,21 @@ main :is(.start-5, .start-6, .start-7, .start-8, .start-9) {
    (AsOf draws it in the muted grey, a utility; this is its one place here). */
 .lp-moved__head p.text-muted {
   color: color-mix(in oklab, var(--ink) 74%, var(--bg));
+}
+
+/* ---- Round 3: no screen-tall empty sections ------------------------------
+   Each section is as tall as what it holds, with generous room between, so
+   the page reads as one story rather than a screen of space per idea. */
+main > :is(section, .section):not(.hero, .section--hero) {
+  height: auto !important;
+  min-height: 0 !important;
+  padding-block: clamp(56px, 8vw, 112px) !important;
+}
+footer.closing:has(.lp-close__word) {
+  height: auto !important;
+  min-height: 0 !important;
+}
+footer.closing:has(.lp-close__word) > .wrap {
+  grid-template-rows: auto auto !important;
+  row-gap: var(--s-9) !important;
 }
