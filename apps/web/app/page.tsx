@@ -1,7 +1,7 @@
 import "./landing.css";
 
 import { JsonLd } from "@/components/JsonLd";
-import { AskAbout } from "@/components/landing/AskAbout";
+import { About, AskBand } from "@/components/landing/AskAbout";
 import { Brain, BrainGuides } from "@/components/landing/Brain";
 import { Close } from "@/components/landing/Close";
 import { frontData } from "@/components/landing/data";
@@ -75,10 +75,11 @@ export default async function LandingPage() {
         <Brain guides={guides} />
         <BrainGuides guides={guides} />
         <Stop />
+        <AskBand />
+        <About />
         <Margin rules={data.rules} />
         <Ranking />
         <Faq />
-        <AskAbout />
       </main>
 
       <SiteFooter close={<Close rules={data.rules} />} />

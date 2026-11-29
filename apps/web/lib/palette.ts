@@ -14,48 +14,48 @@
  */
 export const sky = {
   /** The page: the evening sky overhead. */
-  ground: "#173762",
+  ground: "#f4f1ea",
   /** The same sky low on the screen, where it is a little lighter. */
-  horizon: "#1f4677",
+  horizon: "#efe9dd",
   /** A panel or a card: a cloud, one step lighter than the sky. */
-  panel: "#24497a",
+  panel: "#ffffff",
   /** What floats over a panel: a menu, a sheet, a toast, a tooltip. */
-  raised: "#2d5588",
+  raised: "#ffffff",
   /** The darkest tone: shadows, and the veil behind a dialog. */
-  night: "#01040f",
+  night: "#2a2418",
 
   /** Words. A white with a little of the sky in it. */
-  ink: "#f3f7fb",
+  ink: "#14161a",
   /** Quiet words: captions, labels, units. */
-  muted: "#bccbe0",
+  muted: "#5c5a55",
 
   /** The one accent: Yes, the main button, a link's mark, the focus ring. */
-  accent: "#dafa9c",
+  accent: "#ff5b1f",
   /** Words on the accent. */
-  accentInk: "#102846",
+  accentInk: "#14161a",
 
   /** No as a word or a marker: a neutral light, never red. */
-  no: "#9fd0ff",
+  no: "#2f5f99",
   /** No's part of a bar: a neutral mid tone. */
-  noMark: "#5aa9f5",
+  noMark: "#4f7fbf",
 
   /** A form error, a destructive action. Never a figure. */
-  danger: "#fe8b83",
+  danger: "#b3261e",
   /** A warning that is not an error. */
-  warn: "#f2b966",
+  warn: "#8a5a00",
 
   /** A light band, if a page ever lays one: cloud white, and the sky as its ink. */
-  cloud: "#f1f5f9",
-  cloudPanel: "#e1e8f0",
-  cloudInk: "#0b1b35",
-  cloudMuted: "#4c5b72",
+  cloud: "#14161a",
+  cloudPanel: "#1f2228",
+  cloudInk: "#f4f1ea",
+  cloudMuted: "#b9b5ab",
 
   /** The lit ground behind a drawn piece of the game: daylight on a cloud. */
-  lit: "#c2d0e2",
-  litHigh: "#d9e3ee",
-  litInk: "#1c2a40",
-  litMuted: "#46546a",
-  litTone: "#3f6a92",
+  lit: "#e8e1d2",
+  litHigh: "#f1ebdf",
+  litInk: "#14161a",
+  litMuted: "#55514a",
+  litTone: "#c2410c",
 
   /**
    * Chart series beyond Yes and No: sky blue, dusk rose, sunset orange and
@@ -65,5 +65,5 @@ export const sky = {
    * the dataviz validator on the page and on a panel, neighbours and every
    * pair (the figures are in the redesign's palette notes).
    */
-  series: ["#4687db", "#c95c86", "#dd872b", "#1cb4b6"],
+  series: ["#0f7c80", "#e8590c", "#6a4fc9", "#2f5f99"],
 } as const;

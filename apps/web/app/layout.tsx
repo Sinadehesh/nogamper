@@ -107,7 +107,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       data-buttons="solid"
       data-ground="sky"
       data-motion=""
-      data-tone="dark"
+      data-tone="light"
     >
       <head>
         <style dangerouslySetInnerHTML={{ __html: KIT_STYLE }} />

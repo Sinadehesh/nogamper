@@ -2302,3 +2302,47 @@ footer.closing:has(.lp-close__word) > .wrap {
   grid-template-rows: auto auto !important;
   row-gap: var(--s-9) !important;
 }
+
+/* ---- Round 3: about me, set large; the ask as its own band --------------- */
+.lp-me__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+.lp-me__photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 28px;
+  box-shadow: 0 24px 60px -24px var(--shade);
+}
+.lp-me__kicker { color: var(--accent-strong, var(--accent)); margin: 0 0 8px; }
+.lp-me__name { font-size: clamp(40px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 24px; }
+.lp-me__p { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; max-width: 38em; margin: 0 0 16px; color: var(--ink); }
+.lp-me__more-title { margin: 32px 0 12px; color: var(--muted); }
+.lp-me__links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.lp-me__link {
+  display: grid; gap: 4px; height: 100%; padding: 16px 18px; border-radius: 16px;
+  background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--ink);
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+.lp-me__link:hover, .lp-me__link:focus-visible { transform: translateY(-2px); border-color: var(--accent); }
+.lp-me__link-name { font-weight: 600; font-size: 18px; }
+.lp-me__link-name::after { content: " \2197"; color: var(--accent); }
+.lp-me__link-note { font-size: 14px; color: var(--muted); }
+@media (max-width: 860px) {
+  .lp-me__grid { grid-template-columns: 1fr; }
+  .lp-me__photo { max-width: 420px; }
+  .lp-me__links { grid-template-columns: 1fr; }
+}
+.lp-askband { background: var(--ground-bg) !important; color: var(--ink); }
+.lp-askband__inner { max-width: 820px; text-align: center; }
+.lp-askband .ask { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; color: var(--ink); }
+.lp-askband :is(h2, h3) { font-size: clamp(36px, 4.6vw, 60px) !important; line-height: 1.05; color: var(--ink) !important; }
+.lp-askband p { font-size: 19px; color: var(--ink) !important; opacity: 0.85; }
+.lp-askband .ask__fine { font-size: 15px; opacity: 0.7; }
+.lp-askband .ask__actions { justify-content: center; gap: 14px; flex-wrap: wrap; }
+.lp-askband :is(a, button).btn { min-height: 56px; padding-inline: 28px; font-size: 18px; }
+.lp-askband p { margin-inline: auto !important; }

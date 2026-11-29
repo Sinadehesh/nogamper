@@ -145,7 +145,7 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   /* The site's own tokens beyond the kit's, worked out from them on every
