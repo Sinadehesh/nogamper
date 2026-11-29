@@ -6,15 +6,7 @@ import { MoveScale, MoveTrack } from "@/components/viz";
 import { FETCHING, FETCHING_SLOWLY, landing, peopleThink } from "@/lib/content";
 import { categoryLabel } from "@/lib/copy";
 import type { Move } from "@/lib/types";
-import {
-  closesOn,
-  GAME_BAND,
-  groupByEvent,
-  MS,
-  type PriceBand,
-  printedChange,
-  shortDateTimeUtc,
-} from "@/lib/viz";
+import { closesOn, GAME_BAND, groupByEvent, MS, type PriceBand, printedChange, shortDateTimeUtc } from "@/lib/viz";
 
 const same = (one: string, other: string) => one.trim().toLowerCase() === other.trim().toLowerCase();
 
@@ -81,10 +73,15 @@ export function Moved({
   }));
 
   return (
-    <section className="section lp-moved" id="moved" aria-labelledby="moved-h" data-state={moved ? "list" : read ? "none" : "unread"}>
+    <section
+      className="section lp-moved"
+      id="moved"
+      aria-labelledby="moved-h"
+      data-state={moved ? "list" : read ? "none" : "unread"}
+    >
       <div className="wrap grid grid--top">
         <div className="span-5 lp-moved__head">
-          <h2 id="moved-h">{peopleThink.title}</h2>
+          <h2 id="moved-h">{landing.movedTitle(window)}</h2>
           <p className="t-lead">{moved ? landing.movedIntro(window) : peopleThink.who}</p>
           <a className="link" href="/moves">
             {landing.movedAll}

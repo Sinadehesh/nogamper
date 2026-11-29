@@ -124,7 +124,9 @@ export function GameSteps({
                   <div
                     className="ui lp-frag lp-list"
                     role="img"
-                    aria-label={say(landing.stepListLabel(rows.map((row) => ({ question: row.question, chance: row.chance }))))}
+                    aria-label={say(
+                      landing.stepListLabel(rows.map((row) => ({ question: row.question, chance: row.chance }))),
+                    )}
                   >
                     <div className="lp-frag__head" aria-hidden="true">
                       <span>{listHead}</span>

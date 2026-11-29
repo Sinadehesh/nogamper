@@ -262,12 +262,9 @@ export const landing = {
 
   // The margin, said once, large.
   marginLabel: "What a bookmaker's margin takes",
-  // Under the figures: why a slip of many picks costs most, and the first
-  // steps for anyone who wants to stop betting.
-  marginGuides: [
-    { label: "Read why parlays cost more", guide: "why-parlays-are-a-bad-bet" },
-    { label: "Read how to stop gambling", guide: "how-to-stop-gambling" },
-  ],
+  // Under the figures: why a slip of many picks costs most. (The guide to
+  // stopping is linked from "Stop gambling", the section before this one.)
+  marginGuides: [{ label: "Read why parlays cost more", guide: "why-parlays-are-a-bad-bet" }],
   marginStatement: (figures: { legs: number; margin: string; take: string } | null) =>
     figures
       ? {
@@ -288,8 +285,10 @@ export const landing = {
 
   // What people think will happen: the market news. Each row says one of
   // `peopleThink`'s sentences. The title is the same for either window; the
-  // intro says who "people" are and which window the list covers.
-  movedTitle: (_window: "day" | "week") => "What people think will happen",
+  // intro says who "people" are and which window the list covers. On the front
+  // page the section's heading says first what kind of thing this is (the
+  // owner: "news based on market should be clear"), then the news' own name.
+  movedTitle: (_window: "day" | "week") => "Market news: what people think will happen",
   movedIntro: (window: "day" | "week") =>
     "These chances come from people trading on Polymarket with real money. " +
     (window === "day"
@@ -1741,7 +1740,7 @@ export const home = {
   // sheet and names its source under each one; nothing here states a number.
   // A title that makes a claim holds only while that sheet carries it.
   brain: {
-    title: "The brain on gambling",
+    title: "The brain on gambling: how it works",
     lede:
       "Gambling products use a few things the human brain does anyway. Three of them are " +
       "taken apart here, each with the research behind it.",
@@ -2000,7 +1999,7 @@ export const home = {
 
     // The four new guides, beside the explainers. Each guide's own title and
     // one-line takeaway come from the guide; this introduces the set.
-    guidesTitle: "The long version, with sources",
+    guidesTitle: "Guides about gambling, with sources",
     guidesIntro:
       "Four guides: what gambling costs, how it works on the brain, why so much now works " +
       "like gambling, and what researchers in Canada found when a bottle refund became a lottery.",
@@ -2021,7 +2020,8 @@ export const home = {
   // the way out. `more` is one plain sentence under a line, where there is room.
   stop: {
     label: "Stop gambling",
-    title: "Before the next bet",
+    // "5 things to know before the next bet": the count is the lines' own.
+    title: (count: number) => `${count} things to know before the next bet`,
     lines: [
       {
         line: "The house always takes its cut.",
@@ -2062,6 +2062,9 @@ export const home = {
       "The rank counts the points each player gained on predictions settled this month, " +
       "and how much they staked to gain them.",
     note: "Nobody is named, and there are no prizes.",
+    // Under the table on a phone or a tablet, when more than five are ranked
+    // (the front page lists five there, so the section keeps to its screen).
+    firstFive: "A small screen shows the first five.",
   },
 
   // ----- the ask ------------------------------------------------------------------

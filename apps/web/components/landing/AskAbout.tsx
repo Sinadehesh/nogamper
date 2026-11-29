@@ -6,10 +6,11 @@ const PHOTO = { src: "/sina-dehesh.jpg", width: 640, height: 640 };
 
 /**
  * "Do you like what we do?", and who is asking. The ask (the placements
- * builder's component, its full variant) on the left: tell others, and buy
- * me a coffee where donations are open. On the right the person the coffee
- * is for: the owner's photograph, their own words in the first person, and
- * their other work. Inside the page, never a pop-up.
+ * builder's component, its full variant, set on the page's ground with this
+ * section's heading) on the left: tell others, and buy me a coffee where
+ * donations are open. On the right the person the coffee is for: the owner's
+ * photograph, their own words in the first person, and their other work.
+ * Inside the page, never a pop-up.
  */
 export function AskAbout() {
   const about = home.about;
