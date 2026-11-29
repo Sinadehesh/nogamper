@@ -803,7 +803,7 @@ export const mission = {
       qualifier: "Close to",
       figure: "450",
       unit: "million",
-      what: "adults are at some risk of harm.",
+      what: "adults gamble at some level of risk, an extrapolation from surveys that includes the 80 million.",
       who: "Adults around the world",
       when: "2024",
       source: 1,
@@ -812,19 +812,19 @@ export const mission = {
       qualifier: "Approaching",
       figure: "$700",
       unit: "billion",
-      what: "a year lost to gambling by 2028, in US dollars, as the commission expects.",
+      what: "a year lost to gambling by 2028, in US dollars, in a projection the commission reports.",
       who: "Money lost to gambling, worldwide",
-      when: "Expected for 2028",
+      when: "Projected for 2028",
       source: 1,
     },
   ],
   // The two headcounts of the Lancet commission, drawn side by side from zero.
   scaleBars: {
-    title: "Around 80 million adults live with gambling disorder, and close to 450 million are at some risk of harm",
+    title: "Around 80 million adults live with gambling disorder, and an estimated 450 million gamble at some level of risk",
     unit: "Adults around the world, in millions",
     items: [
       { label: "Live with gambling disorder or problematic gambling", value: 80, printed: "80 million" },
-      { label: "At some risk of harm", value: 450, printed: "450 million" },
+      { label: "At some risk (includes the 80 million)", value: 450, printed: "450 million" },
     ],
   },
   scaleBy: [
@@ -1920,8 +1920,8 @@ export const home = {
       },
       // Random rewards. The evidence compares wins that are common with wins
       // that are rare, both at random. It does not show that random pay holds
-      // people longer than pay on a fixed count (the paper says head-to-head
-      // studies "have not shown clear differences"), so the picture is the
+      // people longer than other kinds of random pay (the paper says studies
+      // comparing random-ratio with variable-ratio schedules "have not shown clear differences"), so the picture is the
       // experiment's own two groups and `debate` says what is not known.
       random: {
         kicker: "An experiment from 2016",
@@ -1942,7 +1942,7 @@ export const home = {
           `for ${after} gambles.`,
         finding: (low: string, after: string) =>
           `The people paid on ${low} of gambles chose to gamble on more of those ${after}.`,
-        reason: "One likely reason: when wins are rare, a run of losses looks like normal play.",
+        reason: "A common explanation, not tested in this experiment: when wins are rare, a run of losses looks like normal play.",
         paidOn: (rate: string) => `Paid on ${rate} of gambles`,
         zones: {
           before: (gambles: string) => `${gambles} gambles while the machine pays`,
@@ -1976,8 +1976,8 @@ export const home = {
           "The dots are a simulation of the experiment's design, not its data. The paper " +
           "gives its group averages only as a chart.",
         debate:
-          "Whether random pay holds people longer than pay on a fixed count is less clear. " +
-          "Head-to-head studies “have not shown clear differences”, the same authors write.",
+          "Whether random pay holds people longer than other kinds of random pay is less clear. " +
+          "Studies comparing random-ratio with variable-ratio schedules “have not shown clear differences”, the same authors write.",
         table: {
           group: "Group",
           lose: "Chance that one gamble loses",

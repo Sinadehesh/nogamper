@@ -55,9 +55,9 @@ Each mechanism here is tied to a study. Some findings are firm, others are still
 
 A reward schedule is the rule that decides when an action pays. The psychologist B. F. Skinner described one that pays after an unpredictable number of tries, the variable-ratio schedule. "It is familiar in gambling devices and systems which arrange occasional but unpredictable payoffs," he wrote. On a slot machine every spin has the same chance of paying, however long it is since the last win.
 
-In a 2016 experiment, 122 people played a simulated slot machine that paid on 30% or 70% of gambles. Then the wins stopped. Those who had been paid less often kept gambling for longer. One likely reason: when wins are rare and random, a run of losses looks like normal play.
+In a 2016 experiment, 122 people played a simulated slot machine that paid on 30% or 70% of gambles. Then the wins stopped. Those who had been paid less often kept gambling for longer. A common explanation, not tested in this experiment, is that when wins are rare and random, a run of losses looks like normal play.
 
-The same authors note that experiments comparing random schedules directly with fixed ones "have not shown clear differences".
+The same authors note that experiments comparing two kinds of random schedule, random-ratio and variable-ratio, "have not shown clear differences". Some studies suggest random schedules keep people going longer than fixed ones.
 
 ## Dopamine and the pull of uncertainty
 
@@ -67,7 +67,7 @@ Work with monkeys, summarised in 1997, showed that dopamine cells signal errors 
 
 In people the evidence is less clear. Gambling disorder is the medical name for gambling a person cannot control. A 2019 review of brain scans in people with the disorder found amplified dopamine release, but mixed results on activity in reward areas.
 
-Medicine gives a strong sign that dopamine matters. Researchers examined 3,090 people treated for Parkinson's disease. Impulse control disorders, which include problem gambling, affected 17.1% of those taking a dopamine agonist, a type of drug that mimics dopamine. Among those not taking one, the figure was 6.9%.
+Medicine gives a strong sign that dopamine matters. Researchers examined 3,090 people treated for Parkinson's disease in a cross-sectional study. Any impulse control disorder (gambling, buying, sex or eating) was found in 17.1% of those taking a dopamine agonist, a type of drug that mimics dopamine. Among those not taking one, the figure was 6.9%. It shows a link, not proof of cause.
 
 ## Near misses
 
@@ -107,13 +107,13 @@ Speed multiplies all of this. The Canadian team timed a spin about every 6 secon
 
 Machines that look identical can keep different shares. One version of a video slot returned 96.2% of stakes and another 85%. At $1 a spin the average loss is 3.8 cents or 15 cents. At 1,200 spins an hour, that works out at about $46 or $180 an hour.
 
-Fast, continuous gambling goes with the most harm. A 2021 analysis of 104 population surveys compared the odds of problem gambling among people who took part in each kind with people who did not.
+Fast, continuous gambling goes with the most harm. A 2021 analysis of 104 population surveys pooled the odds of problem gambling that went with each kind. The comparison group varied from survey to survey, and the figures are not adjusted for other factors, so they show a link, not a cause.
 
-| Type of gambling [bars: Internet gambling goes with the highest odds of problem gambling, 7.59 times those of people who do not take part] | Odds of problem gambling, compared with people who do not take part |
+| Type of gambling [bars: Internet gambling goes with the highest odds of problem gambling, about 7.6 times the baseline odds] | Odds ratio for problem gambling, pooled across surveys |
 | --- | --- |
 | Internet gambling | 7.59 times |
 | Slot and gaming machines outside casinos | 7.20 times |
-| Sports betting | 3.90 times |
+| Sports (all forms) | 3.90 times |
 | Weekly lottery | 1.36 times |
 
 In-play betting brings the same pace to sport. Among 1,813 Australian sports bettors, 78% of those who bet on micro events, such as the next point in tennis, met the criteria for problem gambling. Among the rest it was 29%.
@@ -122,7 +122,7 @@ These are links. A review of 11 studies found that faster games were preferred a
 
 ## What to do with this
 
-Knowing the tricks does not switch them off. Limits set before you play do more.
+Knowing the tricks does not switch them off. A limit set before you play, and enforced by a tool rather than by willpower, takes the in-the-moment decision away.
 
 - Decide the amount and the time before you start, and let a limit or a block enforce it.
 - Judge a session by money in and money out. Sounds and near misses are not results.

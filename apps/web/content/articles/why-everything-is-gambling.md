@@ -41,6 +41,8 @@ sources:
     href: "https://doi.org/10.3390/ijerph191710652"
   - label: "Kim, H. S., Wohl, M. J., Salmon, M. M., Gupta, R. & Derevensky, J. (2015). Do social casino gamers migrate to online gambling? An assessment of migration rate and potential predictors. Journal of Gambling Studies, 31(4), 1819–1831."
     href: "https://doi.org/10.1007/s10899-014-9511-0"
+  - label: "Wardle, H. et al. (2024). The Lancet Public Health Commission on gambling. The Lancet Public Health, 9(11), e950–e994."
+    href: "https://hdl.handle.net/10138/587871"
 ---
 
 Not everything is gambling. But the parts that make a bet have left the casino and the betting shop. A stake, an uncertain result, a fast answer and an offer to go again now sit inside sports apps, news markets, trading apps and video games, all on one phone. That matters: the World Health Organization (WHO) says easy access raises the risk of taking gambling up.
@@ -67,7 +69,7 @@ In 2018 the US Supreme Court let states legalise sports betting. By 2023, 94% of
 
 Canada let provinces offer bets on a single game from 27 August 2021. Ontario opened its market to private companies in April 2022. In October 2026, casino games took 87% of the cash wagered on those sites.
 
-US internet searches for help with gambling addiction ran 23% above the expected level after the ruling. In Ontario, contacts about gambling to the province's helpline averaged 13.4 a month per million people aged 15 and over in 2012 to 2014, and 26.2 after private sites opened. Almost all of the rise came from boys and men aged 15 to 44. The authors say it may reflect more gambling problems, more help-seeking, or both.
+US internet searches for help with gambling addiction ran 23% above the expected level after the ruling. In Ontario, contacts about gambling to the province's helpline averaged 13.4 a month per million people aged 15 and over in 2012 to 2014, and 26.2 after private sites opened. The rate had already risen to 17.0 after the government's own site opened in 2015, and was back to 13.4 during the pandemic. Almost all of the rise came from boys and men aged 15 to 44. The authors say it may reflect more gambling problems, more help-seeking, or both.
 
 ## Bets inside the game
 
@@ -91,7 +93,7 @@ The Ontario Securities Commission had 2,430 Canadians trade pretend money. Those
 
 ## Loot boxes and gacha in video games
 
-A loot box is an item in a video game that you buy with real money for a random reward. Gacha games are built around the same paid draw.
+A loot box is an item in a video game that you buy with real money for a random reward.
 
 A 2020 study found loot boxes in 58.0% of the 100 top-grossing games on Google Play and 59.0% of the top iPhone games. More than nine in ten of those games were rated for ages 12 and up.
 
@@ -124,7 +126,7 @@ The pull does not follow that line. It comes from uncertainty, speed and repetit
 
 Middlemost shows real prices from prediction markets and lets you predict with points. You never need to pay to play, and points can never be cashed out, traded or redeemed. By the three-part test, that makes it a game.
 
-Points do not make the pull disappear for everyone. In the Ontario experiment, points worth nothing still made people trade more. Among Australians aged 12 to 17, playing simulated gambling games for points was linked to a higher risk of gambling problems. Of 409 people who played free casino-style games and had never gambled online, about 26% had done so six months later. Paying for extras in the game was the only thing that predicted it.
+Points do not make the pull disappear for everyone. In the Ontario experiment, points worth nothing still made people trade more. Among Australians aged 12 to 17, playing simulated gambling games for points was linked to a higher risk of gambling problems. Of 409 people who played free casino-style games and had never gambled online, about 26% had done so six months later. Of the four things the study measured, paying for extras in the game was the only one that predicted it. The study had no group who did not play the games.
 
 So this site leaves out streaks, countdowns, near-miss messages and celebrations. We have not measured how much that helps. If a points slip gives you the same urge a money bet did, this site is not safe for you. Close it, and use the free, confidential services on [our help page](/help).
 
@@ -134,7 +136,7 @@ Check three things before you put money into any app.
 
 - **What goes in.** Money, or coins bought with money, is a stake.
 - **What can come out.** Cash, or anything you can sell, is a payout.
-- **How fast it asks again.** A gap of seconds between one go and the next is the pattern researchers link to harm.
+- **How fast it asks again.** Researchers link fast, repeated play to higher risk of harm.
 
 If the answers worry you, read [the signs of a gambling problem](/articles/signs-of-a-gambling-problem) and [the first steps to stop](/articles/how-to-stop-gambling). Free, confidential help is on [our help page](/help).
 

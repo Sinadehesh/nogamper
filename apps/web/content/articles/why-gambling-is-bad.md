@@ -51,7 +51,7 @@ Most people who gamble do not have a gambling problem. A 2024 review in The Lanc
 - 8.7% gambled in a way that carried some risk.
 - 1.41% had problematic gambling, the most severe level, where gambling is hard to control and is doing damage.
 
-So about one in seven people who gamble faces some risk. The commission adds that a substantial part of the harm falls on people who are below the line for a diagnosis.
+The review's authors put it at about one in seven people who gamble. Its headline figures (8.7% of all adults at some risk, 46.2% of all adults gambling) point to a somewhat higher share, nearer one in five. Either way, a substantial minority of people who gamble are at some risk. The commission adds that a substantial part of the harm falls on people who are below the line for a diagnosis.
 
 The exact share is contested, because surveys disagree. England's health survey for 2018 put problem gambling at 0.5% of adults. Great Britain's official gambling survey for 2024, filled in online or on paper, put it at 2.7% of adults. The regulator notes that its survey tends to give higher figures than traditional face-to-face surveys.
 
@@ -63,8 +63,8 @@ Company records show the same pattern.
 
 | Where and when | Heaviest players | Share of the money |
 | --- | --- | --- |
-| British online betting, 2018 to 2019 | Top 1% of customers | 36.4% of operators' winnings |
-| British online betting, 2018 to 2019 | Top 10% of customers | 79.1% of operators' winnings |
+| British online betting, 2018 to 2019 | Top 1% of customers, ranked by amount staked | 36.4% of operator win (customers' net losses) |
+| British online betting, 2018 to 2019 | Top 10% of customers (includes the top 1%) | 79.1% of operator win (customers' net losses) |
 | British online slots, 2018 to 2019 | Top 1% of players | A little more than 40% of revenue |
 | British Columbia online casino, 2014 to 2015 | Top 20% of accounts | 90% of net losses |
 
@@ -74,7 +74,7 @@ How much of the money comes from people with a gambling problem is less certain.
 
 ## The damage to household money
 
-In the same bank data, heavier gambling went with money trouble. For every extra 10 percentage points of spending that went on gambling, payday loans, which are short and costly loans, were 51.5% more common. Missed mortgage payments were 97.5% more likely.
+In the same bank data, heavier gambling went with money trouble. For every extra 10 percentage points of spending that went on gambling, the share of customers taking a payday loan, a short and costly loan, rose from 0.97% to 1.47% (51.5% more), and the chance of missing a mortgage payment almost doubled (97.5% higher, from a low starting level).
 
 That study shows a link and cannot show which came first. A newer study gets closer to cause and effect. Economists tracked 230,171 US households while states legalised online sports betting between 2018 and 2023. Once betting was legal in a state, households there put about 14% less into investment accounts. Households already short of money added about $368 to their credit card debt, a rise of 8%, and overdrew their accounts more often. It is a working paper, so other researchers have not yet reviewed it.
 
@@ -110,6 +110,8 @@ Risk depends on the product. The 2024 review compared the share of each product'
 | Instant lottery or instant-win games | 2.6% |
 | Lottery or raffle tickets | 2.0% |
 
+Each figure has a wide margin of error (online casino and slots: 10.7% to 21.6%; sports betting: 5.2% to 13.5%). The order of casino gambling and sports betting is not certain. The gap between these and lottery products is clear.
+
 Fast games that never pause sit at the top. Why they hold people is the subject of [how gambling hacks the brain](/articles/how-gambling-hacks-the-brain).
 
 ## What the evidence cannot say
@@ -131,6 +133,6 @@ Free, confidential help is on [our help page](/help).
 
 - Every gambling game is priced so that players, taken together, lose.
 - Most people who gamble are not addicted. Worldwide, about 1.4% of adults have problematic gambling.
-- A small group loses most of the money. In British online betting, 10% of customers produce 79.1% of operators' winnings.
+- A small group loses most of the money. In British online betting, 10% of customers, ranked by amount staked, account for 79.1% of what operators win (the customers' net losses).
 - The harm reaches families and lives. Suicide is far more common among people diagnosed with gambling disorder.
 - Much of the evidence shows links and cannot prove cause.
