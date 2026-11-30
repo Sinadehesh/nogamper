@@ -19,7 +19,7 @@ export const SESSION_COOKIE = process.env.SESSION_COOKIE_NAME ?? "session";
 
 
 // The one request header this deployment's platform guarantees carries the
-// visitor's address. Unset, the two conventional ones are read — see
+// visitor's address. Unset, the two conventional ones are read: see
 // visitorAddress() for when that is and is not safe.
 const CLIENT_IP_HEADER = (process.env.CLIENT_IP_HEADER ?? "").trim().toLowerCase();
 
@@ -29,7 +29,7 @@ let warnedAboutKey = false;
  * Say so, once, when a production server has no key.
  *
  * The API refuses to open a session for a caller without it, and answers 404
- * so as not to advertise the route — which from here looks like "sign-up is
+ * so as not to advertise the route, which from here looks like "sign-up is
  * broken" with nothing pointing at the cause. One line in the log is the
  * difference between a minute and an afternoon.
  */
@@ -88,7 +88,7 @@ function firstHop(value: string | null): string | null {
  * The visitor's address, as the hosting platform reports it.
  *
  * This is only as trustworthy as the proxy in front of this server. By
- * default it reads `x-real-ip`, then the first hop of `x-forwarded-for` —
+ * default it reads `x-real-ip`, then the first hop of `x-forwarded-for`:
  * correct on a platform that *overwrites* those headers with what it saw
  * (Vercel does), and spoofable on one that passes a client's own value
  * through or appends to it, where a visitor could send a new address with
@@ -99,7 +99,7 @@ function firstHop(value: string | null): string | null {
  * and nothing else is consulted.
  *
  * With no proxy at all every header is absent, and the API falls back to the
- * address of the socket — this server's — which is one shared bucket: coarse,
+ * address of the socket (this server's), which is one shared bucket: coarse,
  * but never wrong in a way a visitor can exploit.
  */
 async function visitorAddress(): Promise<string | null> {
@@ -160,7 +160,7 @@ type SessionPayload = {
 
 /**
  * Turn a session the API just opened into a cookie, and hand the browser the
- * profile — never the token.
+ * profile, never the token.
  *
  * `SameSite=Lax`: sent on a link the visitor follows here, withheld from a
  * POST another site submits. A standalone site has no reason to accept its

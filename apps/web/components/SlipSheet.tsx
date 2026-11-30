@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 
+import { Ask } from "@/components/Ask";
 import { usePlayer } from "@/components/PlayerProvider";
 import { useSlip } from "@/components/SlipProvider";
 import { quotedPrices } from "@/components/game/context";
@@ -10,7 +11,7 @@ import { useFocusTrap } from "@/components/game/trap";
 import { SlipFigures } from "@/components/viz";
 import { Figure } from "@/components/viz/Figure";
 import { placeSlip, quoteSlip, type SlipBody } from "@/lib/api";
-import { errorMessage, t } from "@/lib/copy";
+import { errorMessage, t, viz } from "@/lib/copy";
 import { chance, points, readPoints, sideChance } from "@/lib/format";
 import type { MarketRules, MarketSummary, Side, SlipQuote } from "@/lib/types";
 import type { SlipLegInput } from "@/lib/viz";
@@ -48,7 +49,7 @@ type SlipProps = {
 };
 
 function defaultStake(rules: MarketRules, available: number): number {
-  // A modest fixed opening stake — five times the minimum — rather than a
+  // A modest fixed opening stake (five times the minimum) rather than a
   // share of the balance. A default that scales with what you hold quietly
   // raises the stakes every time you do well.
   const preferred = rules.min_stake.minor * 5;
@@ -522,7 +523,7 @@ function SlipPanel({
             </p>
           ) : null}
           <p className="gm-receipt__big">
-            {payout ? <Figure text={t.slipPaysLine(payout)} /> : quoting ? t.quoting : "—"}
+            {payout ? <Figure text={t.slipPaysLine(payout)} /> : quoting ? t.quoting : viz.missing}
           </p>
           {chanceRight ? (
             <p className="gm-receipt__big">
@@ -660,11 +661,13 @@ export function SlipPlaced({
   onSee,
   onDone,
   titleId,
+  donateUrl = "",
 }: {
   receipt: Receipt;
   onSee: () => void;
   onDone: () => void;
   titleId?: string;
+  donateUrl?: string;
 }) {
   const ownId = useId();
   const heading = useRef<HTMLHeadingElement>(null);
@@ -711,6 +714,8 @@ export function SlipPlaced({
           {t.placedDone}
         </button>
       </div>
+      {/* After the two buttons, so they stay in reach on a phone. */}
+      <Ask variant="compact" donateUrl={donateUrl} />
     </section>
   );
 }

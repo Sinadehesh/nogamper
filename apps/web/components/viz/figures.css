@@ -1,0 +1,284 @@
+/* ---------------------------------------------------------------------------
+   Compared bars, a field of a hundred, a big number: the parts that make a
+   statistic readable at a glance. Colour is a token only: one series colour
+   for a single measure (--viz-series-1), ink for words, hairlines of ink.
+   Every bar starts at zero; a share runs on a fixed 0 to 100.
+   -------------------------------------------------------------------------- */
+
+@layer theme, base, kit, components, utilities;
+
+@layer components {
+  .viz-bars,
+  .viz-hundred,
+  .viz-big {
+    display: block;
+    margin: 0;
+    font-family: var(--viz-font-figure);
+    color: var(--viz-ink-2);
+    container-type: inline-size;
+  }
+
+  .viz-bars__title,
+  .viz-hundred__title {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--viz-ink);
+    text-wrap: balance;
+  }
+
+  .viz-bars__unit {
+    margin: 0.25rem 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--viz-ink-2);
+  }
+
+  .viz-bars__list {
+    list-style: none;
+    margin: 1.125rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.875rem;
+  }
+
+  .viz-bars__row,
+  .viz-bars__axis {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .viz-bars__label {
+    font-size: 0.875rem;
+    line-height: 1.3;
+    color: var(--viz-ink);
+  }
+
+  .viz-bars__line {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 1.5rem;
+  }
+
+  /* The plot is the bars' scale: its full width is the scale's end. */
+  .viz-bars__plot {
+    flex: none;
+    position: relative;
+    width: calc(100% - 4.5rem);
+    border-left: 1px solid var(--viz-rule);
+    background: linear-gradient(to right, var(--viz-grid) 1px, transparent 1px) 50% 0 / 1px 100% no-repeat;
+  }
+
+  .viz-bars__fill {
+    display: block;
+    position: relative;
+    width: 0;
+    min-width: 2px;
+    height: 1.125rem;
+    border-radius: 0 4px 4px 0;
+    background: var(--viz-series-1);
+  }
+
+  .viz-bars__value {
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-left: 0.5rem;
+    font-family: var(--viz-font-mono);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--viz-ink);
+    white-space: nowrap;
+  }
+
+  .viz-bars__axis {
+    margin-top: 0.375rem;
+  }
+
+  .viz-bars__ticks {
+    position: relative;
+    width: calc(100% - 4.5rem);
+    height: 1rem;
+    font-family: var(--viz-font-mono);
+    font-size: 0.6875rem;
+    color: var(--viz-muted);
+  }
+
+  .viz-bars__ticks span {
+    position: absolute;
+    top: 0;
+    white-space: nowrap;
+  }
+
+  .viz-bars__ticks span:nth-child(1) {
+    left: 0;
+  }
+
+  .viz-bars__ticks span:nth-child(2) {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .viz-bars__ticks span:nth-child(3) {
+    right: 0;
+  }
+
+  .viz-bars__ticks--two span:nth-child(2) {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+
+  @container (min-width: 34rem) {
+    .viz-bars__row,
+    .viz-bars__axis {
+      grid-template-columns: minmax(7rem, 13rem) minmax(0, 1fr);
+      align-items: center;
+      column-gap: 0.875rem;
+    }
+  }
+
+  .viz-src {
+    margin: 0.875rem 0 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--viz-ink-2);
+  }
+
+  .viz-src a {
+    color: var(--viz-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--viz-rule);
+    text-underline-offset: 0.2em;
+  }
+
+  .viz-src a:hover {
+    text-decoration-color: var(--viz-accent);
+  }
+
+  /* ---- A field of a hundred ---- */
+
+  .viz-hundred__body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 1.75rem;
+    margin-top: 1rem;
+  }
+
+  .viz-hundred__field {
+    flex: none;
+    width: min(13rem, 100%);
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .viz-hundred__dot {
+    fill: var(--viz-rail);
+  }
+
+  .viz-hundred__dot[data-on] {
+    fill: var(--viz-series-1);
+  }
+
+  .viz-hundred__says {
+    flex: 1 1 10rem;
+    min-width: 0;
+  }
+
+  .viz-hundred__count {
+    margin: 0;
+    font-size: 2.25rem;
+    line-height: 1.05;
+    font-weight: 600;
+    color: var(--viz-ink);
+  }
+
+  .viz-hundred__what {
+    margin: 0.375rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: var(--viz-ink-2);
+  }
+
+  /* ---- A big number with its context ---- */
+
+  .viz-big__fig {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.125rem 0.5rem;
+    color: var(--viz-ink);
+  }
+
+  .viz-big__q {
+    font-size: 0.875rem;
+    color: var(--viz-ink-2);
+  }
+
+  .viz-big__fig .viz-fig {
+    font-size: 2.75rem;
+    line-height: 1;
+    font-weight: 600;
+  }
+
+  .viz-big__unit {
+    font-size: 1.125rem;
+    color: var(--viz-ink-2);
+  }
+
+  .viz-big__what {
+    margin: 0.5rem 0 0;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--viz-ink);
+    text-wrap: pretty;
+  }
+
+  .viz-big__facts {
+    display: grid;
+    gap: 0.125rem;
+    margin: 0.75rem 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  .viz-big__facts div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+  }
+
+  .viz-big__facts dt {
+    color: var(--viz-muted);
+  }
+
+  .viz-big__facts dt::after {
+    content: ":";
+  }
+
+  .viz-big__facts dd {
+    margin: 0;
+    color: var(--viz-ink-2);
+  }
+}
+
+/* ---- Colour where it carries meaning (owner's notes, round 3) ---------------
+   Bars take the four series colours in turn so neighbouring figures are told
+   apart; a bookmaker's share is drawn in rose against Middlemost's lime; a
+   won pick is lime and a lost one rose, never a grey that reads as nothing. */
+@layer components {
+  .viz-bars__row:nth-child(4n + 1) .viz-bars__fill { background: var(--viz-series-1); }
+  .viz-bars__row:nth-child(4n + 2) .viz-bars__fill { background: var(--viz-series-2); }
+  .viz-bars__row:nth-child(4n + 3) .viz-bars__fill { background: var(--viz-series-3); }
+  .viz-bars__row:nth-child(4n + 4) .viz-bars__fill { background: var(--viz-series-4); }
+  .viz-hundred__dot[data-on] { background: var(--viz-series-2); fill: var(--viz-series-2); }
+  .viz-margin__fill { background: var(--viz-series-2); }
+  .viz-margin tr[data-lead] .viz-margin__fill { background: var(--viz-series-3); }
+  .viz-margin__us-col .viz-margin__fill { background: var(--accent); }
+}

@@ -20,7 +20,7 @@ export const dynamic = "force-dynamic";
 /**
  * Every page worth a search engine's time, and when each last changed.
  *
- * Dates are real ones — an article's own, never "now". A sitemap that claims
+ * Dates are real ones: an article's own, never "now". A sitemap that claims
  * everything changed today teaches a crawler to ignore the field, and then
  * it does not come back promptly for the page that actually did.
  */
@@ -33,7 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // the game's server was asleep when it was drawn, tells a crawler they have
   // gone. The list is kept and goes on being used while the server cannot be
   // asked, so that is rare. When there is no list at all, the running site
-  // answers with an error — which a crawler takes as "come back later" —
+  // answers with an error (which a crawler takes as "come back later")
   // rather than with a map that leaves them out.
   if (read === null) keepEarlierCopy("The list of questions, for the sitemap,");
   const questions = read ?? [];

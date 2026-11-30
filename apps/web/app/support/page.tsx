@@ -49,8 +49,8 @@ function Way({ way }: { way: (typeof support.other)[number] }) {
 /**
  * How the site is paid for, and how to help pay for it.
  *
- * The page has to be true in four states — donations open or not, the shop
- * open or not — so each section is shown only when the thing it describes
+ * The page has to be true in four states (donations open or not, the shop
+ * open or not), so each section is shown only when the thing it describes
  * exists. With neither, it says so plainly rather than showing a button that
  * goes nowhere.
  *
@@ -85,28 +85,13 @@ export default async function SupportPage() {
           {giving ? null : <p className="rd-state mt-8">{support.nothingYet}</p>}
 
           {giving ? (
-            <section className="rd-section" aria-labelledby="costs">
-              <div className="rd-section__head">
-                <h2 id="costs" className="dp-h2">
-                  {support.costsTitle}
-                </h2>
-              </div>
-              <ol className="rd-costs" role="list">
-                {support.costs.map((cost) => (
-                  <li key={cost.slice(0, 24)}>{cost}</li>
-                ))}
-              </ol>
-            </section>
-          ) : null}
-
-          {giving ? (
             <div className="rd-section rd-give">
               {donations ? (
                 <section className="rd-give__card" aria-labelledby="donate">
                   <h2 id="donate" className="dp-h2">
                     {support.donateTitle}
                   </h2>
-                  <p className="rd-give__text">{support.donateBody}</p>
+                  <p className="rd-give__text">{support.donatePays}</p>
                   <p>
                     <a
                       href={DONATE_URL}
@@ -118,6 +103,7 @@ export default async function SupportPage() {
                     </a>
                   </p>
                   <div className="flex flex-col gap-1">
+                    <p className="rd-give__fine">{support.donateTerms}</p>
                     <p className="rd-give__fine">{support.donateNote}</p>
                     {DONATE_PAYEE ? (
                       <p className="rd-give__fine">{support.donatePayee(DONATE_PAYEE)}</p>
@@ -202,6 +188,21 @@ export default async function SupportPage() {
               ))}
             </ul>
           </section>
+          {giving ? (
+            <section className="rd-section" aria-labelledby="costs">
+              <div className="rd-section__head">
+                <h2 id="costs" className="dp-h2">
+                  {support.costsTitle}
+                </h2>
+              </div>
+              <ol className="rd-costs" role="list">
+                {support.costs.map((cost) => (
+                  <li key={cost.slice(0, 24)}>{cost}</li>
+                ))}
+              </ol>
+            </section>
+          ) : null}
+
         </div>
       </main>
 

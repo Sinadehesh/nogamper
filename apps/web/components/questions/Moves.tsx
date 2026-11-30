@@ -5,10 +5,19 @@ import Link from "next/link";
 import { LinkPending } from "@/components/LinkPending";
 import { MoveScale, MoveTrack } from "@/components/viz";
 import { Figure } from "@/components/viz/Figure";
-import { FETCHING, FETCHING_SLOWLY, movesPage } from "@/lib/content";
+import { FETCHING, FETCHING_SLOWLY, movesPage, peopleThink } from "@/lib/content";
 import { categoryLabel } from "@/lib/copy";
 import type { Move, Moves } from "@/lib/types";
-import { closesOn, fromToArrow, GAME_BAND, groupByEvent, MS, type PriceBand, shortDateTimeUtc } from "@/lib/viz";
+import {
+  closesOn,
+  fromToArrow,
+  GAME_BAND,
+  groupByEvent,
+  MS,
+  printedChange,
+  type PriceBand,
+  shortDateTimeUtc,
+} from "@/lib/viz";
 
 const sameText = (one: string, other: string) =>
   one.trim().toLowerCase() === other.trim().toLowerCase();
@@ -101,6 +110,17 @@ function MoveRow({
   const own = Date.parse(move.measured_at);
   const list = measuredAt ? Date.parse(measuredAt) : Number.NaN;
   const apart = Number.isFinite(own) && Number.isFinite(list) && Math.abs(own - list) > READ_APART_MS;
+  // What people think, as a sentence: the figures are the ones the page
+  // prints, said the way people say them. A row measured from another moment
+  // names that moment; a row whose two figures print the same says so.
+  const printed = printedChange(move.was, move.now, band);
+  const start = apart ? measuredFrom(move.measured_at, window) : null;
+  const says =
+    printed.direction === "flat" && printed.was === printed.now
+      ? peopleThink.unchanged(printed.now, window)
+      : start
+        ? peopleThink.changedSince(printed.now, printed.was, start)
+        : peopleThink.changed(printed.now, printed.was, window);
 
   return (
     <li className="mv-row">
@@ -114,19 +134,21 @@ function MoveRow({
         </Link>
         <p className="mv-row__meta">
           {closesOn(move.closes_at, reference)}
-          {/* Its own start, where it differs from the list's (see MovesSection). */}
-          {apart ? ` · ${movesPage.rowFrom(measuredFrom(move.measured_at, window) ?? "")}` : null}
         </p>
       </div>
-      {/* A move's "now" is the game's price, which the API holds on the
-          game's band: on its edge it prints as the bound it is ("≤1%"). */}
-      <MoveTrack was={move.was} now={move.now} held={band} />
+      {/* The sentence above its track. A move's "now" is the game's price,
+          which the API holds on the game's band: on its edge it prints as the
+          bound it is ("a 1% chance or less"). */}
+      <div className="mv-row__chart">
+        <p className="mv-row__says">{says}</p>
+        <MoveTrack was={move.was} now={move.now} held={band} />
+      </div>
       <p className="mv-row__fig">
         {/* The track says the same to a screen reader, in words. */}
         <span aria-hidden="true">
           <Figure text={fromToArrow(move.was, move.now, band)} />
         </span>
-        <span className="mv-row__when">{movesPage.windowWords[window]}</span>
+        <span className="mv-row__when">{peopleThink.likelier[printed.direction]}</span>
       </p>
     </li>
   );

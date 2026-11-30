@@ -1,4 +1,4 @@
-/** Wire types. Mirrors apps/api/backend/schemas.py — change them together. */
+/** Wire types. Mirrors apps/api/backend/schemas.py: change them together. */
 
 export type Money = {
   minor: number;
@@ -65,7 +65,7 @@ export type MarketRules = {
   payout_cap: Money;
 };
 
-/** GET /v1/rules — public, and what the explainer pages are rendered from. */
+/** GET /v1/rules: public, and what the explainer pages are rendered from. */
 export type GameRules = {
   signup_bonus: Money;
   daily_topup: Money;
@@ -223,10 +223,22 @@ export type Leaderboard = {
   season: string;
   ends_at: string;
   min_volume_to_rank: Money;
+  ranked_players: number;
   rows: LeaderboardRow[];
+  /** The reader's own row, in or out of `rows`. */
+  me: LeaderboardRow | null;
   my_rank: number | null;
   my_net_profit: Money;
   my_total_staked: Money;
+};
+
+/** The same table for a reader who is not signed in (GET /v1/economy/standings). */
+export type Standings = {
+  season: string;
+  ends_at: string;
+  min_volume_to_rank: Money;
+  ranked_players: number;
+  rows: LeaderboardRow[];
 };
 
 export type CalibrationBucket = {
@@ -440,7 +452,7 @@ export type HistoryPoint = { at: string; yes: string };
 /**
  * How far the YES chance has moved, as the market reported it. Signed decimal
  * strings in probability; null where there is no figure, which is not zero.
- * `reference` is the price the changes were measured to — not the live one.
+ * `reference` is the price the changes were measured to, not the live one.
  */
 export type QuestionChanges = {
   hour: string | null;

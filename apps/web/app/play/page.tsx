@@ -9,6 +9,7 @@ import { Welcome } from "@/components/game/Welcome";
 import { NotOpenYet } from "@/components/NotOpenYet";
 import { PlayerProvider } from "@/components/PlayerProvider";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { DONATE_URL } from "@/lib/content";
 import { allQuestions, getMoves } from "@/lib/server/questions";
 import { getRules } from "@/lib/server/rules";
 import { getViewer } from "@/lib/server/viewer";
@@ -118,6 +119,7 @@ export default async function PlayPage({
           purchase={returned}
           links={links}
           asked={initialTab === "markets" ? asked : null}
+          donateUrl={DONATE_URL}
         />
       </PlayerProvider>
       <SiteFooter />

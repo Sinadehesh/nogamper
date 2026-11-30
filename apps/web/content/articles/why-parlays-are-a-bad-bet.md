@@ -32,7 +32,7 @@ All three will win one time in eight. A fair payout for a one-in-eight shot is 8
 
 You did not agree to a higher fee. You agreed to the same fee three times, and fees that are multiplied together compound:
 
-| Picks on the slip | What comes back, on average | What the sportsbook keeps |
+| Picks on the slip [bars: With 10 picks on one slip, the sportsbook keeps 36.9% of the stakes on average] | What comes back, on average | What the sportsbook keeps |
 | --- | --- | --- |
 | 1 | 95.5% | 4.5% |
 | 2 | 91.2% | 8.8% |
@@ -66,7 +66,7 @@ The sportsbook therefore prices the combination itself, with its own model of ho
 
 This is not only theory. Regulators publish what was staked and what was kept.
 
-**Nevada** has the longest record. In 2025 its sportsbooks kept 7.45% of all the money bet on sports — and 32.59% of the money bet on parlay cards. That is not a freak year. In the ten years to 2025 the share kept on parlay cards ranged from 14.5% to 40.2%, while the share kept on football never rose above 8%. In every one of the 34 years the state has broken the figures down by sport, parlays were the line on which the house kept the largest share. (One caveat: Nevada's “parlay” line counts parlay cards specifically. Multi-pick bets placed in apps are folded into each sport's total.)
+**Nevada** has the longest record. In 2025 its sportsbooks kept 7.45% of all the money bet on sports, and 32.59% of the money bet on parlay cards. That is not a freak year. In the ten years to 2025 the share kept on parlay cards ranged from 14.5% to 40.2%, while the share kept on football never rose above 8%. In every one of the 34 years the state has broken the figures down by sport, parlays were the line on which the house kept the largest share. (One caveat: Nevada's “parlay” line counts parlay cards specifically. Multi-pick bets placed in apps are folded into each sport's total.)
 
 **Illinois** reports parlays placed online directly. In the year to June 2026, they made up three in every five sports bets placed in the state, almost 200 million of them. They accounted for nearly 62% of everything bettors lost: 879 million dollars.
 
@@ -93,7 +93,7 @@ On this site you can put up to five questions on one slip, and the combined odds
 
 That is not generosity. It is just what the arithmetic looks like when nobody is being paid by it.
 
-If the pattern in this article is one you recognise from your own betting — the long slips, the near misses, the next one to make up for the last — it is worth reading the [signs worth taking seriously](/articles/signs-of-a-gambling-problem). Free, confidential help is on [our help page](/help).
+If the pattern in this article is one you recognise from your own betting (the long slips, the near misses, the next one to make up for the last) it is worth reading the [signs worth taking seriously](/articles/signs-of-a-gambling-problem). Free, confidential help is on [our help page](/help).
 
 ## The short version
 

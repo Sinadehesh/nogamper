@@ -23,18 +23,18 @@
      .stage), the hero's window its own. */
   .lp-frag,
   .lp-win {
-    --u-bg: var(--fx-bg, #232323);
-    --u-ink: var(--fx-ink, #ffffff);
+    --u-bg: var(--fx-bg, var(--raised));
+    --u-ink: var(--fx-ink, var(--ink));
+    /* words on a fill: the chosen side of a pick, a button of the game's */
+    --u-on: var(--fx-accent-ink, var(--accent-ink));
     --u-muted: color-mix(in oklab, var(--u-ink) 64%, var(--u-bg));
     --u-r: 14px;
     --u-line: color-mix(in oklab, var(--u-ink) 9%, transparent);
     --u-line-2: color-mix(in oklab, var(--u-ink) 16%, transparent);
     --u-border: color-mix(in oklab, var(--u-ink) 12%, transparent);
     --u-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.06),
-      0 1px 1px rgb(0 0 0 / 0.2),
-      0 12px 24px -8px rgb(0 0 0 / 0.45),
-      0 32px 64px -24px rgb(0 0 0 / 0.55);
+      inset 0 1px 0 var(--edge-light), 0 1px 1px var(--shade-soft), 0 12px 24px -8px var(--shade),
+      0 32px 64px -24px var(--shade-deep);
     font-family: var(--font-text);
     font-feature-settings: normal;
     font-variant-numeric: normal;
@@ -85,16 +85,16 @@
   }
   .lp-pick[data-chosen] {
     border-color: transparent;
-    color: #0f0f0f;
+    color: var(--u-on);
   }
   .lp-pick[data-chosen][data-side="yes"] {
     background: var(--accent);
   }
   .lp-pick[data-chosen][data-side="no"] {
-    background: #ffffff;
+    background: var(--u-ink);
   }
   .lp-pick[data-chosen] .lp-pick__pays {
-    color: color-mix(in oklab, #0f0f0f 72%, transparent);
+    color: color-mix(in oklab, var(--u-on) 72%, transparent);
   }
 
   /* A question in a list, as the game lists it. */
@@ -146,6 +146,63 @@
 
   /* ----- the hero ----------------------------------------------------------- */
 
+  /* The headline: each of its two sentences on a line of its own, at the
+     kit's size where the column holds the longer one (8.07 times the font
+     size wide) and smaller where it does not, so it is two lines at every
+     width. The column is a container, so the size follows the column. */
+  .lp-hero__text {
+    container: lp-htext / inline-size;
+    /* stacked (below 1024px) the kit sets the words at their own width,
+       which a container has none of: the column's full width, then */
+    width: 100%;
+  }
+  .lp-hero .lp-h1 {
+    font-size: min(var(--ly-h1), calc(100cqi / 8.2));
+  }
+  .lp-h1__line {
+    display: block;
+  }
+  /* The question and its answer, the main button, as one block. */
+  .lp-hero__text > .lp-hero__act {
+    display: grid;
+    gap: var(--s-4);
+    margin-top: var(--s-6);
+  }
+  .lp-hero__q {
+    font-family: var(--font-display);
+    /* one line where the column holds it (17.5 times the font size wide) */
+    font-size: max(1.125rem, min(clamp(1.25rem, 1.02rem + 0.62vw, 1.5rem), 100cqi / 17.8));
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  /* A tablet held upright: the words a little closer, so the frame under
+     them is tall enough for the week's chart (620px, below). */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .lp-hero__text > .lp-hero__act {
+      gap: var(--s-3);
+      margin-top: var(--s-5);
+    }
+    .lp-hero__text > .lp-hero__note {
+      margin-top: var(--s-4);
+    }
+  }
+  /* A phone: the words closer still, so the frame under them keeps room for
+     the window (and for a longer headline: the layout check's stress). */
+  @media (max-width: 639px) {
+    .lp-hero__text > .hero__lead {
+      margin-top: var(--s-4);
+    }
+    .lp-hero__text > .lp-hero__act {
+      gap: var(--s-3);
+      margin-top: 20px;
+    }
+    .lp-hero__text > .lp-hero__note {
+      margin-top: 14px;
+    }
+  }
   /* small, and still body text: 7:1 on the ground */
   .lp-hero__note {
     font-size: var(--t-small);
@@ -158,7 +215,7 @@
      frame's right and bottom edges, and the slip a pick makes on its lower
      left. */
   .lp-hero__media {
-    background: #0f0f0f;
+    background: var(--bg);
     border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
   }
   .lp-hero__fx {
@@ -176,8 +233,8 @@
     border-radius: inherit;
   }
   .lp-win {
-    --fx-bg: #141414;
-    --fx-surface: #1a1a1a;
+    --fx-bg: var(--sunken);
+    --fx-surface: var(--surface);
     --fx-ink: var(--ink);
     --fx-accent: var(--accent);
     --fx-accent-ink: var(--accent-ink);
@@ -241,16 +298,19 @@
     font-size: 12px;
     color: var(--u-muted);
   }
+  /* The question is the window's headline, the thing being asked: the
+     chance under it is its answer so far. */
   .lp-win__q {
-    margin-top: -6px;
-    font-size: 17px;
-    line-height: 23px;
+    margin-top: -4px;
+    font-family: var(--font-display);
+    font-size: 21px;
+    line-height: 27px;
     font-weight: 500;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     text-wrap: pretty;
   }
   .lp-win .viz-readout--header .viz-readout__yes .viz-readout__figure {
-    font-size: 56px;
+    font-size: 48px;
   }
   .lp-win .viz-readout--header .viz-readout__yes .viz-readout__words {
     font-size: 15px;
@@ -274,6 +334,10 @@
     .lp-hero__stage {
       --fade-h: 16px;
     }
+    .lp-win__q {
+      font-size: 19px;
+      line-height: 25px;
+    }
   }
 
   /* The slip that picking yes makes: the one float card, on the frame's
@@ -283,7 +347,7 @@
     bottom: 24px;
     width: 184px;
     gap: 2px;
-    background: #0f0f0f;
+    background: var(--bg);
     border-color: color-mix(in oklab, var(--ink) 16%, transparent);
   }
   .lp-slip .ly-float__row {
@@ -296,7 +360,7 @@
   .lp-slip__line {
     font-size: 13px;
     line-height: 19px;
-    color: color-mix(in oklab, var(--ink) 80%, #0f0f0f);
+    color: color-mix(in oklab, var(--ink) 80%, var(--bg));
   }
 
   /* A small laptop, a tablet and a phone: the window nearly fills its frame
@@ -330,11 +394,11 @@
       width: calc(100% - 32px);
     }
     .lp-win__q {
-      font-size: 15px;
-      line-height: 21px;
+      font-size: 16px;
+      line-height: 22px;
     }
     .lp-win .viz-readout--header .viz-readout__yes .viz-readout__figure {
-      font-size: 44px;
+      font-size: 40px;
     }
     .lp-win__balance {
       display: none;
@@ -447,8 +511,41 @@
     row-gap: var(--s-4);
   }
 
+  /* The example state's one line, over the three panels: its tag, then why
+     the figures are made up. The panels give it its room (below). */
+  .lp-example {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-3);
+    margin: calc(var(--s-5) - var(--head-gap)) 0 var(--s-5);
+    font-size: var(--t-small);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .lp-example > .dp-tag {
+    flex: none;
+    color: var(--ink);
+    border-color: color-mix(in oklab, var(--accent) 60%, transparent);
+  }
   .lp-steps .panel {
     --p-h: 248px;
+  }
+  /* Where the steps fill their screens to the foot (a tall tablet, a phone,
+     a small laptop), the example's line takes its room from the panels. */
+  @media (min-width: 640px) and (max-width: 1023px) and (min-height: 1100px) {
+    .lp-game[data-example] .lp-steps .panel {
+      --p-h: calc(66.67svh - 322px);
+    }
+  }
+  @media (max-width: 639px) {
+    .lp-game[data-example] .lp-steps .panel {
+      --p-h: 228px;
+    }
+  }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .lp-game[data-example] .lp-example {
+      margin-bottom: var(--s-4);
+    }
   }
   /* a laptop: the panels take what the screen leaves under the cards' words,
      so the section ends where the others do */
@@ -498,13 +595,8 @@
   }
   /* The lit panels hold the game's own dark parts: no vignette under them
      (cards.md, on a lit ground --calm-k is 0). */
-  .lp-steps .panel,
-  .lp-keeps__grid .panel {
+  .lp-steps .panel {
     --calm-k: 0%;
-  }
-  /* the keeps head's link to every rule: its own line, as long as its words */
-  .lp-keeps__rules {
-    justify-self: start;
   }
   @media (max-width: 639px) {
     .lp-steps .panel {
@@ -551,12 +643,23 @@
     gap: 12px;
     padding: 14px;
   }
-  .lp-pickcard__meta {
+  .lp-pickcard__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
     font-size: 12px;
+    font-weight: 500;
     color: var(--u-muted);
   }
+  .lp-pickcard__head > .lp-muted {
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .lp-pickcard__q {
-    margin-top: -8px;
+    margin-top: -6px;
     font-size: 14px;
     line-height: 20px;
     font-weight: 500;
@@ -635,160 +738,8 @@
     height: 38px;
     border-radius: 999px;
     background: var(--accent);
-    color: #0f0f0f;
+    color: var(--u-on);
     font-weight: 500;
-  }
-
-  /* ----- what keeps it a game: open tiles, the picture first --------------- */
-
-  /* From 640 to 1279 the tiles stack or pair over two screens: their
-     pictures take a wide crop whose height follows the screen's, so the
-     group fills its two screens and stays within them (cards.md, a group's
-     panel height beside its phone value). */
-  @media (min-width: 640px) and (max-width: 1279px) {
-    .lp-keeps__grid .panel--top.panel--wide {
-      aspect-ratio: auto;
-      height: clamp(236px, calc(66svh - 330px), 450px);
-    }
-  }
-  @media (min-width: 1024px) and (max-width: 1279px) {
-    .lp-keeps__grid .panel--top.panel--wide {
-      height: clamp(236px, calc(100svh - 380px), 400px);
-    }
-  }
-  /* in those taller pictures the receipt and the limits sit on the middle
-     line, as the balance does, not against the top */
-  @media (min-width: 640px) and (max-width: 1279px) {
-    .lp-keeps__grid :is(.lp-at-fair, .lp-at-limits) {
-      top: 50%;
-      translate: 0 -50%;
-    }
-  }
-
-  .lp-at-points {
-    --w: 268px;
-  }
-  .lp-balance {
-    display: grid;
-    gap: 4px;
-    padding: 16px;
-  }
-  .lp-balance__fig {
-    font-size: 40px;
-    line-height: 44px;
-    font-weight: 500;
-    letter-spacing: -0.03em;
-  }
-  /* the free daily points, as the game's strip draws them: the label, the
-     amount, and the outlined button that adds them (no accent: it is not
-     the page's main action) */
-  .lp-balance__daily {
-    display: grid;
-    gap: 2px;
-    margin-top: 8px;
-    padding-top: 12px;
-    border-top: 1px solid var(--u-line);
-  }
-  .lp-balance__row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .lp-balance__amount {
-    font-size: 17px;
-    line-height: 24px;
-    font-weight: 500;
-  }
-  .lp-balance__add {
-    display: inline-flex;
-    align-items: center;
-    height: 30px;
-    padding: 0 12px;
-    border: 1px solid color-mix(in oklab, var(--u-ink) 24%, transparent);
-    border-radius: 999px;
-    font-weight: 500;
-    white-space: nowrap;
-  }
-  .lp-at-fair {
-    --ax: 28px;
-    --ay: 32px;
-    right: 28px;
-  }
-  .lp-fair {
-    display: grid;
-    padding: 6px 16px;
-  }
-  .lp-fair__row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 10px 0;
-    border-top: 1px solid var(--u-line);
-  }
-  .lp-fair__row:first-child {
-    border-top: 0;
-  }
-  .lp-fair__row > :last-child {
-    font-size: 15px;
-    font-weight: 500;
-  }
-  .lp-fair__total > :last-child {
-    font-size: 20px;
-  }
-  .lp-at-limits {
-    --ax: 28px;
-    --ay: 32px;
-    width: min(330px, calc(100% - 56px));
-  }
-  .lp-limits {
-    display: grid;
-    gap: 12px;
-    padding: 14px;
-  }
-  .lp-limits__row {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--u-line);
-    font-weight: 500;
-  }
-  .lp-limits__row .lp-muted {
-    font-weight: 400;
-  }
-  .lp-limits__break {
-    display: grid;
-    gap: 8px;
-    font-weight: 500;
-  }
-  .lp-limits__opts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  /* the break lengths as the site's one chip: outlined, the chosen one a
-     solid white fill with dark text (never the accent) */
-  .lp-opt {
-    display: inline-flex;
-    align-items: center;
-    height: 30px;
-    padding: 0 10px;
-    border: 1px solid color-mix(in oklab, var(--u-ink) 24%, transparent);
-    border-radius: 999px;
-    font-weight: 500;
-    white-space: nowrap;
-  }
-  .lp-opt[data-on] {
-    border-color: #ffffff;
-    background: #ffffff;
-    color: #0f0f0f;
-  }
-  .lp-limits__rule {
-    font-size: 12px;
-    line-height: 18px;
-    color: var(--u-muted);
   }
 
   /* ----- the margin --------------------------------------------------------- */
@@ -801,12 +752,33 @@
     margin-top: var(--s-8);
     max-width: 920px;
   }
-  /* the two guides under the figures, side by side where they fit */
+  /* The figures' own headline says what the statement over them has just
+     said: here the statement is their headline, and the line that says how
+     to read a bar stays. */
+  .lp-margin .viz-margin__title {
+    display: none;
+  }
+  .lp-margin .viz-margin__read {
+    margin-top: 0;
+  }
+  /* the guide under the figures */
   .lp-margin__guides {
     display: flex;
     flex-wrap: wrap;
     gap: var(--s-2) var(--s-6);
     margin-top: var(--s-6);
+  }
+  /* A phone's one screen: the statement, the figures and the guide closer. */
+  @media (max-width: 639px) {
+    .lp-margin__label {
+      margin-bottom: var(--s-5);
+    }
+    .lp-margin .lp-margin__bars {
+      margin-top: var(--s-6);
+    }
+    .lp-margin__guides {
+      margin-top: var(--s-5);
+    }
   }
 
   /* ----- the questions ------------------------------------------------------- */
@@ -881,15 +853,15 @@
   .lp-movelist {
     position: relative;
     z-index: 1;
-    --viz-ground: #141414;
+    --viz-ground: var(--sunken);
     padding: 4px 20px 16px;
     border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
     border-radius: 16px;
-    background: #141414;
+    background: var(--sunken);
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.06),
-      0 12px 24px -8px rgb(0 0 0 / 0.45),
-      0 32px 64px -24px rgb(0 0 0 / 0.55);
+      inset 0 1px 0 var(--edge-light),
+      0 12px 24px -8px var(--shade),
+      0 32px 64px -24px var(--shade-deep);
   }
   .lp-movelist__head {
     display: flex;
@@ -899,7 +871,7 @@
     border-bottom: 1px solid color-mix(in oklab, var(--ink) 9%, transparent);
     font-size: 13px;
     font-weight: 500;
-    color: color-mix(in oklab, var(--ink) 72%, #141414);
+    color: color-mix(in oklab, var(--ink) 72%, var(--sunken));
   }
   .lp-movelist__scale {
     margin-top: 10px;
@@ -918,7 +890,7 @@
   }
   .lp-moves__event {
     font-size: 13px;
-    color: color-mix(in oklab, var(--ink) 66%, #141414);
+    color: color-mix(in oklab, var(--ink) 66%, var(--sunken));
     margin-bottom: 6px;
     text-wrap: pretty;
   }
@@ -944,9 +916,60 @@
     text-decoration-color: currentColor;
   }
 
+  /* The sentence a person would say: the news first and stronger, then where
+     the chance stood before. */
+  .lp-move__says {
+    font-size: 15px;
+    line-height: 1.45;
+    color: color-mix(in oklab, var(--ink) 74%, var(--sunken));
+    text-wrap: pretty;
+  }
+  .lp-move__says > strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  /* which way it went, in words, and when the question closes */
   .lp-move__meta {
+    display: flex;
+    flex-wrap: wrap;
     font-size: 13px;
-    color: color-mix(in oklab, var(--ink) 66%, #141414);
+    color: color-mix(in oklab, var(--ink) 66%, var(--sunken));
+  }
+  .lp-move__meta > span + span::before {
+    content: "\00b7";
+    margin: 0 6px;
+  }
+  /* Nothing changed much, or the changes could not be read: one plain
+     sentence where the list would be, in a frame no larger than it needs. */
+  .lp-movelist__empty {
+    max-width: 40ch;
+    padding: 20px 0 8px;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  /* There the lit panel still takes its share of the screen (the list's own
+     on a laptop), the sentence on it: a state of the section, not a hole. */
+  @media (max-width: 1023px) {
+    .lp-moved:not([data-state="list"]) .lp-moved__panel {
+      display: grid;
+      align-content: center;
+      min-height: clamp(280px, 40svh, 480px);
+    }
+  }
+  /* A tablet held upright with a short screen (768 by 1024): the heading
+     takes two lines there, so the words and the list sit a little closer. */
+  @media (min-width: 640px) and (max-width: 1023px) and (max-height: 1099px) {
+    .lp-moved__head {
+      gap: var(--s-4);
+    }
+    .lp-moved__panel {
+      padding: 20px;
+    }
+    .lp-moves {
+      gap: 14px;
+    }
   }
   /* How many of the moves a screen lists (the moves page has every one): a
      laptop four; a tablet and a small laptop three, a small laptop's short
@@ -970,6 +993,1164 @@
     }
   }
 
+  /* ----- the page's panels ---------------------------------------------------- */
+
+  /* One ground for every panel of the page's second half, the explainers'
+     own: the surface, lit a little at its top edge (Evening sky's cloud
+     tone). A figure's card, the ranking's table, the card about the owner
+     and a guide's card are each their section's picture, and stand on it. */
+  .lp-guidesec,
+  .lp-stop,
+  .lp-ranking,
+  .lp-ask {
+    --lp-panel: linear-gradient(180deg, color-mix(in oklab, var(--raised) 46%, var(--surface)) 0, var(--surface) 180px);
+  }
+  .lp-stop__fig,
+  .lp-about,
+  .lp-ranking .st-panel {
+    background-image: var(--lp-panel);
+  }
+  /* A card that holds a link answers the pointer wherever it is one (the
+     kit's lift is for a fine pointer only): its edge darkens a step. */
+  .lp-stop__fig:hover,
+  .lp-about:hover {
+    border-color: var(--line-strong);
+  }
+
+  /* ----- the brain on gambling ---------------------------------------------- */
+
+  /* The three plates (tabs-tour). The buttons (BrainTabs) keep which one is
+     chosen; the plate that goes with it is shown from that, here, so a phone
+     can show all three whatever is chosen (the hidden attribute could not be
+     undone: the base layer hides it for good). From a tablet up the three
+     lie in one cell, the one chosen in sight, the others keeping their room
+     unseen, unread and out of reach: the frame is as tall as the tallest and
+     never changes size, and the plate shown fills it, its sources at its
+     foot. A browser that cannot read the choice shows all three. */
+  .lp-plates {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .lp-plates > .lp-plates__one {
+    min-width: 0;
+  }
+  @supports selector(:has(*)) {
+    @media (min-width: 640px) {
+      .lp-plates {
+        align-items: stretch;
+      }
+      .lp-plates > .lp-plates__one {
+        grid-area: 1 / 1;
+        display: grid;
+        visibility: hidden;
+      }
+      .lp-brain:has([data-sim="edge"][aria-selected="true"]) .lp-plates > [data-sim="edge"],
+      .lp-brain:has([data-sim="nearMiss"][aria-selected="true"]) .lp-plates > [data-sim="nearMiss"],
+      .lp-brain:has([data-sim="random"][aria-selected="true"]) .lp-plates > [data-sim="random"] {
+        visibility: visible;
+      }
+      /* the plate fills the frame: the room it has left stands over its sources */
+      .lp-plates .sm-plate {
+        display: grid;
+      }
+      .lp-plates .sm-plate > article {
+        grid-template-rows: auto auto auto auto 1fr auto;
+      }
+      .lp-plates .sm-more {
+        align-self: start;
+      }
+      @container sm (min-width: 760px) {
+        .lp-plates .sm-plate--split > article {
+          grid-template-rows: auto auto 1fr auto auto;
+        }
+        .lp-plates .sm-plate--wide > article {
+          grid-template-rows: auto auto 1fr auto;
+        }
+      }
+    }
+  }
+  @supports not selector(:has(*)) {
+    .lp-tabs {
+      display: none;
+    }
+    .lp-plates {
+      row-gap: var(--s-5);
+    }
+  }
+  /* Nothing on this page moves because it was scrolled to (motion.md): an
+     explainer stands complete when it comes on screen, and draws again only
+     for a press (the focus is then inside its plate). */
+  @media (prefers-reduced-motion: no-preference) {
+    .lp-brain .is-armed .sm-draw {
+      clip-path: none;
+    }
+    .lp-brain .is-armed .sm-pop,
+    .lp-brain .is-armed .sm-field .sm-cell,
+    .lp-brain .is-armed .sm-tick {
+      opacity: 1;
+    }
+    .lp-brain .sm-plate:not(:focus-within) .is-seen :is(.sm-draw, .sm-pop, .sm-cell, .sm-tick) {
+      animation: none;
+    }
+  }
+  /* A plate's one large figure at the page's size for a figure, a step under
+     the section headings. */
+  .lp-brain .sm-hero {
+    font-size: var(--t-stat);
+  }
+  /* The chart's own labels on a ground of their own: its lines run under them. */
+  .lp-brain :is(.sm-edge__tick, .sm-edge__ahead) {
+    padding: 2px 4px;
+    border-radius: 4px;
+    background: var(--sm-well);
+    text-shadow: none;
+  }
+  .lp-brain .sm-edge__tick {
+    margin-left: -4px;
+  }
+  /* "Show the figures" opens over the plate, upwards from its button, so a
+     table never makes the section taller than its screens. */
+  .lp-brain .sm-more {
+    position: relative;
+  }
+  .lp-brain .sm-figures__body {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 56px;
+    z-index: 3;
+    margin: 0;
+    padding: var(--s-3);
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    background: var(--raised);
+    box-shadow:
+      inset 0 1px 0 var(--edge-light),
+      0 24px 48px -16px var(--shade-deep);
+  }
+
+  .lp-brain__grid {
+    row-gap: var(--s-6);
+  }
+  .lp-brain__top {
+    display: grid;
+    gap: var(--s-5);
+    align-content: start;
+  }
+  .lp-brain__head {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .lp-brain__note {
+    font-size: var(--t-small);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  /* The three explainers to choose from: the plate's own number, what the
+     button shows, and what kind of thing it is. */
+  .lp-tabs {
+    display: grid;
+    gap: var(--s-2);
+  }
+  .lp-tab {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--s-4);
+    min-height: 64px;
+    padding: 10px 20px 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: transparent;
+    color: var(--ink-2);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color var(--dur) var(--ease),
+      border-color var(--dur) var(--ease),
+      color var(--dur) var(--ease);
+  }
+  .lp-tab:hover {
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+  /* the one chosen: a firmer outline and its number in the accent, no fill
+     of its own (the page's buttons have one fill, the main action's) */
+  .lp-tab[aria-selected="true"] {
+    border-color: color-mix(in oklab, var(--ink) 46%, transparent);
+    color: var(--ink);
+  }
+  .lp-tab__n {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font: 500 12px/1 var(--font-mono);
+  }
+  .lp-tab[aria-selected="true"] .lp-tab__n {
+    border-color: transparent;
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .lp-tab__words {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .lp-tab__label {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .lp-tab__kind {
+    font-size: var(--t-small);
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  /* The four guides: a title that is the link, and what the guide finds.
+     Beside the explainers a plain list, a rule between two; where they stand
+     alone, four cards. */
+  .lp-guides {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lp-guide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: start;
+    column-gap: var(--s-4);
+    row-gap: 6px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .lp-guide::after {
+    content: "\2192";
+    grid-area: 1 / 2;
+    color: var(--accent);
+    line-height: 1.35;
+    transition: transform var(--dur) var(--ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .lp-guide:hover::after {
+      transform: translateX(3px);
+    }
+  }
+  .lp-guide__title {
+    grid-area: 1 / 1;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--dur) var(--ease);
+  }
+  .lp-guide:hover .lp-guide__title,
+  .lp-guide:focus-visible .lp-guide__title {
+    text-decoration-color: currentColor;
+  }
+  .lp-guide__take {
+    grid-column: 1 / -1;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .lp-guide__go {
+    display: none;
+  }
+  .lp-guides--rail > li + li,
+  .lp-guides--cards > li + li {
+    border-top: 1px solid var(--line);
+  }
+  .lp-guides--rail .lp-guide,
+  .lp-guides--cards .lp-guide {
+    padding-block: 14px;
+  }
+  .lp-guides--rail > li:first-child > .lp-guide {
+    padding-top: 0;
+  }
+  .lp-brain__guides {
+    display: none;
+  }
+  .lp-brain__guides > .t-label {
+    margin-bottom: var(--s-4);
+    color: var(--muted);
+  }
+
+  /* A laptop: the words and the choice at the left, the plate from the
+     split line, and the guides at the left of its second screen. The section
+     is two screens that a short screen may outgrow (a plate is as tall as
+     its words make it), never a box the plate could run out of. */
+  @media (min-width: 1280px) {
+    main > .lp-brain {
+      height: auto;
+      min-height: calc(var(--h, 1) * 100svh);
+    }
+    .lp-brain > .lp-brain__grid {
+      height: auto;
+      grid-template-rows: minmax(calc(100svh - var(--padt) - var(--padb)), auto) auto;
+      row-gap: calc(var(--padt) + var(--padb));
+    }
+    .lp-brain__top {
+      grid-row: 1;
+      gap: var(--s-6);
+    }
+    .lp-plates {
+      grid-row: 1 / span 2;
+    }
+    .lp-brain__guides {
+      display: block;
+      grid-row: 2;
+    }
+    .lp-guidesec {
+      display: none;
+    }
+  }
+  /* Narrower, the words and the choice stand over the plate, which takes the
+     whole line, and the three buttons share one row. */
+  @media (min-width: 640px) and (max-width: 1279px) {
+    .lp-tabs {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .lp-tab {
+      min-height: 48px;
+      padding: 7px 14px 7px 8px;
+      column-gap: var(--s-3);
+    }
+    .lp-tab__label {
+      font-size: 15px;
+    }
+    /* what kind of thing each is stands at the head of its plate */
+    .lp-tab__kind {
+      display: none;
+    }
+  }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .lp-brain__grid > :is(.lp-brain__top, .lp-plates) {
+      grid-column: 1 / -1;
+    }
+    .lp-brain__grid {
+      row-gap: 20px;
+    }
+    /* the three buttons and the line that says none of it can be played
+       share a row: a small laptop's two screens are short */
+    .lp-brain__top {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      row-gap: var(--s-3);
+      align-items: center;
+    }
+    .lp-brain__top > .lp-brain__head {
+      grid-column: 1 / -1;
+    }
+    .lp-brain__top > .lp-tabs {
+      grid-column: 1 / span 9;
+    }
+    .lp-brain__top > .lp-brain__note {
+      grid-column: 10 / span 3;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .lp-brain__head {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: start;
+    }
+    .lp-brain__head > h2 {
+      grid-column: 1 / span 5;
+    }
+    .lp-brain__head > p {
+      grid-column: 7 / span 6;
+    }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .lp-brain__grid {
+      row-gap: var(--s-5);
+    }
+    .lp-brain__top {
+      gap: var(--s-4);
+    }
+    .lp-tab__n {
+      width: 28px;
+      height: 28px;
+    }
+  }
+  /* A tall tablet's two screens have room under the plate: the guides stand
+     there, the same list across the line, and need no section of their own. */
+  @media (min-width: 640px) and (max-width: 1023px) and (min-height: 1100px) {
+    .lp-brain__guides {
+      display: block;
+      margin-top: var(--s-4);
+    }
+    .lp-guidesec {
+      display: none;
+    }
+  }
+  /* A phone: nothing to choose. The three plates follow one another, each
+     with a section's air over it, and the section is as long as they are (a
+     frame sized for the tallest would leave half a screen bare under the
+     shortest). */
+  @media (max-width: 639px) {
+    .lp-tabs {
+      display: none;
+    }
+    .lp-plates {
+      row-gap: calc(var(--padt) + var(--padb) + var(--s-4));
+    }
+  }
+  /* On the phones the three plates fill seven screens of (390 by 844 and its
+     like), the section is those seven whole screens, so what follows still
+     starts on a screen of its own. Any other phone keeps the plates' own
+     length. */
+  @media (min-width: 384px) and (max-width: 400px) and (min-height: 820px) and (max-height: 860px) {
+    main > .lp-brain {
+      --hm: 7;
+    }
+  }
+
+  /* The guides as four cards, where they stand alone (a small laptop, a
+     tablet). A phone keeps the list, and so do the guides that stand with
+     the explainers. */
+  @media (min-width: 640px) {
+    .lp-guides--cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--card-gap);
+    }
+    .lp-guides--cards > li + li {
+      border-top: 0;
+    }
+    .lp-guides--cards > li > .lp-guide {
+      height: 100%;
+      padding: 20px 24px 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      background: var(--surface) var(--lp-panel);
+      box-shadow: inset 0 1px 0 var(--edge-light);
+      row-gap: var(--s-2);
+      transition: border-color var(--dur) var(--ease);
+    }
+    .lp-guides--cards .lp-guide:hover {
+      border-color: var(--line-strong);
+    }
+    .lp-guides--cards .lp-guide__title {
+      font-size: 19px;
+      line-height: 1.3;
+    }
+  }
+  /* A tablet's screen is tall: the four cards take more of it, with the
+     words that say they are links. */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .lp-guides--cards > li > .lp-guide {
+      padding: 24px 24px 26px;
+      grid-template-rows: auto 1fr auto;
+    }
+    .lp-guides--cards .lp-guide__go {
+      display: block;
+      grid-column: 1 / -1;
+      margin-top: var(--s-3);
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-color: var(--line-strong);
+      text-underline-offset: 4px;
+    }
+  }
+  /* A small laptop's screen is short: the cards and their heading sit closer. */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .lp-guidesec .lp-head {
+      margin-bottom: var(--s-6);
+    }
+    .lp-guides--cards > li > .lp-guide {
+      padding: 16px 20px 18px;
+    }
+  }
+  /* A phone's one screen holds the four as a list under their heading alone,
+     on one panel. */
+  @media (max-width: 639px) {
+    .lp-guidesec .lp-head > p {
+      display: none;
+    }
+    .lp-guidesec .lp-head {
+      margin-bottom: var(--s-5);
+    }
+    .lp-guides--cards {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      background: var(--surface) var(--lp-panel);
+      box-shadow: inset 0 1px 0 var(--edge-light);
+    }
+    .lp-guides--cards .lp-guide {
+      padding-block: 10px;
+      row-gap: 3px;
+    }
+    .lp-guides--cards > li:first-child > .lp-guide {
+      padding-top: 0;
+    }
+    .lp-guides--cards > li:last-child > .lp-guide {
+      padding-bottom: 0;
+    }
+    .lp-guides--cards .lp-guide__title {
+      font-size: 16px;
+    }
+    .lp-guides--cards .lp-guide__take {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+  }
+
+  /* ----- stop gambling ------------------------------------------------------ */
+
+  /* Two screens as two groups, set as the kit's .g2 sets them (the lines on
+     the first, the figures from the second screen's top), from a tablet up.
+     A phone's two screens are one column that runs through: the five lines
+     with their reasons are longer than its first screen. */
+  @media (min-width: 640px) {
+    main > .lp-stop > .wrap {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+      row-gap: calc(var(--padt) + var(--padb) + var(--bar));
+    }
+    main > .lp-stop > .wrap > .group {
+      min-height: 0;
+      align-self: stretch;
+    }
+  }
+  @media (max-width: 639px) {
+    main > .lp-stop > .wrap {
+      row-gap: 40px;
+    }
+    .lp-stoplist > .lp-stopline {
+      padding-block: var(--s-3);
+    }
+  }
+
+  .lp-stop__head {
+    display: grid;
+    gap: var(--s-3);
+    margin-bottom: var(--head-gap);
+  }
+  /* The section's name over its heading, where it is seen: in the accent,
+     as the last of the five lines is. */
+  .lp-stop__label {
+    font-size: var(--t-lead);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--accent);
+  }
+  /* Five lines, each large at the left with the sentence that says why from
+     the split line, a rule between two. The last is the way out: the one
+     line in the accent, with the way to help beside it. */
+  .lp-stoplist {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lp-stopline {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 6px;
+    padding-block: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .lp-stopline__line {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: var(--display-weight);
+    line-height: 1.15;
+    letter-spacing: var(--display-tracking);
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .lp-stopline[data-way] .lp-stopline__line {
+    color: var(--accent);
+  }
+  .lp-stopline__more {
+    display: grid;
+    gap: var(--s-3);
+    justify-items: start;
+    max-width: 58ch;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  @media (min-width: 640px) {
+    .lp-stopline {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: baseline;
+      padding-block: 18px;
+    }
+    .lp-stopline__line {
+      grid-column: 1 / span 6;
+    }
+    .lp-stopline__more {
+      grid-column: 7 / span 6;
+      font-size: var(--t-body);
+    }
+  }
+  @media (min-width: 1280px) {
+    .lp-stopline__line {
+      font-size: var(--t-stat);
+    }
+  }
+
+  /* The second screen: two figures from the guides, each on a card with its
+     source at the card's foot, and the guide to stopping under them. */
+  .lp-stop__figs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--card-gap);
+  }
+  .lp-stop__fig {
+    padding: 28px;
+  }
+  .lp-stop__fig > figure {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .lp-stop__fig > figure > p.viz-src:first-of-type {
+    margin-top: auto;
+    padding-top: 14px;
+  }
+  /* Each bar is painted on a layer of its own, so the figure set beside it is
+     not a word run out of a box: the bar is not the figure's box. */
+  .lp-stop__fig .viz-bars__fill {
+    background: none;
+  }
+  .lp-stop__fig .viz-bars__fill::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--viz-series-1);
+  }
+  .lp-stop__fig .viz-bars__row:nth-child(4n + 2) .viz-bars__fill::before { background: var(--viz-series-2); }
+  .lp-stop__fig .viz-bars__row:nth-child(4n + 3) .viz-bars__fill::before { background: var(--viz-series-3); }
+  .lp-stop__fig .viz-bars__row:nth-child(4n + 4) .viz-bars__fill::before { background: var(--viz-series-4); }
+  /* the count at the page's size for a figure, a step under the headings */
+  .lp-stop__fig .viz-hundred__count {
+    font-size: var(--t-stat);
+  }
+  /* the field of a hundred stands in the middle of the room its card has */
+  .lp-stop__fig > .viz-hundred > .viz-hundred__body {
+    margin-block: auto;
+    padding-block: var(--s-4) var(--s-1);
+  }
+  .lp-stop__fig > .viz-hundred > p.viz-src:first-of-type {
+    margin-top: 0;
+  }
+  .lp-stop__guide {
+    margin-top: var(--s-6);
+  }
+  /* A laptop shows the three side by side; a smaller screen has room for
+     two (side by side on a small laptop, one over the other on a tablet). */
+  @media (min-width: 1280px) {
+    .lp-stop__figs {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--gutter);
+    }
+  }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .lp-stop__figs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--gutter);
+    }
+  }
+  @media (min-width: 640px) and (max-width: 1279px) {
+    .lp-stop__fig:nth-child(n + 3) {
+      display: none;
+    }
+  }
+  /* In a card of a laptop's width the field of a hundred keeps its count
+     beside it: a smaller field, every dot still one to count. */
+  @media (min-width: 1024px) {
+    .lp-stop__fig .viz-hundred__field {
+      width: min(9rem, 100%);
+    }
+    .lp-stop__fig .viz-hundred__says {
+      flex-basis: 8rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .lp-stop__fig .viz-hundred__field {
+      width: min(7rem, 100%);
+    }
+  }
+  /* A small laptop's two screens are short: the lines and the cards sit
+     closer, so each group keeps to its screen. */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .lp-stop__head {
+      margin-bottom: var(--s-6);
+    }
+    .lp-stopline {
+      padding-block: 10px;
+    }
+    .lp-stopline__line {
+      font-size: 24px;
+    }
+    .lp-stop__fig {
+      padding: 22px 24px;
+    }
+    .lp-stop__guide {
+      margin-top: var(--s-5);
+    }
+  }
+  /* A phone's two screens hold the five lines and one figure; the guide's
+     link runs from line to line there. */
+  @media (max-width: 639px) {
+    .lp-stop__fig {
+      padding: 20px;
+    }
+    .lp-stop__fig:nth-child(n + 2) {
+      display: none;
+    }
+    .lp-stop__guide {
+      margin-top: var(--s-5);
+    }
+    .lp-stop__guide > .link,
+    .lp-margin__guides > .link {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+    }
+  }
+
+  /* ----- this month's ranking ----------------------------------------------- */
+
+  /* The ranking block's own box steps aside (display: contents), so its
+     heading, its table and its notes are parts of this section's grid, beside
+     this page's words: the heading, what the rank counts, the table, the way
+     into the game, the notes. */
+  .lp-ranking__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-content: start;
+  }
+  .lp-ranking__block,
+  .lp-ranking__block > .st {
+    display: contents;
+  }
+  /* what an app page's column gives the block's panel and words (.dp) */
+  .lp-ranking {
+    --dp-panel-pad: var(--s-5);
+    --dp-ink-2: var(--ink-2);
+  }
+  .lp-ranking__block > .st > *,
+  .lp-ranking__grid > :is(div, p) {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  /* the block's heading is this section's h2, at the page's size for one */
+  .lp-ranking .dp-h2 {
+    font-size: var(--t-h2);
+    font-weight: var(--display-weight);
+    line-height: 1.1;
+    letter-spacing: var(--display-tracking);
+  }
+  /* the block's own line under it says what this page's two lines say */
+  .lp-ranking .st-head > .dp-sub {
+    display: none;
+  }
+  .lp-ranking__block > .st > :is(.st-head, .dp-h2) {
+    order: 1;
+  }
+  .lp-ranking__grid > .lp-ranking__say {
+    order: 2;
+    display: grid;
+    gap: var(--s-2);
+    margin-top: var(--s-4);
+  }
+  .lp-ranking__counts {
+    max-width: 46ch;
+    font-size: var(--t-lead);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .lp-ranking__note {
+    color: var(--ink-2);
+  }
+  .lp-ranking__block > .st > :is(.st-panel, .dp-empty) {
+    order: 3;
+    margin-top: var(--s-5);
+  }
+  /* A month nobody is ranked in yet, or a ranking that could not be read:
+     the sentence in a frame that takes the table's share of the screen. */
+  .lp-ranking__block > .st > .dp-empty {
+    display: grid;
+    align-content: center;
+    min-height: clamp(220px, 34svh, 400px);
+    padding: var(--s-6);
+  }
+  /* "A small screen shows the first five": only where it is true (below) */
+  .lp-ranking__grid > .lp-ranking__five {
+    display: none;
+    order: 4;
+    margin-top: var(--s-2);
+    font-size: var(--t-small);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .lp-ranking__grid > .lp-ranking__act {
+    order: 5;
+    margin-top: var(--s-5);
+  }
+  .lp-ranking__block > .st > .dp-small {
+    order: 6;
+    margin-top: var(--s-2);
+    color: var(--ink-2);
+  }
+  .lp-ranking__block > .st > :not(.dp-small) + .dp-small {
+    margin-top: var(--s-5);
+  }
+  /* A laptop: the words and the notes at the left, the table from the split
+     line. One screen that a short screen may outgrow (ten rows are ten rows). */
+  @media (min-width: 1280px) {
+    main > .lp-ranking {
+      height: auto;
+      min-height: calc(var(--h, 1) * 100svh);
+    }
+    .lp-ranking > .lp-ranking__grid {
+      height: auto;
+      grid-template-rows: repeat(6, auto) 1fr;
+    }
+    .lp-ranking__block > .st > :is(.st-head, .dp-h2) {
+      grid-column: 1 / span 5;
+      grid-row: 1;
+    }
+    .lp-ranking__grid > .lp-ranking__say {
+      grid-column: 1 / span 5;
+      grid-row: 2;
+      margin-top: var(--s-5);
+    }
+    .lp-ranking__grid > .lp-ranking__act {
+      grid-column: 1 / span 5;
+      grid-row: 3;
+      margin-top: var(--s-6);
+    }
+    .lp-ranking__block > .st > .dp-small {
+      grid-column: 1 / span 5;
+      max-width: 52ch;
+    }
+    .lp-ranking__block > .st > :not(.dp-small) + .dp-small {
+      margin-top: var(--s-7);
+    }
+    .lp-ranking__block > .st > :is(.st-panel, .dp-empty) {
+      grid-column: 7 / span 6;
+      grid-row: 1 / -1;
+      align-self: start;
+      margin-top: 0;
+    }
+    .lp-ranking__block > .st > .dp-empty {
+      min-height: min(56svh, 520px);
+    }
+  }
+  /* Narrower, the table runs across the line: the way into the game stands
+     from the split line beside the words over it, and the three notes share
+     a row. */
+  @media (min-width: 640px) and (max-width: 1279px) {
+    .lp-ranking__grid > .lp-ranking__say {
+      grid-column: 1 / span 6;
+    }
+    .lp-ranking__grid > .lp-ranking__act {
+      order: 2;
+      grid-column: 7 / span 6;
+      align-self: end;
+    }
+    .lp-ranking__block > .st > .dp-small,
+    .lp-ranking__block > .st > :not(.dp-small) + .dp-small {
+      grid-column: auto / span 4;
+      margin-top: var(--s-5);
+      font-size: 13px;
+    }
+  }
+  /* A tablet and a phone list the first five, so the section keeps to its
+     screen however many are ranked, and say so when there are more. */
+  @media (max-width: 1023px) {
+    .lp-ranking .st-table tbody tr:nth-child(n + 6) {
+      display: none;
+    }
+    .lp-ranking__grid:has(.st-table tbody tr:nth-child(6)) > .lp-ranking__five {
+      display: block;
+    }
+  }
+  /* A tall tablet's screen has room for the notes one under the other, and
+     for more air in the table. */
+  @media (min-width: 640px) and (max-width: 1023px) and (min-height: 1100px) {
+    .lp-ranking .st-table :is(td, tbody th) {
+      padding-block: var(--s-4);
+    }
+    .lp-ranking__block > .st > .dp-small {
+      grid-column: 1 / -1;
+      margin-top: var(--s-2);
+      font-size: var(--t-small);
+    }
+    .lp-ranking__block > .st > :is(.st-panel, .dp-empty) {
+      margin-top: var(--s-6);
+    }
+    .lp-ranking__block > .st > :not(.dp-small) + .dp-small {
+      grid-column: 1 / -1;
+      margin-top: var(--s-6);
+    }
+  }
+  /* A phone's one screen: the rows a little closer, of the notes the one
+     that says who a player is, and the header's button as the way into the
+     game (it is on the screen all the way down). */
+  @media (max-width: 639px) {
+    .lp-ranking {
+      --dp-panel-pad: var(--s-4);
+    }
+    .lp-ranking .st-table :is(td, tbody th) {
+      padding-block: var(--s-2);
+    }
+    .lp-ranking__counts {
+      font-size: var(--t-body);
+    }
+    .lp-ranking__block > .st > :is(.st-panel, .dp-empty) {
+      margin-top: 20px;
+    }
+    .lp-ranking__grid > .lp-ranking__act {
+      display: none;
+    }
+    .lp-ranking__block > .st > .dp-small {
+      display: none;
+    }
+    .lp-ranking__block > .st > .dp-small + .dp-small {
+      display: block;
+      margin-top: 20px;
+    }
+    .lp-ranking__block > .st > .dp-small + .dp-small + .dp-small {
+      display: none;
+    }
+  }
+
+  /* ----- the ask, and who is asking ------------------------------------------ */
+
+  /* The ask stands on the page's ground here: its own box set aside, its
+     heading the section's h2 at the page's size for one. */
+  .lp-ask .ask {
+    gap: var(--s-4);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .lp-ask .ask__title {
+    max-width: none;
+    font-family: var(--font-display);
+    font-size: var(--t-h2);
+    font-weight: var(--display-weight);
+    line-height: 1.1;
+    letter-spacing: var(--display-tracking);
+    text-wrap: balance;
+  }
+  .lp-ask .ask__body {
+    max-width: 40ch;
+    font-size: var(--t-lead);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .lp-ask .ask__actions {
+    margin-top: var(--s-2);
+  }
+
+  /* About me, on a card: the photograph, the words in the first person,
+     the other work. A phone: the photograph across the card, then the words.
+     A tablet and a laptop: the photograph and the other work at the left,
+     the words beside them. */
+  .lp-about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
+    align-items: start;
+    padding: 20px;
+  }
+  .lp-about__photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: var(--r-md);
+    object-fit: cover;
+  }
+  .lp-about__words {
+    display: grid;
+    gap: var(--s-3);
+    align-content: start;
+  }
+  .lp-about__words > h3 {
+    margin-bottom: var(--s-1);
+    font-size: 20px;
+    line-height: 1.3;
+  }
+  .lp-about__words > p {
+    max-width: 58ch;
+    font-size: var(--t-body);
+    line-height: 1.55;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .lp-about__more {
+    display: grid;
+    gap: var(--s-3);
+    align-content: start;
+  }
+  .lp-about__more > h4 {
+    color: var(--muted);
+  }
+  .lp-about__links {
+    display: grid;
+    gap: var(--s-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lp-about__link {
+    display: grid;
+    gap: 2px;
+    justify-items: start;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .lp-about__name {
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--dur) var(--ease);
+  }
+  /* the page's own arrow, turned: these three leave the site (a box of its
+     own, so the name's underline stops at the name) */
+  .lp-about__name::after {
+    content: "\2192";
+    display: inline-block;
+    margin-left: 6px;
+    color: var(--accent);
+    transform: rotate(-45deg);
+  }
+  .lp-about__link:hover .lp-about__name,
+  .lp-about__link:focus-visible .lp-about__name {
+    text-decoration-color: currentColor;
+  }
+  .lp-about__what {
+    font-size: var(--t-small);
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  @media (min-width: 640px) {
+    .lp-about {
+      grid-template-columns: 184px minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas: "photo words" "more words";
+      column-gap: var(--s-6);
+      row-gap: var(--s-5);
+      padding: var(--s-6);
+    }
+    .lp-about__photo {
+      grid-area: photo;
+    }
+    .lp-about__words {
+      grid-area: words;
+    }
+    .lp-about__more {
+      grid-area: more;
+    }
+  }
+  /* A small laptop's column is narrow: the photograph small beside the
+     heading and the first line, the rest across the card. */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .lp-about {
+      grid-template-columns: 104px minmax(0, 1fr);
+      grid-template-rows: none;
+      grid-template-areas: none;
+      column-gap: var(--s-4);
+      row-gap: var(--s-3);
+      padding: var(--s-5);
+    }
+    .lp-about__photo {
+      grid-area: 1 / 1 / span 2 / auto;
+    }
+    .lp-about__words {
+      display: contents;
+    }
+    .lp-about__words > h3 {
+      grid-area: 1 / 2;
+      align-self: end;
+      margin-bottom: 0;
+    }
+    .lp-about__words > p {
+      grid-column: 1 / -1;
+    }
+    .lp-about__words > h3 + p {
+      grid-area: 2 / 2;
+      margin-bottom: var(--s-2);
+    }
+    .lp-about__more {
+      grid-area: auto;
+      grid-column: 1 / -1;
+      margin-top: var(--s-2);
+    }
+  }
+  /* A laptop: a little more room in the card, so the section fills its screen. */
+  @media (min-width: 1280px) {
+    .lp-about {
+      grid-template-columns: 200px minmax(0, 1fr);
+      padding: 40px;
+    }
+  }
+  /* Stacked (a tablet, a phone), the card runs across the line (the kit
+     would set two such cards side by side) under the ask. */
+  @media (max-width: 1023px) {
+    .lp-ask__grid {
+      row-gap: var(--s-7);
+    }
+    .lp-ask__grid > .lp-about {
+      grid-column: 1 / -1;
+    }
+  }
+  /* A tablet held upright with a short screen (768 by 1024): the ask and
+     the card sit closer, so the two keep to one screen with the coffee
+     button's two lines under it. */
+  @media (min-width: 640px) and (max-width: 1023px) and (max-height: 1099px) {
+    .lp-ask__grid {
+      row-gap: var(--s-5);
+    }
+    .lp-ask .ask {
+      gap: var(--s-3);
+    }
+    .lp-ask .ask__pays {
+      max-width: none;
+    }
+    .lp-about {
+      column-gap: var(--s-5);
+      padding: var(--s-5);
+    }
+  }
+  /* A phone: two screens, the ask and then the card. */
+  @media (max-width: 639px) {
+    main > .lp-ask {
+      --hm: 2;
+    }
+    .lp-ask__grid {
+      row-gap: var(--s-6);
+    }
+  }
+
   /* ----- a tablet, a tall tablet (820x1180 and the like) -------------------- */
 
   /* On a tablet the margin's figures stand a fifth of the screen under the
@@ -984,15 +2165,12 @@
 
   /* Every section stays one or two screens tall there (layout-v4.md), and its
      content takes the room a tall screen gives, so no screen stands half bare
-     between two sections: the step and keeps panels grow to their two
+     between two sections: the step panels grow to their two
      screens' foot, the margin's figures stand at the foot of the statement's
      screen, the questions take more air, and what moved lists all four. */
   @media (min-width: 640px) and (max-width: 1023px) and (min-height: 1100px) {
     .lp-steps .panel {
       --p-h: calc(66.67svh - 300px);
-    }
-    .lp-keeps__grid .panel--top.panel--wide {
-      height: calc(66.67svh - 254px);
     }
     .lp-faq .faq > .faq__item {
       padding-block: 40px;
@@ -1016,7 +2194,6 @@
       align-content: center;
     }
   }
-
 }
 
 /* ----- the close --------------------------------------------------------------
@@ -1074,7 +2251,7 @@ footer.closing:has(.lp-close__word) > .wrap > .closing__links {
   }
   footer.closing:has(.lp-close__word) > .wrap {
     grid-template-rows: auto auto;
-    row-gap: var(--s-7);
+    row-gap: var(--s-5);
   }
 }
 
@@ -1098,8 +2275,7 @@ main :is(.start-5, .start-6, .start-7, .start-8, .start-9) {
 /* The sections that stack into two screens on a tablet and a small laptop
    (layout-v4.md: the one page-CSS rule a section takes). */
 @media (min-width: 640px) and (max-width: 1279px) {
-  #game,
-  #keeps {
+  #game {
     --h: 2;
   }
 }
@@ -1109,3 +2285,64 @@ main :is(.start-5, .start-6, .start-7, .start-8, .start-9) {
 .lp-moved__head p.text-muted {
   color: color-mix(in oklab, var(--ink) 74%, var(--bg));
 }
+
+/* ---- Round 3: no screen-tall empty sections ------------------------------
+   Each section is as tall as what it holds, with generous room between, so
+   the page reads as one story rather than a screen of space per idea. */
+main > :is(section, .section):not(.hero, .section--hero) {
+  height: auto !important;
+  min-height: 0 !important;
+  padding-block: clamp(56px, 8vw, 112px) !important;
+}
+footer.closing:has(.lp-close__word) {
+  height: auto !important;
+  min-height: 0 !important;
+}
+footer.closing:has(.lp-close__word) > .wrap {
+  grid-template-rows: auto auto !important;
+  row-gap: var(--s-9) !important;
+}
+
+/* ---- Round 3: about me, set large; the ask as its own band --------------- */
+.lp-me__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+.lp-me__photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 28px;
+  box-shadow: 0 24px 60px -24px var(--shade);
+}
+.lp-me__kicker { color: var(--accent-strong, var(--accent)); margin: 0 0 8px; }
+.lp-me__name { font-size: clamp(40px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 24px; }
+.lp-me__p { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; max-width: 38em; margin: 0 0 16px; color: var(--ink); }
+.lp-me__more-title { margin: 32px 0 12px; color: var(--muted); }
+.lp-me__links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.lp-me__link {
+  display: grid; gap: 4px; height: 100%; padding: 16px 18px; border-radius: 16px;
+  background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--ink);
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+.lp-me__link:hover, .lp-me__link:focus-visible { transform: translateY(-2px); border-color: var(--accent); }
+.lp-me__link-name { font-weight: 600; font-size: 18px; }
+.lp-me__link-name::after { content: " \2197"; color: var(--accent); }
+.lp-me__link-note { font-size: 14px; color: var(--muted); }
+@media (max-width: 860px) {
+  .lp-me__grid { grid-template-columns: 1fr; }
+  .lp-me__photo { max-width: 420px; }
+  .lp-me__links { grid-template-columns: 1fr; }
+}
+.lp-askband { background: var(--ground-bg) !important; color: var(--ink); }
+.lp-askband__inner { max-width: 820px; text-align: center; }
+.lp-askband .ask { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; color: var(--ink); }
+.lp-askband :is(h2, h3) { font-size: clamp(36px, 4.6vw, 60px) !important; line-height: 1.05; color: var(--ink) !important; }
+.lp-askband p { font-size: 19px; color: var(--ink) !important; opacity: 0.85; }
+.lp-askband .ask__fine { font-size: 15px; opacity: 0.7; }
+.lp-askband .ask__actions { justify-content: center; gap: 14px; flex-wrap: wrap; }
+.lp-askband :is(a, button).btn { min-height: 56px; padding-inline: 28px; font-size: 18px; }
+.lp-askband p { margin-inline: auto !important; }

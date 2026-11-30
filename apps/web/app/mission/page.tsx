@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { JsonLd } from "@/components/JsonLd";
 import { NotOpenYet } from "@/components/NotOpenYet";
+import { BarCompare, BigNumber } from "@/components/viz";
 import { OxFigure } from "@/components/reading/OxFigure";
 import { Sources } from "@/components/reading/Sources";
 import { MainAction, SiteFooter, SiteHeader } from "@/components/SiteChrome";
@@ -66,19 +67,33 @@ export default async function MissionPage() {
                 {mission.scaleTitle}
               </h2>
             </div>
-            <ul className="rd-stats" role="list">
-              {mission.scaleFigures.map((stat) => (
-                <li key={stat.figure} className="rd-stat">
-                  <p className="rd-stat__fig">
-                    <span className="rd-stat__q">{stat.qualifier}</span>
-                    {stat.figure}
-                    {stat.unit ? <span className="rd-stat__unit">{stat.unit}</span> : null}
-                  </p>
-                  <p className="rd-stat__what">{stat.what}</p>
-                  <p className="rd-stat__src">{mission.scaleBy[stat.source]}</p>
-                </li>
-              ))}
+            <ul className="rd-bigs" role="list">
+              {mission.scaleFigures.map((stat) => {
+                const source = mission.scaleSources[stat.source];
+                return (
+                  <li key={stat.figure} className="rd-bigs__item">
+                    <BigNumber
+                      figure={stat.figure}
+                      unit={stat.unit || undefined}
+                      qualifier={stat.qualifier}
+                      what={stat.what}
+                      who={stat.who}
+                      when={stat.when}
+                      source={{ label: mission.scaleBy[stat.source] ?? "", href: source?.href }}
+                    />
+                  </li>
+                );
+              })}
             </ul>
+            <div className="rd-bigs__bars">
+              <BarCompare
+                title={mission.scaleBars.title}
+                unit={mission.scaleBars.unit}
+                items={mission.scaleBars.items}
+                kind="count"
+                source={{ label: mission.scaleBy[1] ?? "", href: mission.scaleSources[1]?.href }}
+              />
+            </div>
             <div className="rd-two mt-8">
               <div className="rd-text">
                 {mission.scale.map((paragraph) => (

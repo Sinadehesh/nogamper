@@ -21,10 +21,11 @@
 
 @layer components {
   .rd {
-    /* Body text a step down from pure white: long lines of #fff on soot
-       shimmer. 15:1 on the ground, 13:1 on a panel. */
+    /* Body text a step down from the ink: long lines of the brightest
+       white on a dark ground shimmer. Still above 7:1 on the ground at its
+       lightest and on a panel. */
     --rd-body: color-mix(in oklab, var(--ink) 87%, var(--bg));
-    --rd-ink-2: color-mix(in oklab, var(--ink) 38%, var(--muted));
+    --rd-ink-2: var(--ink-2);
     --rd-measure: 68ch;
     --rd-top: calc(var(--nav) + var(--s-5));
   }
@@ -473,6 +474,28 @@
      (Schibsted's tabular "." is a digit wide). A table wider than the phone
      scrolls inside its frame and never drags the page sideways. */
 
+  /* The mission page's big numbers and the bars that compare two of them. */
+  .rd-bigs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+  .rd-bigs__item,
+  .rd-bigs__bars {
+    --viz-ground: var(--surface);
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    box-shadow: inset 0 1px 0 var(--edge-light);
+  }
+  .rd-bigs__bars {
+    margin-top: 1rem;
+  }
+
   .rd-table {
     --rd-table-bg: color-mix(in oklab, var(--surface) 55%, var(--bg));
     margin-inline: 0;
@@ -481,9 +504,44 @@
     background: var(--rd-table-bg);
     overflow: hidden;
   }
-  .rd-prose > .rd-table {
+  .rd-prose > .rd-table,
+  .rd-figset > .rd-table {
     margin-top: 1.5em;
     margin-bottom: 0.4em;
+  }
+  /* A table marked [bars]: the bars first, on a panel, then the table that holds
+     the same figures. */
+  .rd-figset {
+    margin: 1.5em 0 0.4em;
+  }
+  .rd-figset > .rd-table {
+    margin-top: 0.75rem;
+  }
+  .rd-bars {
+    --viz-ground: var(--surface);
+    padding: 1.125rem 1.25rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    box-shadow: inset 0 1px 0 var(--edge-light);
+  }
+  /* The prose's list and paragraph rules reach into the figure; undo them. */
+  .rd-prose .viz-bars__list {
+    margin: 1.125rem 0 0;
+    padding-left: 0;
+    gap: 0.875rem;
+  }
+  .rd-prose .viz-bars__list > li::before {
+    content: none;
+  }
+  .rd-bars .viz-bars__title {
+    margin: 0;
+  }
+  .rd-bars .viz-bars__unit {
+    margin: 0.25rem 0 0;
+  }
+  .rd-bars .viz-src {
+    margin: 0.875rem 0 0;
   }
   /* A table of figures only is as wide as its figures: a column of short
      numbers stranded at the far side of a wide frame reads as a gap. */
@@ -1911,6 +1969,10 @@
     border-radius: var(--r-lg);
     background: var(--surface);
   }
+  /* The coffee is the clearest thing on the page: its card carries the accent. */
+  .rd-give__card:has(.btn--primary) {
+    border-color: var(--accent);
+  }
   .rd-give__text {
     color: var(--rd-ink-2);
     line-height: 1.6;
@@ -2264,8 +2326,10 @@
     background: var(--surface);
     color: var(--ink);
   }
+  /* The veil, with the night written out for the browsers whose backdrop
+     cannot yet see a custom property (before 2024). */
   .rd-dialog::backdrop {
-    background: rgb(0 0 0 / 0.6);
+    background: var(--scrim, color-mix(in oklab, CanvasText 0%, Canvas 66%));
   }
   .rd-dialog h2 {
     font-family: var(--font-text);

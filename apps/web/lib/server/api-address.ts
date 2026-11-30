@@ -6,7 +6,7 @@ import "server-only";
  * Both are pasted into a hosting dashboard by hand, and a value pasted by hand
  * brings along whatever was next to it: a space, a line break, the slash a
  * browser shows at the end of an address. Any one of those makes every call
- * to the API fail in a way that looks exactly like the API being down — a
+ * to the API fail in a way that looks exactly like the API being down: a
  * slash turns `/v1/rules` into `//v1/rules`, which no route answers, and a
  * line break is not a legal header at all.
  *

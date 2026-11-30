@@ -2,7 +2,7 @@ import { NotOpenYet } from "@/components/NotOpenYet";
 import { WhenGameOpen, WhenSignedOut } from "@/components/SignedIn";
 import { MainAction, Mark } from "@/components/SiteChrome";
 import { ChanceReadout, LineChart, SplitBar } from "@/components/viz";
-import { landing } from "@/lib/content";
+import { home, landing } from "@/lib/content";
 import { categoryLabel, t } from "@/lib/copy";
 import type { GameRules, PublicQuestion } from "@/lib/types";
 import { closesOn, priceBand, priceToShow } from "@/lib/viz";
@@ -113,6 +113,9 @@ function HeroPicture({ rules, hero }: { rules: GameRules | null; hero: PublicQue
   );
 }
 
+/** The headline's sentences, each set on a line of its own ("We love predicting." / "We hate gambling."). */
+const HEADLINE = landing.headline.split(/(?<=[.!?])\s+/);
+
 export function Hero({ rules, hero }: { rules: GameRules | null; hero: PublicQuestion | null }) {
   return (
     // The kit's motion layer marks the hero and lends its h1 masks while it
@@ -120,16 +123,26 @@ export function Hero({ rules, hero }: { rules: GameRules | null; hero: PublicQue
     <section className="hero hero--split lp-hero" data-enter="" aria-labelledby="hero-h" suppressHydrationWarning>
       <div className="wrap">
         <div className="hero-text grid hero__grid">
-          <div className="hero__text span-5">
-            <h1 id="hero-h" suppressHydrationWarning>
-              {landing.headline}
+          {/* Six columns, so each sentence of the headline has a line to itself. */}
+          <div className="hero__text span-6 lp-hero__text">
+            <h1 id="hero-h" className="lp-h1" suppressHydrationWarning>
+              {HEADLINE.map((sentence, index) => (
+                <span key={sentence} className="lp-h1__line">
+                  {index > 0 ? " " : null}
+                  {sentence}
+                </span>
+              ))}
             </h1>
             <p className="hero__lead">{landing.lede(rules)}</p>
-            <div className="btn-row">
-              <MainAction fallback={<NotOpenYet />} />
-              <a className="btn btn--secondary" href="/moves">
-                {landing.heroSecondary}
-              </a>
+            {/* The question, then its answer: the main button. */}
+            <div className="lp-hero__act">
+              <p className="lp-hero__q">{home.heroQuestion}</p>
+              <div className="btn-row">
+                <MainAction fallback={<NotOpenYet />} />
+                <a className="btn btn--secondary" href="/moves">
+                  {landing.heroSecondary}
+                </a>
+              </div>
             </div>
             <WhenGameOpen>
               <WhenSignedOut>

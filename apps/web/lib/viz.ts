@@ -251,7 +251,7 @@ export function changeSize(was: number | string, now: number | string, held?: Pr
 }
 
 /**
- * "From 54% to 62%, up 8 percentage points." — a change, for a screen reader.
+ * "From 54% to 62%, up 8 percentage points.": a change, for a screen reader.
  * A held `now` has no one size, so its sentence ends at it: "From 3.5% to ≤1%."
  */
 export function changeSentence(was: number | string, now: number | string, held?: PriceBand): string {
@@ -294,7 +294,7 @@ function toMs(value: string | number | Date): number {
   return value instanceof Date ? value.getTime() : typeof value === "number" ? value : Date.parse(value);
 }
 
-/** "Dec 1" — with the year when it is not the year of `reference`. */
+/** "Dec 1", with the year when it is not the year of `reference`. */
 export function shortDateUtc(when: string | number | Date, reference?: string | number | Date): string {
   const ms = toMs(when);
   if (!Number.isFinite(ms)) return viz.missing;
@@ -310,7 +310,7 @@ export function shortDateTimeUtc(when: string | number | Date): string {
   return Number.isFinite(ms) ? SHORT_DATE_TIME.format(ms) : viz.missing;
 }
 
-/** "Closes Dec 1" — a date, never a countdown. */
+/** "Closes Dec 1": a date, never a countdown. */
 export function closesOn(closesAt: string, reference?: string): string {
   return viz.closesOn(shortDateUtc(closesAt, reference));
 }
@@ -831,7 +831,7 @@ export function extremes(points: ChartPoint[]): { low: ChartPoint; high: ChartPo
  * The chart's three widths. Its labels are laid out once for the narrowest
  * width of each (`floor`): positions there scale with the width while label
  * sizes do not, so a layout without collisions at the floor has none at any
- * width above it. The container queries in viz.css switch at `min` — keep the
+ * width above it. The container queries in viz.css switch at `min`: keep the
  * two in step.
  */
 export const LINE_CHART = {
@@ -1902,4 +1902,53 @@ export function chanceBand(probability: number | string): ChanceBand {
   if (value <= 80) return "yes";
   if (value <= 98) return "yesVery";
   return "yesAlmost";
+}
+
+// ---------------------------------------------------------------------------
+// Compared bars: the arithmetic of the scale (components/viz/BarCompare).
+// ---------------------------------------------------------------------------
+
+/** What a printed figure is: a share ("15.8%"), a multiple ("7.59 times") or a plain count. */
+export type BarKind = "share" | "times" | "count";
+
+/**
+ * Reads a printed figure ("15.8%", "7.59 times", "$4.9 billion", "1,200") into
+ * its number and its kind; null when it holds no number to draw. Only the first
+ * number counts, so a guide marks a table as bars only when its figures are plain.
+ */
+export function readBarFigure(text: string): { value: number; kind: BarKind } | null {
+  const match = /(\d[\d,]*(?:\.\d+)?)\s*(%|times|×)?/i.exec(text);
+  if (!match) return null;
+  const value = Number((match[1] ?? "").replace(/,/g, ""));
+  if (!Number.isFinite(value)) return null;
+  const mark = (match[2] ?? "").toLowerCase();
+  return { value, kind: mark === "%" ? "share" : mark ? "times" : "count" };
+}
+
+/**
+ * The scale of a bar figure: from zero, always. A share is on a fixed 0 to 100
+ * so that a bar's length is its share of the whole; anything else runs to the
+ * next round number above the largest bar (1, 2, 2.5, 5 or 10 times a power of
+ * ten), so no bar fills the track and none is cut.
+ */
+export function barScale(values: number[], kind: BarKind): { max: number; ticks: number[] } {
+  if (kind === "share") return { max: 100, ticks: [0, 50, 100] };
+  const largest = Math.max(0, ...values.filter(Number.isFinite));
+  if (largest <= 0) return { max: 1, ticks: [0, 1] };
+  const power = 10 ** Math.floor(Math.log10(largest));
+  const step = [1, 2, 2.5, 5, 10].find((candidate) => candidate * power >= largest) ?? 10;
+  const max = step * power;
+  return { max, ticks: [0, max / 2, max] };
+}
+
+/** A tick on a bar scale: "0", "5", "7.5", "1,200", "50%", "4×". */
+export function barTick(value: number, kind: BarKind): string {
+  const text = Number.isInteger(value) ? value.toLocaleString("en-US") : String(Math.round(value * 100) / 100);
+  return kind === "share" ? `${text}%` : kind === "times" ? `${text}×` : text;
+}
+
+/** A bar's length as a percentage of its track, to two places, never past the track. */
+export function barLength(value: number, max: number): number {
+  if (!(max > 0) || !Number.isFinite(value)) return 0;
+  return Math.round(Math.min(1, Math.max(0, value / max)) * 10_000) / 100;
 }

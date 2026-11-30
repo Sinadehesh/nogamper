@@ -54,9 +54,12 @@ export function Dashboard({
   purchase = null,
   links = {},
   asked = null,
+  donateUrl = "",
 }: {
   initialTab: Tab;
   purchase?: PurchaseReturn;
+  /** DONATE_URL, read on the server (the browser never sees the environment). */
+  donateUrl?: string;
   /** Each open question's public page, by its wording (see QuestionLinks). */
   links?: Readonly<Record<string, string>>;
   asked?: AskedQuestion | null;
@@ -72,6 +75,7 @@ export function Dashboard({
           rules={rules}
           onRules={setRules}
           asked={asked}
+          donateUrl={donateUrl}
         />
       </SlipProvider>
     </QuestionLinks>
@@ -85,7 +89,7 @@ const JUST_NOW_MS = 35 * 60 * 1000;
 /**
  * The word from Stripe's payment page, and the wait for the points.
  *
- * Arriving at the "done" address proves nothing and credits nothing — anyone
+ * Arriving at the "done" address proves nothing and credits nothing: anyone
  * can type it. The points are added when Stripe's own signed message reaches
  * the server, which may be a moment before this page loads or a few seconds
  * after. So this says thank you, then asks the server whether a purchase has
@@ -154,12 +158,14 @@ function Screen({
   rules,
   onRules,
   asked,
+  donateUrl,
 }: {
   initialTab: Tab;
   purchase: PurchaseReturn;
   rules: MarketRules | null;
   onRules: (rules: MarketRules) => void;
   asked: AskedQuestion | null;
+  donateUrl: string;
 }) {
   const slip = useSlip();
   const wide = useWide();
@@ -188,7 +194,7 @@ function Screen({
   const select = useCallback((next: Tab) => {
     setTab(next);
     // Keep the address in step so a reload, or a link from the help page,
-    // lands on the same view — without a navigation, which would refetch the
+    // lands on the same view, without a navigation, which would refetch the
     // whole page for what is a change of view. The title follows it.
     window.history.replaceState(null, "", viewHref(next));
     document.title = `${VIEW_TITLE[next]} · ${t.appName}`;
@@ -291,7 +297,7 @@ function Screen({
                   {wide && hasPicks && rules ? (
                     <SlipRail rules={rules} prices={prices} onPlaced={onPlaced} onQuote={setQuote} />
                   ) : wide && placed ? (
-                    <SlipPlaced receipt={placed} onSee={seeForecasts} onDone={donePlacing} />
+                    <SlipPlaced receipt={placed} onSee={seeForecasts} onDone={donePlacing} donateUrl={donateUrl} />
                   ) : (
                     <SlipEmpty
                       maxLegs={maxLegs}
@@ -330,6 +336,7 @@ function Screen({
             titleId={placedTitleId}
             onSee={seeForecasts}
             onDone={donePlacing}
+            donateUrl={donateUrl}
           />
         </PlacedSheet>
       ) : null}

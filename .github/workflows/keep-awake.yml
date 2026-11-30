@@ -1,0 +1,44 @@
+name: Keep awake
+
+# The back end runs on Render's free plan, which puts a server to sleep after
+# fifteen minutes without a request. This calls it every five minutes through
+# the public site, so the back end's address is not kept in this repository.
+# GitHub's scheduler can run a few minutes late; five leaves room inside
+# fifteen. To turn it off, disable this workflow in the Actions tab.
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  # Run it by hand from the Actions tab.
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: keep-awake
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    name: Ping
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask the site whether the back end is up
+        run: |
+          # A sleeping server takes up to a minute to wake, so the first
+          # answer is often a 503. Try three times, 40 seconds apart. One
+          # bad answer is not a failed run: the next ping is five minutes away.
+          for attempt in 1 2 3; do
+            code=$(curl --silent --output /dev/null --write-out '%{http_code}' \
+              --max-time 60 https://middlemost.sinadehesh.com/api/awake || echo 000)
+            echo "attempt ${attempt}: HTTP ${code}"
+            if [ "${code}" = "204" ]; then
+              exit 0
+            fi
+            if [ "${attempt}" -lt 3 ]; then
+              sleep 40
+            fi
+          done
+          echo "The back end did not answer this time. The next run will ask again."
+          exit 0

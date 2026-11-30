@@ -88,7 +88,7 @@ async function forward(request: NextRequest, context: Context): Promise<NextResp
     if (body) init.body = body;
 
     // The one request header the API needs from the browser. Everything else
-    // the browser sent — cookies above all — stops here.
+    // the browser sent (cookies above all) stops here.
     const idempotencyKey = request.headers.get("Idempotency-Key");
     if (idempotencyKey) init.headers = { "Idempotency-Key": idempotencyKey.slice(0, 255) };
   }
@@ -105,7 +105,7 @@ async function forward(request: NextRequest, context: Context): Promise<NextResp
 
   const response = NextResponse.json(result.error, { status: result.status });
   if (result.status === 401) {
-    // The session is gone on the API's side — expired, revoked, erased. Keep
+    // The session is gone on the API's side: expired, revoked, erased. Keep
     // sending its cookie and every request repeats this; drop it and the page
     // can show the sign-in form once.
     clearSession(response);

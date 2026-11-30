@@ -86,7 +86,7 @@
   }
 
   .mv-kd-rail {
-    stroke: rgb(255 255 255 / 0.18);
+    stroke: var(--viz-rail);
     stroke-width: 1;
   }
 
@@ -205,10 +205,23 @@
     white-space: nowrap;
   }
 
+  .mv-row__chart {
+    display: grid;
+    gap: var(--s-2);
+    min-width: 0;
+  }
+
+  .mv-row__says {
+    font-size: var(--t-small);
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+
   .mv-row__when {
     font-size: 13px;
     font-weight: 400;
     color: var(--muted);
+    white-space: normal;
   }
 
   /* The tracks here carry no figures of their own: the statement beside
@@ -770,6 +783,12 @@
   .qp-lane {
     display: grid;
     gap: var(--s-2);
+  }
+
+  .qp-lane__says {
+    font-size: var(--t-small);
+    line-height: 1.4;
+    color: var(--ink-2);
   }
 
   .qp-lane__line {

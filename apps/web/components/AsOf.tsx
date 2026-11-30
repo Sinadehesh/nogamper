@@ -13,7 +13,7 @@ import { dateTimeUtc } from "@/lib/format";
  * The pages that show this are built once, kept, and handed to the next
  * visitor as they are while a newer copy is built behind them. On a quiet
  * site that next visitor may arrive hours later. So the page prints when its
- * figures are from — and where they are old and still changing, this looks
+ * figures are from, and where they are old and still changing, this looks
  * for the newer copy and shows it when it exists, rather than leaving the
  * reader with the old one.
  *

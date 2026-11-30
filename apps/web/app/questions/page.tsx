@@ -26,7 +26,7 @@ const FINISHED_SHOWN = 100;
  * Every question, as links.
  *
  * It exists so that each question's page can be reached by a person browsing
- * and by a search engine following links, not only from the game — which a
+ * and by a search engine following links, not only from the game, which a
  * visitor without an account, and a crawler, never see. The index has no
  * figures (a chance per row would be one request per question), so the page
  * says once where the figures are, and makes four hundred titles scannable

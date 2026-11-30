@@ -6,6 +6,8 @@
  * not as a courtesy.
  */
 
+import { viz } from "@/lib/copy";
+
 const LOCALE = "en-US";
 
 const WHOLE = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 0 });
@@ -39,7 +41,7 @@ export function signedPoints(minor: number): string {
  * Minor units as a whole number of points, for arithmetic on what is shown.
  *
  * Three figures printed side by side have to add up. Floored separately,
- * 480.00 staked and 366.59 returned give a net of −113.41 — which prints as
+ * 480.00 staked and 366.59 returned give a net of −113.41, which prints as
  * "480", "366" and "−113", and 480 − 366 is not 113. Wherever a result is
  * shown next to the amounts it came from, it is computed from these, so the
  * reader's own subtraction agrees with the page.
@@ -59,7 +61,7 @@ export function count(value: number): string {
 }
 
 /**
- * "2.00×" — how many times the stake comes back if the pick is right.
+ * "2.00×": how many times the stake comes back if the pick is right.
  *
  * Cut to two places, never rounded up, so that a multiplier and the payout
  * printed beside it multiply out: 100 points at "1.76×" pays 176, not 177.
@@ -93,8 +95,8 @@ export function percent(probability: string | number, digits = 0): string {
  * A probability for a card or a slip: whole percent in the middle, one
  * decimal near the ends.
  *
- * "1%" for both 1.0% and 1.45% hides a difference of half the payout — the
- * two are 100 to one and 69 to one — and the ends are exactly where a reader
+ * "1%" for both 1.0% and 1.45% hides a difference of half the payout (the
+ * two are 100 to one and 69 to one), and the ends are exactly where a reader
  * is weighing a long shot.
  */
 export function chance(probability: string | number): string {
@@ -106,13 +108,13 @@ export function chance(probability: string | number): string {
 /**
  * Both sides of one question, formatted so that they add up.
  *
- * Rounded separately, 48.5% and 51.5% become 49% and 52% — a question whose
+ * Rounded separately, 48.5% and 51.5% become 49% and 52%: a question whose
  * two answers total 101%. The NO side is therefore taken from the rounded YES
  * side, at the same precision.
  */
 export function chancePair(yesProbability: string | number): { yes: string; no: string } {
   const parsed = Number(yesProbability);
-  if (!Number.isFinite(parsed)) return { yes: "—", no: "—" };
+  if (!Number.isFinite(parsed)) return { yes: viz.missing, no: viz.missing };
 
   const digits = parsed < 0.095 || parsed > 0.905 ? 1 : 0;
   const yes = Number((parsed * 100).toFixed(digits));
@@ -140,7 +142,7 @@ export function sideChance(probability: string | number, side: "YES" | "NO"): st
  *
  * "From 56% to 31%, down 25 points" has to survive the reader's own
  * subtraction. Rounded separately, 55.6% and 31.4% print as 56% and 31% while
- * their difference prints as 24 — so the difference is taken from the two
+ * their difference prints as 24, so the difference is taken from the two
  * numbers as printed, at the precision they were printed at: whole points in
  * the middle, tenths when either end is near 0 or 100, where a point matters.
  *
@@ -153,7 +155,7 @@ export function movement(
   const from = Number(was);
   const to = Number(now);
   if (!Number.isFinite(from) || !Number.isFinite(to)) {
-    return { was: "—", now: "—", points: "—", direction: "flat" };
+    return { was: viz.missing, now: viz.missing, points: viz.missing, direction: "flat" };
   }
 
   const nearAnEnd = (value: number) => value < 0.095 || value > 0.905;
@@ -180,7 +182,7 @@ function plural(value: number, unit: string): string {
   return `${WHOLE.format(value)} ${unit}${value === 1 ? "" : "s"}`;
 }
 
-/** "3 days", "5 hours", "12 minutes" — or "" once the moment has passed. */
+/** "3 days", "5 hours", "12 minutes", or "" once the moment has passed. */
 export function timeUntil(isoTimestamp: string, now = Date.now()): string {
   const seconds = Math.floor((new Date(isoTimestamp).getTime() - now) / 1000);
   if (seconds <= 0) return "";
@@ -233,7 +235,7 @@ const DATE_TIME_UTC = new Intl.DateTimeFormat(LOCALE, {
 });
 
 /**
- * A moment as a date in UTC — and, below, as a date and time that says so:
+ * A moment as a date in UTC and, below, as a date and time that says so:
  * "Nov 27, 2026, 12:54 PM UTC".
  *
  * For pages that are built once and read anywhere. `date` and `dateTime`
@@ -257,7 +259,7 @@ export function dateTime(isoTimestamp: string): string {
   return DATE_TIME.format(new Date(isoTimestamp));
 }
 
-/** "24 hours", "3 days", "1 week", "30 days" — for a length of break. */
+/** "24 hours", "3 days", "1 week", "30 days": the length of a break. */
 export function duration(hours: number): string {
   if (hours < 48) return plural(hours, "hour");
   if (hours === 168) return "1 week";
@@ -291,4 +293,12 @@ export function parsePoints(input: string): number {
   if (!digits) return 0;
   const whole = Number(digits.slice(0, 12));
   return Number.isFinite(whole) ? whole * MINOR_PER_POINT : 0;
+}
+
+/** A place as a word: "1st", "2nd", "3rd", "12th", "101st". */
+export function ordinal(place: number): string {
+  const lastTwo = place % 100;
+  const suffix =
+    lastTwo >= 11 && lastTwo <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" } as const)[place % 10 as 1 | 2 | 3] ?? "th";
+  return `${WHOLE.format(place)}${suffix}`;
 }

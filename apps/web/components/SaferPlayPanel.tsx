@@ -7,7 +7,7 @@ import { usePlayer } from "@/components/PlayerProvider";
 import { SpendLimitCard } from "@/components/Shop";
 import { Figure } from "@/components/viz/Figure";
 import { getRealityCheck, setDailyLimit, takeBreak, type ApiFailure } from "@/lib/api";
-import { errorMessage, t } from "@/lib/copy";
+import { errorMessage, t, viz } from "@/lib/copy";
 import {
   count,
   dateTimeUtc,
@@ -23,7 +23,7 @@ import type { RealityCheck } from "@/lib/types";
  * The player's own brakes, and their own record.
  *
  * Everything on this view is enforced by the server. The page only asks; it
- * does not decide, and it never offers a way round — there is no "end break"
+ * does not decide, and it never offers a way round: there is no "end break"
  * button to disable because there is no route for one to call. Calm on
  * purpose: no accent, no alarm colour, the rules stated beside each control.
  */
@@ -169,7 +169,7 @@ function RecordBody({ record }: { record: RealityCheck }) {
                     <td>{t.calibrationRange(percent(bucket.low), percent(bucket.high))}</td>
                     <td className="num">{bucket.picks}</td>
                     <td className="num">{percent(bucket.correct / bucket.picks)}</td>
-                    <td className="num">{bucket.expected ? percent(bucket.expected) : "—"}</td>
+                    <td className="num">{bucket.expected ? percent(bucket.expected) : viz.missing}</td>
                   </tr>
                 ))}
               </tbody>
@@ -293,7 +293,7 @@ function DailyLimitCard() {
       </form>
 
       {/* Offered only once the limit has stood long enough to be removed.
-          While it has not, the line above already says when it will have —
+          While it has not, the line above already says when it will have:
           a button that can only ever answer "not yet" is noise. */}
       {limit && !limits.daily_limit_loosen_at ? (
         <button

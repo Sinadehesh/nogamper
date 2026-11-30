@@ -32,10 +32,17 @@ export function MarginBars({ rules, className }: MarginBarsProps) {
   // The bars' scale ends at the next 5% above the largest take.
   const ceiling = Math.max(0.05, Math.ceil((largest * 100) / 5) * 0.05);
   const marginText = marginPercent(margin);
+  const picks = rows.length;
+  const takeText = rows[picks - 1]?.printed ?? pct(margin);
+  const ourLast = ours[picks - 1]?.take ?? 0;
 
   return (
     <table className={cx("viz-margin", className)} style={vars({ "--viz-max": ceiling.toFixed(4) })}>
-      <caption className="viz-sr">{viz.marginCaption(marginText)}</caption>
+      <caption className="viz-margin__cap">
+        <span className="viz-margin__title">{ourLast === 0 ? viz.marginTitle(takeText, picks) : viz.marginTitleBare(takeText, picks)}</span>
+        <span className="viz-sr">{viz.marginCaption(marginText)}</span>
+        <span className="viz-margin__read">{viz.marginRead}</span>
+      </caption>
       <thead>
         <tr>
           <th scope="col">{viz.marginColPicks}</th>
@@ -70,6 +77,13 @@ export function MarginBars({ rules, className }: MarginBarsProps) {
           </tr>
         ))}
       </tbody>
+      <tfoot>
+        <tr>
+          <td colSpan={3} className="viz-margin__sum">
+            {viz.marginSum(marginText, picks, takeText)}
+          </td>
+        </tr>
+      </tfoot>
     </table>
   );
 }

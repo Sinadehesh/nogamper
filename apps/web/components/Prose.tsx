@@ -3,7 +3,11 @@ import Markdown, { type Components, type Options } from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 import "@/components/reading/reading.css";
+import "@/components/viz/viz.css";
+import "@/components/viz/figures.css";
 import { articlesPage } from "@/lib/content";
+import { viz } from "@/lib/copy";
+import { barLength, barScale, barTick, readBarFigure } from "@/lib/viz";
 
 /**
  * An article's Markdown, rendered.
@@ -15,7 +19,7 @@ import { articlesPage } from "@/lib/content";
  * sanitiser because there is nothing to sanitise.
  *
  * **No images.** An image is a request from the reader's browser to whatever
- * address the author chose — a tracking pixel with a picture attached. Text
+ * address the author chose: a tracking pixel with a picture attached. Text
  * needs no third party.
  *
  * `fromReader` marks an article written by an account holder rather than by
@@ -148,6 +152,93 @@ function setTable(table: HastNode): boolean {
   return columns > 0 && figureColumns === columns;
 }
 
+/**
+ * A table drawn as compared bars. The mark is in the first header cell:
+ * `Product [bars]`, or `Product [bars: The finding, said in words]` for a
+ * title of the writer's own. The first column names each bar and the last
+ * column holds its figure ("15.8%", "7.59 times", "1,200"). The bars are drawn
+ * above the table, which stays as the figures; a table that cannot be drawn
+ * honestly (a figure missing, kinds mixed, fewer than two or more than six
+ * rows) is left as the table it is, and only the mark is removed.
+ */
+const BARS_MARK = /\s*\[bars(?::\s*([^\]]+))?\]\s*$/i;
+
+function barsFigure(table: HastNode): HastNode | null {
+  const sections = (table.children ?? []).filter((child) => child.type === "element");
+  const head = sections.find((section) => section.tagName === "thead");
+  const body = sections.find((section) => section.tagName === "tbody");
+  const headCells = cellsOf(rowsOf(head)[0] ?? { type: "element" });
+  const first = headCells[0];
+  const mark = first ? BARS_MARK.exec(textOf(first)) : null;
+  if (!first || !mark) return null;
+
+  // The mark is the writer's note to the page: it never prints.
+  const strip = (node: HastNode) => {
+    if (node.type === "text" && node.value) node.value = node.value.replace(BARS_MARK, "");
+    node.children?.forEach(strip);
+  };
+  strip(first);
+
+  const rows = rowsOf(body).filter((row) => !isTotal(row));
+  const items = rows.map((row) => {
+    const cells = cellsOf(row);
+    const label = textOf(cells[0]).trim();
+    const printed = textOf(cells[cells.length - 1]).trim();
+    return { label, printed, figure: readBarFigure(printed) };
+  });
+  if (items.length < 2 || items.length > 6 || items.some((item) => !item.label || !item.figure)) return null;
+  const kind = items[0]?.figure?.kind;
+  if (!kind || items.some((item) => item.figure?.kind !== kind)) return null;
+
+  const unit = textOf(headCells[headCells.length - 1]).trim();
+  const title = mark[1]?.trim() || unit;
+  const { max, ticks } = barScale(
+    items.map((item) => item.figure?.value ?? 0),
+    kind,
+  );
+  const text = (value: string): HastNode => ({ type: "text", value });
+
+  return element("figure", { className: ["viz-bars", "rd-bars"] }, [
+    element("figcaption", {}, [
+      element("p", { className: ["viz-bars__title"] }, [text(title)]),
+      ...(mark[1] ? [element("p", { className: ["viz-bars__unit"] }, [text(unit)])] : []),
+    ]),
+    element(
+      "ul",
+      { className: ["viz-bars__list"], role: "list" },
+      items.map((item) =>
+        element("li", { className: ["viz-bars__row"] }, [
+          element("span", { className: ["viz-bars__label"] }, [text(item.label)]),
+          element("span", { className: ["viz-bars__line"] }, [
+            element("span", { className: ["viz-bars__plot"] }, [
+              element(
+                "span",
+                {
+                  className: ["viz-bars__fill"],
+                  style: `width:${barLength(item.figure?.value ?? 0, max)}%`,
+                },
+                [element("span", { className: ["viz-bars__value"] }, [text(item.printed)])],
+              ),
+            ]),
+          ]),
+        ]),
+      ),
+    ),
+    element("div", { className: ["viz-bars__axis"], ariaHidden: "true" }, [
+      element("span", {}, []),
+      element(
+        "div",
+        { className: ["viz-bars__ticks"] },
+        ticks.map((tick) => element("span", {}, [text(barTick(tick, kind))])),
+      ),
+    ]),
+    element("p", { className: ["viz-src"] }, [
+      text(`${viz.barsSource}: `),
+      element("a", { href: "#sources" }, [text(viz.barsSources)]),
+    ]),
+  ]);
+}
+
 type ReadingOptions = {
   collect?: (heading: ProseHeading) => void;
   tableLabel: (n: number) => string;
@@ -199,10 +290,11 @@ function rehypeReading(options: ReadingOptions) {
           tables += 1;
           const captionId = `table-${tables}`;
           used.add(captionId);
+          const bars = barsFigure(node);
           const figuresOnly = setTable(node);
           node.properties = { ...node.properties, ariaLabelledBy: captionId };
           const frame = figuresOnly ? ["rd-table", "rd-table--figures"] : ["rd-table"];
-          children[index] = element("figure", { className: frame }, [
+          const tableFrame = element("figure", { className: frame }, [
             element("figcaption", { className: ["rd-table__cap"], id: captionId }, [
               element("span", { className: ["rd-table__n"] }, [
                 { type: "text", value: options.tableLabel(tables) },
@@ -222,6 +314,7 @@ function rehypeReading(options: ReadingOptions) {
               [node],
             ),
           ]);
+          children[index] = bars ? element("div", { className: ["rd-figset"] }, [bars, tableFrame]) : tableFrame;
           continue;
         }
 

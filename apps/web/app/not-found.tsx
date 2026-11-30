@@ -13,8 +13,9 @@ import { t } from "@/lib/copy";
  *
  * One heading, one line, two ways on, in the page column every app page
  * shares (its h1 starts where theirs do). The header's button is the page's
- * one lime fill, so the list of questions is the secondary button. The front
- * page is a plain anchor: it is always reached by a full page load.
+ * one lime fill (the main action, "Make a prediction"), so the list of
+ * questions is the secondary button. The front page is a plain anchor: it is
+ * always reached by a full page load.
  */
 
 // The whole title, written out: a 404 met under a segment with a title of its

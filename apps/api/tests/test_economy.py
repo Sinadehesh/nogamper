@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 import uuid
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
@@ -470,6 +471,103 @@ async def test_the_leaderboard_endpoint_shows_the_player_their_standing(app_clie
     assert body["my_rank"] == 2
     assert body["my_net_profit"]["minor"] == 400_000
     assert sum(1 for r in body["rows"] if r["is_me"]) == 1
+    assert body["ranked_players"] == 2
+    assert body["me"]["rank"] == 2
+    assert body["me"]["is_me"] is True
+
+
+async def test_a_player_outside_the_rows_sent_still_gets_their_own_row(app_client):
+    auth = await authorise(app_client, 5000)
+    me = await user_id_for(5000)
+    async with db.transaction() as conn:
+        await conn.execute(
+            """
+            INSERT INTO predictions (user_id, idempotency_key, request_fingerprint, type,
+                leg_count, stake, combined_odds, gross_potential_payout, payout_cap,
+                potential_payout, status, settled_payout, settled_at)
+            VALUES ($1, 'mine', 'fp', 'SINGLE', 1, 500000, 2.0, 900000, 500000000, 900000,
+                    'WON', 900000, NOW())
+            """,
+            me,
+        )
+    await settled_slip(7220, staked=900_000, returned=2_000_000, won=True)
+    await settled_slip(7221, staked=900_000, returned=1_500_000, won=True)
+    async with db.transaction() as conn:
+        await economy.roll_up_leaderboard(conn, get_settings())
+
+    body = (await app_client.get("/v1/economy/leaderboard?limit=1", headers=auth)).json()
+
+    assert len(body["rows"]) == 1
+    assert not body["rows"][0]["is_me"]
+    assert body["ranked_players"] == 3
+    assert body["me"]["rank"] == 3
+    assert body["me"]["is_me"] is True
+
+
+async def test_the_standings_can_be_read_without_an_account(app_client):
+    await settled_slip(7230, staked=900_000, returned=2_000_000, won=True)
+    await settled_slip(7231, staked=900_000, returned=1_000_000, won=True)
+    await settled_slip(7232, staked=1_000, returned=0, won=False)  # under the minimum
+    async with db.transaction() as conn:
+        await economy.roll_up_leaderboard(conn, get_settings())
+
+    response = await app_client.get("/v1/economy/standings")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["ranked_players"] == 2
+    assert [row["rank"] for row in body["rows"]] == [1, 2]
+    assert not any(row["is_me"] for row in body["rows"])
+    assert body["min_volume_to_rank"]["minor"] == get_settings().leaderboard_min_volume_minor
+    assert "me" not in body
+    assert email_for(7230) not in response.text
+
+
+async def test_the_standings_cap_the_rows_but_not_the_count(app_client):
+    for player in (7240, 7241, 7242):
+        await settled_slip(player, staked=900_000, returned=2_000_000 - player, won=True)
+    async with db.transaction() as conn:
+        await economy.roll_up_leaderboard(conn, get_settings())
+
+    body = (await app_client.get("/v1/economy/standings?limit=2")).json()
+
+    assert len(body["rows"]) == 2
+    assert body["ranked_players"] == 3
+
+
+async def test_a_month_with_nobody_ranked_is_described_not_created(app_client):
+    async with db.acquire() as conn:
+        before = await conn.fetchval("SELECT count(*) FROM leaderboard_seasons")
+
+    body = (await app_client.get("/v1/economy/standings")).json()
+
+    assert body["rows"] == []
+    assert body["ranked_players"] == 0
+    assert body["season"] == datetime.now(ZoneInfo(get_settings().economy_timezone)).strftime(
+        "%Y-%m"
+    )
+    async with db.acquire() as conn:
+        assert await conn.fetchval("SELECT count(*) FROM leaderboard_seasons") == before
+
+
+def test_a_label_tells_players_apart_and_changes_with_the_season():
+    """Two players with the same first letter get different codes; the same
+    player gets a different one next month; and the code is keyed with the
+    server's secret, so it cannot be computed for somebody you know."""
+    from backend.routers.economy import _display_name
+
+    settings = get_settings()
+    one, two = uuid.uuid4(), uuid.uuid4()
+
+    def label(who, season="2026-11", name="Sam"):
+        return _display_name(name, who, season, settings)
+
+    assert label(one) == label(one)
+    assert label(one) != label(two)
+    assert label(one) != label(one, "2026-12")
+    assert label(one).startswith("S \u00b7 ")
+    assert label(one, name=None).startswith("? \u00b7 ")
+    assert str(one) not in label(one)
 
 
 async def test_nothing_a_player_typed_reaches_the_leaderboard(app_client):
@@ -492,7 +590,7 @@ async def test_nothing_a_player_typed_reaches_the_leaderboard(app_client):
     assert "Appropriate" not in response.text
     assert email_for(7211) not in response.text
     assert "player7211" not in response.text
-    assert response.json()["rows"][0]["player"] == "T."
+    assert re.fullmatch(r"T \u00b7 [0-9A-F]{4}", response.json()["rows"][0]["player"])
 
 
 async def test_an_erased_player_leaves_the_standings(app_client):

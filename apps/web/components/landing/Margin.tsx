@@ -12,8 +12,8 @@ const escape = (text: string) =>
  * The margin, said once and large: the page's statement moment
  * (word-highlight, moments.md), the bookmaker's take on a slip of the most
  * picks the game allows, then the same figures for every length beside none,
- * and the two guides that go further (what a slip of many picks costs, and
- * how to stop).
+ * and the guide that goes further (what a slip of many picks costs; the guide
+ * to stopping is linked from the section before this one).
  *
  * The statement is handed to the moment as written HTML: the moment wraps
  * each word in a span of its own as it mounts, and React, which only ever

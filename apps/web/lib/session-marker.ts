@@ -3,7 +3,7 @@
  *
  * The session itself lives in a cookie scripts cannot read, which is right,
  * and which also means a page cannot tell from the browser whether to offer
- * "Sign in" or "Play". Asking the server would work — and would mean every
+ * "Sign in" or "Play". Asking the server would work, and would mean every
  * public page is rendered afresh for every visitor instead of once for
  * everybody, for the sake of one link in the header.
  *

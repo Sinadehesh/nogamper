@@ -7,7 +7,7 @@ import { SESSION_COOKIE } from "@/lib/server/upstream";
 /**
  * Whether the visitor is carrying a session cookie.
  *
- * Not whether it is still valid — only the API can say that, and asking it on
+ * Not whether it is still valid: only the API can say that, and asking it on
  * every page view would put a database round trip in front of pages that do
  * not need one. This is for deciding which link to show. Anything that
  * matters checks properly.

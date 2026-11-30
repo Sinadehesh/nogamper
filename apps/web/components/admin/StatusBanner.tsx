@@ -76,7 +76,7 @@ export function StatusBanner() {
             <Fact label={t.statusStale} value={String(report.markets_stale)} />
             <Fact
               label={t.statusNewest}
-              value={report.newest_price_at ? timeAgo(report.newest_price_at) : "—"}
+              value={report.newest_price_at ? timeAgo(report.newest_price_at) : t.none}
             />
             <Fact
               label={t.statusCache}

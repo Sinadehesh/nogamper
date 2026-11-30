@@ -18,7 +18,7 @@ import type { Shop, ShopBlock } from "@/lib/types";
  * spending limit with the other brakes on the safer-play tab. Both ask the
  * server where the player stands and neither decides anything: which packs
  * are affordable under the cap, whether a break closes the shop, whether a
- * limit may be raised yet — all of it comes back from the API, which is the
+ * limit may be raised yet: all of it comes back from the API, which is the
  * only place those rules are enforced.
  *
  * Deliberately plain. No badge on the tab, no "best value" ribbon, no
@@ -47,7 +47,7 @@ export function useShop() {
   return { shop, setShop, failed, reload };
 }
 
-/** A payment page is https — or this machine, where the tests stand in for Stripe. */
+/** A payment page is https, or this machine, where the tests stand in for Stripe. */
 function isPaymentPage(address: string): boolean {
   try {
     const url = new URL(address);

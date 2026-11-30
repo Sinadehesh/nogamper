@@ -22,7 +22,7 @@ const TAG = "questions";
 // without its answer, and on a host that rests an idle server the first
 // request is the one that wakes it. That takes most of a minute, and a visitor
 // who waits and then gets the page is better served than one shown an error
-// and asked to try again — twice. Under the page's `maxDuration`, with room
+// and asked to try again, twice. Under the page's `maxDuration`, with room
 // left to draw it.
 const QUESTION_TIMEOUT_MS = 50_000;
 
@@ -33,8 +33,8 @@ const MAX_PAGES = 20;
 
 // The API is deployed separately from this site, and for some minutes after a
 // change to both, one is still the version before. An answer missing a part
-// its page cannot be drawn without is treated as no answer — which the pages
-// know how to live with — rather than drawn, and crashed on, half-way down.
+// its page cannot be drawn without is treated as no answer (which the pages
+// know how to live with) rather than drawn, and crashed on, half-way down.
 
 function isMoves(value: unknown): value is Moves {
   const moves = value as Partial<Moves> | null;
@@ -114,7 +114,7 @@ export const getQuestion = cache(async (slug: string): Promise<PublicAnswer<Publ
 });
 
 /**
- * Every question with a page, open ones first — or null when the list could
+ * Every question with a page, open ones first, or null when the list could
  * not be read to the end. Never part of it: half a list shown as the list
  * would say that the other half had gone.
  */

@@ -53,3 +53,6 @@ export const stakeShown = points(SHOWN_STAKE);
 
 /** A section two screens tall on a phone and one elsewhere (the kit's --hm). */
 export const TWO_ON_A_PHONE = { "--hm": 2 } as CSSProperties;
+
+/** A section two screens tall wherever it is not a phone's long column (the kit's --h). */
+export const TWO_SCREENS = { "--h": 2 } as CSSProperties;

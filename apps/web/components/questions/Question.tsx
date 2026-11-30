@@ -2,7 +2,7 @@ import "./questions.css";
 
 import { ChanceReadout, MoveScale, MoveTrack, RangeBar, SplitBar } from "@/components/viz";
 import { Figure } from "@/components/viz/Figure";
-import { questionPage } from "@/lib/content";
+import { peopleThink, questionPage } from "@/lib/content";
 import { t, viz } from "@/lib/copy";
 import { dateTimeUtc, dateUtc } from "@/lib/format";
 import type { PublicQuestion } from "@/lib/types";
@@ -19,6 +19,7 @@ import {
   type PriceReading,
   pct,
   pctHeld,
+  printedChange,
   priceToShow,
   shortDateUtc,
   weekRange,
@@ -208,8 +209,8 @@ function ChangeLanes({
   none: { day: string; week: string };
 }) {
   const lanes = [
-    { key: "day", word: questionPage.windows.day, window: day, none: none.day },
-    { key: "week", word: questionPage.windows.week, window: week, none: none.week },
+    { key: "day" as const, word: questionPage.windows.day, window: day, none: none.day },
+    { key: "week" as const, word: questionPage.windows.week, window: week, none: none.week },
   ];
   return (
     <div className="qp-lanes">
@@ -226,6 +227,11 @@ function ChangeLanes({
             )}
           </p>
           {lane.window ? <MoveTrack was={lane.window.was} now={lane.window.now} held={held} /> : null}
+          {lane.window ? (
+            <p className="qp-lane__says">
+              {peopleThink.was(printedChange(lane.window.was, lane.window.now, held).was, lane.key)}
+            </p>
+          ) : null}
         </div>
       ))}
       <MoveScale />

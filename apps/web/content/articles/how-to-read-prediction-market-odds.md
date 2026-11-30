@@ -21,13 +21,13 @@ sources:
 
 A market says something has a 70% chance of happening. It does not happen. Was the market wrong?
 
-Probably not — and seeing why is the difference between reading a forecast and misreading one. (If the idea of a price as a probability is new, start with [what a prediction market is](/articles/what-is-a-prediction-market).)
+Probably not, and seeing why is the difference between reading a forecast and misreading one. (If the idea of a price as a probability is new, start with [what a prediction market is](/articles/what-is-a-prediction-market).)
 
 ## A price is a probability, not a verdict
 
 In a prediction market, a share that pays 1 if something happens trades somewhere between 0 and 1. A price of 0.70 means the people trading it, taken together, think the thing is about 70% likely. That is all it means.
 
-It is tempting to round that to “yes”. Resist it. Put ten balls in a bag, three of them red, and draw one. Seventy percent is the chance it is not red — likely, and you would not be astonished to see red. If you treat every 70% as a certainty you will be wrong about three times in ten, and it will feel as though the forecasts are broken when they are behaving exactly as advertised.
+It is tempting to round that to “yes”. Resist it. Put ten balls in a bag, three of them red, and draw one. Seventy percent is the chance it is not red, likely, and you would not be astonished to see red. If you treat every 70% as a certainty you will be wrong about three times in ten, and it will feel as though the forecasts are broken when they are behaving exactly as advertised.
 
 A useful habit is to say the other half out loud. Not “70% it happens” but “**30% it doesn't**”. Three in ten is not a long shot. It is roughly the chance of rain on a day you would still think about a coat.
 
@@ -36,7 +36,7 @@ A useful habit is to say the other half out loud. Not “70% it happens” but �
 | 95% | 5 to fail |
 | 80% | 20 to fail |
 | 70% | 30 to fail |
-| 55% | 45 to fail — barely better than a coin |
+| 55% | 45 to fail, barely better than a coin |
 | 10% | 10 to *come in* |
 
 That last row matters as much as the first. A 10% outcome arriving is not a miracle. It is the thing that happens one time in ten.
@@ -59,7 +59,7 @@ The other half is sometimes called **resolution**: the willingness to move away 
 
 The standard way of scoring both at once was worked out for weather forecasts in 1950 by a meteorologist called Glenn Brier. A Brier score is simply the average squared distance between what you said and what happened: say 70% for something that happens and you score (1 − 0.7)² = 0.09; say 70% for something that does not and you score (0 − 0.7)² = 0.49. Lower is better. Guessing 50% for everything earns 0.25 every time, so anything consistently below that is real information.
 
-The beauty of the squared distance is that it punishes confident mistakes much harder than timid ones — which is exactly the right thing to punish.
+The beauty of the squared distance is that it punishes confident mistakes much harder than timid ones, which is exactly the right thing to punish.
 
 ## Where market prices lean
 
@@ -79,7 +79,7 @@ Prices from a busy market are, on the whole, well calibrated. Things priced at 7
 
 Everything above applies to you as much as to a market, and this is where it gets useful.
 
-After twenty or thirty forecasts, look at them in bands. Of the things you backed at around 80%, did about four in five come in? If fewer did, you are overconfident there — the commonest finding, by a distance. Of the long shots you fancied at 15%, did roughly one in seven land, or almost none?
+After twenty or thirty forecasts, look at them in bands. Of the things you backed at around 80%, did about four in five come in? If fewer did, you are overconfident there, the commonest finding, by a distance. Of the long shots you fancied at 15%, did roughly one in seven land, or almost none?
 
 Two patterns show up in nearly everyone:
 

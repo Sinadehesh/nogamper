@@ -7,7 +7,7 @@ import type { GameRules } from "@/lib/types";
  * explains how the thing works.
  *
  * Kept as data rather than written into JSX so it can be read top to bottom
- * as writing — which is how it should be reviewed — and so the pages that
+ * as writing, which is how it should be reviewed, and so the pages that
  * render it stay a few dozen lines of layout.
  *
  * Wherever a sentence states a number the game runs on, it takes the live
@@ -32,7 +32,7 @@ function oddsCeiling(rules: GameRules): string {
  * Whether points are on sale right now.
  *
  * The site can run with the shop open or closed, and every sentence about
- * money has to be true in both. So the pages ask, rather than assume — and
+ * money has to be true in both. So the pages ask, rather than assume, and
  * when the API cannot be reached they say the shop is closed, because a page
  * should never advertise something it cannot see.
  */
@@ -40,7 +40,7 @@ function selling(rules: Rules): rules is GameRules {
   return rules?.shop?.open === true;
 }
 
-/** "$2" or "$2.50" — whole amounts lose their decimals. */
+/** "$2" or "$2.50": whole amounts lose their decimals. */
 export function price(cents: number, currency = "usd"): string {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -55,7 +55,7 @@ function httpsOnly(value: string | undefined): string {
 }
 
 /**
- * Where the Donate button goes — a Stripe payment link, normally. Empty means
+ * Where the donation button goes, a Stripe payment link normally. Empty means
  * donations are not open and no button is shown. Anything that is not an
  * https address is treated as empty rather than rendered as a link.
  */
@@ -67,6 +67,15 @@ export const DONATE_URL = httpsOnly(process.env.DONATE_URL);
  * Donate here and then wonders who they are about to pay there.
  */
 export const DONATE_PAYEE = (process.env.DONATE_PAYEE ?? "").trim();
+
+/**
+ * The donation, said the same way everywhere it is offered (the support page,
+ * the ask on the front page, at the end of a guide and after a prediction):
+ * the button's words, and one plain sentence on what it pays for.
+ */
+export const DONATE_LABEL = "Buy me a coffee";
+export const DONATE_PAYS =
+  `It helps me pay for what ${APP_NAME} costs to run, so it can stay free and carry no adverts.`;
 
 export const REPOSITORY_URL =
   process.env.NEXT_PUBLIC_REPOSITORY_URL ?? "https://github.com/Sinadehesh/nogamper";
@@ -126,26 +135,29 @@ function loosensAfter(rules: Rules): string {
  * each sentence has a version without the figure that is still true.
  */
 export const landing = {
-  metaTitle: `${APP_NAME} — prediction markets without the gambling`,
+  // The owner's line is the site's title and the front page's h1. The
+  // description keeps "prediction market" for search.
+  metaTitle: `${APP_NAME}: we love predicting, we hate gambling`,
   metaDescription:
-    `${APP_NAME} is a free forecasting game: real questions, live odds from real prediction ` +
-    "markets, and points instead of money. Free to play, and nothing can ever be cashed out.",
+    "We love predicting. We hate gambling. Predict real questions at live prediction market " +
+    "odds, with free points instead of money. Nothing can be cashed out.",
 
   // The share picture's small line over the headline (app/opengraph-image.tsx).
-  eyebrow: "A free forecasting game",
-  headline: "A prediction market played with free points",
+  eyebrow: "Real questions, free points, nothing to cash out",
+  headline: "We love predicting. We hate gambling.",
+  // What the site is, in one sentence. The hero then asks home.heroQuestion
+  // above the main button.
   lede: (rules: Rules) =>
-    "Pick yes or no on real news questions at the chance a real market gives. " +
-    (rules
-      ? `Everyone starts with ${rules.signup_bonus.display} points, and none can be cashed out.`
-      : "Everyone starts with the same free points, and none can be cashed out."),
-  heroSecondary: "See what moved today",
+    rules
+      ? `Predict real questions from the news with ${rules.signup_bonus.display} free points ` +
+        "that can never be cashed out."
+      : "Predict real questions from the news with free points that can never be cashed out.",
+  heroSecondary: "See what people think",
   heroNote: "No sign-up needed.",
 
-  // The buttons other pages show under their own headlines
-  // (components/SignedIn.tsx, StartActions).
-  ctaGuest: "Start playing — no sign-up",
-  ctaContinue: "Carry on playing",
+  // The main action, for any page that prints it under its own headline.
+  ctaGuest: "Make a prediction",
+  ctaContinue: "Make a prediction",
   ctaSignUp: "Create an account",
 
   // The hero's picture: one open question as the game shows it. Its words
@@ -154,7 +166,7 @@ export const landing = {
     `One question as ${APP_NAME} shows it, "${question}": ${articleFor(yes).toLowerCase()} ${yes} chance of yes and ${no} of ` +
     "no, its chance over the past week, and the two picks, yes and no.",
   windowEmpty:
-    "The live questions could not be read just now. They are read from the market every few minutes.",
+    "The live questions could not be read just now. Reload in a minute and they should be back.",
   windowPoints: (amount: string) => `${amount} points`,
   slipPick: (side: string, chance: string) => `${side} at ${chance}`,
   slipPays: (payout: string) => `pays ${payout} if right`,
@@ -162,15 +174,15 @@ export const landing = {
     `A slip: ${side.toLowerCase()} at ${chance}, a stake of ${stake} points, and ${payout} ` +
     "points back if it is right.",
 
-  // The game, in three steps.
-  gameTitle: "The same questions a real market is trading",
+  // A prediction, in three steps.
+  gameTitle: "A prediction in three steps",
   // "a real market" opens the guide to what a prediction market is.
   gameIntro: {
     before: "Each question shows the chance ",
     link: "a real market",
     after:
-      " puts on it, read from Polymarket. Back the side you think is right and see your points " +
-      "before you confirm.",
+      " gives it, read from Polymarket. Pick the side you think is right, and see what it " +
+      "pays before you confirm.",
     guide: "what-is-a-prediction-market",
   },
   steps: (rules: Rules, chance: number) => [
@@ -187,11 +199,11 @@ export const landing = {
       body: rules
         ? `From ${rules.min_stake.display} to ${rules.max_stake.display} points, with up to ` +
           `${rules.max_legs} questions on one slip.`
-        : "A stake within the game's limits, and more than one question on a slip if you like.",
+        : "A stake within the limits, and more than one question on a slip if you like.",
     },
   ],
   stepListLabel: (rows: { question: string; chance: string }[]) =>
-    `Questions as the game lists them, the first one picked: ${rows
+    `Questions as ${APP_NAME} lists them, the first one picked: ${rows
       .map((row) => `${row.question} ${row.chance}`)
       .join("; ")}.`,
   stepPickLabel: (question: string, yes: string, no: string, yesPays: string, noPays: string) =>
@@ -201,8 +213,8 @@ export const landing = {
     `A slip with one pick, ${side.toLowerCase()} at ${chance} on "${question}", a stake of ` +
     `${stake} points, and ${payout} points back if it is right.`,
 
-  // What keeps it a game.
-  keepsTitle: "What keeps it a game",
+  // What keeps the gambling out.
+  keepsTitle: "What keeps the gambling out",
   keepsIntro: (rules: Rules) =>
     (shopShut(rules)
       ? "No money goes in or comes out, "
@@ -227,14 +239,14 @@ export const landing = {
       body: "A pick at 62% pays 1.61 times its stake: one divided by the chance, with no cut.",
     },
     limits: {
-      title: "Holds the limits you set in the game",
+      title: "Holds the limits you set",
       body: `A daily limit tightens at once and loosens ${loosensAfter(rules)}. A break can't be cut short.`,
     },
   }),
   pointsLabel: (bonus: string, topUp: string) =>
-    `A new player's balance in the game: ${bonus} points, with the free daily top-up of ` +
+    `A new player's balance: ${bonus} points, with the free daily top-up of ` +
     `${topUp} ready to claim.`,
-  pointsLabelBare: "A new player's balance in the game, with the free daily top-up ready to claim.",
+  pointsLabelBare: "A new player's balance, with the free daily top-up ready to claim.",
   fairChance: "Chance of yes",
   fairOdds: (probability: string) => `Fair odds, 1 ÷ ${probability}`,
   fairTaken: `Taken by ${APP_NAME}`,
@@ -243,19 +255,16 @@ export const landing = {
     `A pick at ${chance} has fair odds of ${odds}, one divided by the chance. ${APP_NAME} ` +
     `takes 0%, so ${stake} points pay ${payout}.`,
   limitsLabel: (lengths: string[]) =>
-    "The game's own limits: a daily limit on stakes" +
+    "The limits you can set: a daily limit on stakes" +
     (lengths.length ? `, and a break of ${list(lengths)}` : ", and a break") +
     ", which cannot be cut short once it starts.",
   breakLengths: (hours: number[]) => hours.map(breakLength),
 
   // The margin, said once, large.
   marginLabel: "What a bookmaker's margin takes",
-  // Under the figures: why a slip of many picks costs most, and the first
-  // steps for anyone who wants to stop betting.
-  marginGuides: [
-    { label: "Read why parlays cost more", guide: "why-parlays-are-a-bad-bet" },
-    { label: "Read how to stop gambling", guide: "how-to-stop-gambling" },
-  ],
+  // Under the figures: why a slip of many picks costs most. (The guide to
+  // stopping is linked from "Stop gambling", the section before this one.)
+  marginGuides: [{ label: "Read why parlays cost more", guide: "why-parlays-are-a-bad-bet" }],
   marginStatement: (figures: { legs: number; margin: string; take: string } | null) =>
     figures
       ? {
@@ -274,20 +283,25 @@ export const landing = {
           end: ".",
         },
 
-  // What moved.
-  movedTitle: (window: "day" | "week") =>
-    window === "day"
-      ? "The questions that moved in the last day"
-      : "The questions that moved in the last week",
+  // What people think will happen: the market news. Each row says one of
+  // `peopleThink`'s sentences. The title is the same for either window; the
+  // intro says who "people" are and which window the list covers. On the front
+  // page the section's heading says first what kind of thing this is (the
+  // owner: "news based on market should be clear"), then the news' own name.
+  movedTitle: (_window: "day" | "week") => "Market news: what people think will happen",
   movedIntro: (window: "day" | "week") =>
-    window === "day"
-      ? "The questions whose chance changed most since yesterday, read from the market."
-      : "The questions whose chance changed most in the past week, read from the market.",
-  movedNone: "No question's chance has changed much lately. Every move is listed on its own page.",
-  // When the moves could not be read at all, which is not "nothing moved".
-  movedUnread: "The moves could not be read just now. They are read from the market every few minutes.",
-  movedAll: "See every move",
-  movedListHead: (window: "day" | "week") => (window === "day" ? "Past day" : "Past week"),
+    "These chances come from people trading on Polymarket with real money. " +
+    (window === "day"
+      ? "Here is where they changed most since yesterday."
+      : "Here is where they changed most in the past week."),
+  movedNone:
+    "No chance has changed much lately. When one does, it is listed here and on its own page.",
+  // When the changes could not be read at all, which is not "nothing changed".
+  movedUnread:
+    "The latest chances could not be read just now. Reload in a minute and they should be back.",
+  movedAll: "See every change",
+  movedListHead: (window: "day" | "week") =>
+    window === "day" ? "Since yesterday" : "In the past week",
   movedMeta: (category: string, event: string) => `${category} · ${event}`,
 
   // Questions.
@@ -311,7 +325,7 @@ export const landing = {
     {
       question: "What does a 62% chance mean?",
       answer:
-        "The market expects yes about 62 times in 100, the way a forecaster says 62% chance " +
+        "People expect yes about 62 times in 100, the way a forecaster says 62% chance " +
         "of rain.",
       link: { label: "Read the guide to market odds", guide: "how-to-read-prediction-market-odds" },
     },
@@ -323,7 +337,7 @@ export const landing = {
     },
     {
       question: "Where can I find help if gambling is already a problem?",
-      answer: "This game is not a treatment. Free, confidential help is listed on one page.",
+      answer: `${APP_NAME} is not a treatment. Free, confidential help is listed on one page.`,
       link: { label: "Get free help", href: "/help" },
     },
   ] as {
@@ -336,8 +350,8 @@ export const landing = {
   // The close: the promise again, one fact, and the name set large.
   closeTitle: (rules: Rules) =>
     rules
-      ? `Free to play, ${rules.signup_bonus.display} points to start`
-      : "Free to play, the same points for everyone",
+      ? `Free, with ${rules.signup_bonus.display} points to start`
+      : "Free, with the same points for everyone",
   closeLine: "Nothing is taken from a pick.",
 };
 
@@ -381,13 +395,13 @@ export const help = {
       body:
         "Free online support for anyone affected by gambling, in many languages: live text " +
         "chat with an advisor, peer forums and email. Run by the UK charity Gordon Moody. " +
-        "If your country is not listed below, start here — they can point you to services near you.",
+        "If your country is not listed below, start here. They can point you to services near you.",
       href: "https://www.gamblingtherapy.org/",
       linkLabel: "gamblingtherapy.org",
     },
     {
       region: "United Kingdom",
-      name: "GamCare — National Gambling Helpline",
+      name: "GamCare: National Gambling Helpline",
       contact: "0808 8020 133",
       tel: "+448088020133",
       body: "Free to call, 24 hours a day, every day of the year. Also by live chat and WhatsApp.",
@@ -431,7 +445,7 @@ export const help = {
     "finding it has pushed aside work, study or people you care about",
   ],
   signsOutro:
-    "None of these is a diagnosis. They are just the things people who got help often wish " +
+    "None of these is a diagnosis. They are the things people who got help often wish " +
     "they had noticed sooner.",
 
   toolsTitle: "What this site can and cannot do",
@@ -446,7 +460,7 @@ export const help = {
     {
       title: "A break",
       body:
-        "Pause forecasting for " +
+        "Pause predicting for " +
         (rules ? list(rules.break_options_hours.map(duration)) : "a while") +
         ". It cannot be cut short.",
     },
@@ -459,13 +473,13 @@ export const help = {
       body: "Delete your account from the account page whenever you like. Nothing is held back.",
     },
   ],
-  toolsCta: "Open safer-play settings",
+  toolsCta: "Open limits and breaks",
 
   recoveryTitle: "If you are in recovery",
   recovery:
     "Be honest with yourself about how this feels. For some people a game like this scratches " +
     "the itch safely. For others, odds and stakes of any kind stir up the urge to bet for " +
-    "real. If that is you, this is not the right place — take a break or delete your account, " +
+    "real. If that is you, this is not the right place. Take a break or delete your account, " +
     "and talk it through with one of the services above. Stepping away from here costs you nothing.",
 };
 
@@ -476,7 +490,7 @@ export const help = {
 export const about = {
   metaDescription:
     `How ${APP_NAME} works: fair odds with no house margin, points with no cash value, real ` +
-    "questions from live prediction markets — and what was deliberately left out.",
+    "questions from live prediction markets, and what was deliberately left out.",
 
   title: "How it works",
   lede:
@@ -484,10 +498,10 @@ export const about = {
     "terms page, because the whole point is that there is no catch.",
 
   rulesTitle: "The rules",
-  rulesIntro: "The figures the game runs on, read from its live settings.",
+  rulesIntro: `The figures ${APP_NAME} runs on, read from its live settings.`,
   rulesUnavailable:
-    "The live rules could not be read just now. They are the same for everyone, and this " +
-    "table shows them again as soon as they can be read.",
+    "The live rules could not be read just now. Reload in a minute and they should be back. " +
+    "They are the same for everyone.",
   // The rules at a glance: one row each, the figure in the middle.
   ruleRows: (rules: GameRules) => [
     {
@@ -576,7 +590,7 @@ export const about = {
           {
             title: "Paying is optional, and capped",
             body:
-              "You never need to pay to play. If you want a bigger balance you can buy one: " +
+              "You never need to pay. If you want a bigger balance you can buy one: " +
               `${price(rules.shop.price_per_thousand_cents, rules.shop.currency)} per 1,000 ` +
               "points, at the same rate whatever the size of the pack, so there is no reason " +
               "to buy more than you came for. No account can spend more than " +
@@ -589,8 +603,8 @@ export const about = {
     {
       title: "Prices are fair",
       body:
-        "If the market puts a chance at 40%, a right forecast returns 2.5 times the stake: " +
-        "1 ÷ 0.40. That is the whole formula. On average a forecast is worth exactly what " +
+        "If the market puts a chance at 40%, a right prediction returns 2.5 times the stake: " +
+        "1 ÷ 0.40. That is the whole formula. On average a prediction is worth exactly what " +
         "was staked on it, so over time your points track how good your judgement is.",
     },
     {
@@ -610,7 +624,7 @@ export const about = {
             "the market puts beyond those is priced at the nearer one. "
           : "The longest price a slip can carry is capped, and so is a single pick's: a " +
             "question the market has all but settled is priced at a set floor or ceiling. ") +
-        "Without that the quickest way up the leaderboard would be a lottery ticket, and " +
+        "Without that the quickest way up the ranking would be a lottery ticket, and " +
         "this is not a lottery.",
     },
     {
@@ -620,10 +634,11 @@ export const about = {
         "question, that pick is treated as though it was never on the slip and the rest stand.",
     },
     {
-      title: "The leaderboard is for bragging",
+      title: "The ranking is for bragging",
       body:
-        "It ranks settled forecasts each month and shows players by a single initial. There " +
-        "are no prizes. Prizes are the thing that turns a game into a reason to chase.",
+        "It ranks settled predictions each month and shows each player as an initial and a " +
+        "short code. There are no prizes. Prizes are the thing that turns a game into a " +
+        "reason to chase.",
     },
   ],
 
@@ -644,7 +659,7 @@ export const about = {
     {
       key: "When",
       value: "Dated",
-      body: "The pages of questions and moves say when their prices were read, in UTC.",
+      body: "The pages of questions and changes say when their prices were read, in UTC.",
     },
   ],
   source:
@@ -696,19 +711,19 @@ export const about = {
       title: "Workers",
       body:
         "Scheduled jobs discover markets, sync prices, settle results and roll up the " +
-        "leaderboard. A lease in the database keeps several replicas from doing the same work twice.",
+        "ranking. A lease in the database keeps several replicas from doing the same work twice.",
     },
     {
-      title: "Safer-play rules",
+      title: "Limits and breaks",
       body:
-        "Limits and breaks are checked under a row lock in the same transaction that places a " +
-        "forecast, so two requests arriving together cannot both slip through.",
+        "Both are checked under a row lock in the same transaction that saves a prediction, " +
+        "so two requests arriving together cannot both slip through.",
     },
     {
       title: "Tests",
       body:
         "More than five hundred automated tests cover pricing, settlement, sign-in, throttling " +
-        "and the safer-play rules, alongside schema invariants checked in SQL.",
+        "and the limits and breaks, alongside schema invariants checked in SQL.",
     },
   ],
   buildRepo: "Read the source on GitHub",
@@ -724,29 +739,29 @@ export type Source = { label: string; href: string };
 export const mission = {
   metaTitle: "Our mission",
   metaDescription:
-    `Why ${APP_NAME} exists: to keep the pleasure of forecasting and remove the money, ` +
+    `Why ${APP_NAME} exists: to keep the pleasure of predicting and remove the money, ` +
     "the hidden margin and the tricks that make gambling harmful. What we do, and what we will not.",
 
   eyebrow: "Our mission",
   title: "Keep the game. Lose the gambling.",
   lede:
-    `${APP_NAME} exists so that calling an outcome — having a view, committing to it, ` +
-    "finding out whether you were right — is something anyone can enjoy without putting " +
+    `${APP_NAME} exists so that calling an outcome (having a view, committing to it, ` +
+    "finding out whether you were right) is something anyone can enjoy without putting " +
     "their money or their peace of mind on the table.",
 
   beliefsTitle: "What we believe",
   beliefs: [
     {
-      title: "Forecasting is worth enjoying",
+      title: "Predicting is worth enjoying",
       body:
         "Guessing what happens next is one of the oldest games there is, and one of the few " +
         "that makes you better at thinking. It rewards paying attention, changing your mind " +
-        "and being honest about what you do not know. None of that needs money.",
+        "and admitting what you do not know. None of that needs money.",
     },
     {
-      title: "The harm is in the design, not the person",
+      title: "The harm is in the design",
       body:
-        "Betting products are built — carefully, by capable people — to keep someone playing " +
+        "Betting products are built by capable people to keep someone playing " +
         "past the point they meant to stop: a fee folded into every price, offers with a " +
         "clock on them, streaks that punish a day off. People hurt by them are not weak. " +
         "They are outmatched.",
@@ -755,8 +770,8 @@ export const mission = {
       title: "An alternative has to be good",
       body:
         "Telling people to stop is not a plan. Something to do instead only works if it is " +
-        "worth choosing for its own sake — real questions, live prices, a record that means " +
-        "something — and if it is free of the things that do the damage.",
+        "worth choosing for its own sake (real questions, live prices, a record that means " +
+        "something) and if it is free of the things that do the damage.",
     },
   ],
 
@@ -770,6 +785,8 @@ export const mission = {
       figure: "1.2%",
       unit: "",
       what: "of the world's adults have a gambling disorder.",
+      who: "Adults around the world",
+      when: "December 2024",
       source: 0,
     },
     {
@@ -777,23 +794,38 @@ export const mission = {
       figure: "80",
       unit: "million",
       what: "adults live with gambling disorder or problematic gambling.",
+      who: "Adults around the world",
+      when: "2024",
       source: 1,
     },
     {
       qualifier: "Close to",
       figure: "450",
       unit: "million",
-      what: "adults are at some risk of harm.",
+      what: "adults gamble at some level of risk, an extrapolation from surveys that includes the 80 million.",
+      who: "Adults around the world",
+      when: "2024",
       source: 1,
     },
     {
       qualifier: "Approaching",
       figure: "$700",
       unit: "billion",
-      what: "a year lost to gambling by 2028, in US dollars, as the commission expects.",
+      what: "a year lost to gambling by 2028, in US dollars, in a projection the commission reports.",
+      who: "Money lost to gambling, worldwide",
+      when: "Projected for 2028",
       source: 1,
     },
   ],
+  // The two headcounts of the Lancet commission, drawn side by side from zero.
+  scaleBars: {
+    title: "Around 80 million adults live with gambling disorder, and an estimated 450 million gamble at some level of risk",
+    unit: "Adults around the world, in millions",
+    items: [
+      { label: "Live with gambling disorder or problematic gambling", value: 80, printed: "80 million" },
+      { label: "At some risk (includes the 80 million)", value: 450, printed: "450 million" },
+    ],
+  },
   scaleBy: [
     "The World Health Organization's estimate",
     "A commission in The Lancet Public Health, 2024",
@@ -805,7 +837,7 @@ export const mission = {
   ],
   scaleSources: [
     {
-      label: "World Health Organization — Gambling fact sheet (December 2024)",
+      label: "World Health Organization, Gambling fact sheet (December 2024)",
       href: "https://www.who.int/news-room/fact-sheets/detail/gambling",
     },
     {
@@ -833,10 +865,10 @@ export const mission = {
           : ""),
     },
     {
-      title: "Honest numbers",
+      title: "Exact numbers",
       body:
         "Odds here are exactly one divided by the probability, with nothing taken out. Every " +
-        "forecast shows the chance it comes in beside what it would pay, and a reality " +
+        "prediction shows the chance it is right beside what it would pay, and a reality " +
         "check shows your own record alongside what it would have cost at a bookmaker.",
     },
     {
@@ -849,8 +881,8 @@ export const mission = {
     {
       title: "Things worth reading",
       body:
-        "Plain-English guides to how odds, margins and prediction markets really work, and " +
-        "to stepping back from gambling — written carefully, with their sources listed. " +
+        "Plain-English guides to how odds, margins and prediction markets work, and " +
+        "to stepping back from gambling. Each one lists its sources. " +
         "Anyone with an account can write too, and everything is read before it is published.",
     },
     {
@@ -883,26 +915,26 @@ export const mission = {
   forBody: [
     "People who enjoy calling sport, politics or markets and would rather not lose money " +
     "doing it. People cutting down who want somewhere for the same itch to go. People who " +
-    "are simply curious how odds work, and would like to understand a margin before they " +
+    "are curious how odds work, and would like to understand a margin before they " +
     "ever meet one.",
   ],
   notForTitle: "And who it is not for",
   notForBody: [
     "Anyone under 18. And anyone for whom odds and stakes of any kind stir up the urge to " +
     "bet for real. If that is you, the kindest thing this site can do is point you to " +
-    "people who can help — and step out of the way.",
+    "people who can help, and step out of the way.",
   ],
   notForLink: "Free, confidential help",
 
   measureTitle: "How we will know it is working",
   measureIntro:
-    "Not by how long people stay. Nothing here counts that, on purpose. We would call it " +
+    "Nothing here counts how long people stay, on purpose. We would call it " +
     "a success when:",
   measures: [
-    "someone who was about to place a bet makes a forecast here instead, and that is enough;",
+    "someone who was about to place a bet makes a prediction here instead, and that is enough;",
     "someone reads how a bookmaker's margin multiplies across an accumulator and never " +
     "builds one again;",
-    "someone sets a limit, takes a break, or closes their account, and it simply works;",
+    "someone sets a limit, takes a break, or closes their account, and it works;",
     "someone opens the help page and makes the call.",
   ],
 
@@ -917,9 +949,9 @@ export const mission = {
     "part. Their guesses ranged widely. The one in the middle, with as many guesses above " +
     "it as below, was 1,207 pounds. The ox weighed 1,198.",
     "The report called that guess “the middlemost estimate”. It is the oldest demonstration " +
-    "of something that still surprises people: ask enough of them an honest question, take " +
+    "of something that still surprises people: ask enough of them one question, take " +
     "the middle of their answers, and you will usually be closer than almost any one of " +
-    "them. Later studies found that it does not take money to work — only people who are " +
+    "them. Later studies found that it does not take money to work, only people who are " +
     "trying to be right. That is the idea this site is built on.",
   ],
   // The report's three figures, drawn as a small display beside the story.
@@ -954,18 +986,18 @@ export const mission = {
 
   paidTitle: "How it is paid for",
   paid: (rules: Rules, donations: boolean) => [
-    "Not by advertising, and not by the gambling industry: no sponsorship, no affiliate " +
+    "No advertising, and nothing from the gambling industry: no sponsorship, no affiliate " +
     "links, no selling of data. Those are the usual ways a site like this earns its keep, " +
     "and each of them would put it on the wrong side of the people it is for.",
     selling(rules) || donations
       ? "That leaves the people who use it. " +
         (selling(rules) && donations
-          ? "You can donate, or buy extra points to play with."
+          ? "You can donate, or buy extra points."
           : selling(rules)
-            ? "You can buy extra points to play with."
+            ? "You can buy extra points."
             : "You can donate.") +
         " Nobody has to, the game is the same either way, and what comes in goes on servers " +
-        "and the time it takes to keep the place honest."
+        "and the time it takes to keep the place running."
       : "For now that leaves the person who built it, who pays the bills. If that changes, " +
         "this page and the support page will say so before anything is asked of you.",
   ],
@@ -977,7 +1009,7 @@ export const mission = {
     "does what this page says. It is run independently and takes no money from the gambling " +
     "industry.",
 
-  ctaPlay: "Start playing — no sign-up",
+  ctaPlay: "Make a prediction",
   ctaRead: "Read the guides",
   ctaHelp: "Worried about gambling?",
 };
@@ -1006,10 +1038,10 @@ export const privacy = {
   sections: [
     {
       id: "guest",
-      title: "If you play as a guest",
+      title: "If you are a guest",
       body: [
         "A guest account is a random identifier kept in a cookie in your browser, with your " +
-        "points and your forecasts stored against it. There is no name and no email. Clear " +
+        "points and your predictions stored against it. There is no name and no email. Clear " +
         "the cookie and the account is unreachable.",
       ],
     },
@@ -1020,7 +1052,7 @@ export const privacy = {
         "Your email address, used only to sign in. Nothing on this site sends email, so the " +
         "address is never written to and never verified.",
         "Your password, stored only as an Argon2id hash. Nobody who runs the site can read it.",
-        "The display name you choose, your forecasts and points, any limits or breaks you " +
+        "The display name you choose, your predictions and points, any limits or breaks you " +
         "set, messages you send through the account page, and articles you write.",
       ],
     },
@@ -1028,16 +1060,17 @@ export const privacy = {
       id: "visible",
       title: "What other people can see",
       body: [
-        "The leaderboard shows the first letter of your display name and nothing else. If " +
-        "you publish an article, your display name appears on it as the byline. Everything " +
-        "else is private to you and to the person who runs the site.",
+        "The ranking shows the first letter of your display name and a four-character code " +
+        "that changes every month, and nothing else. If you publish an article, your " +
+        "display name appears on it as the byline. Everything else is private to you and to " +
+        "the person who runs the site.",
       ],
     },
     {
       id: "cookies",
       title: "Cookies and your browser",
       body: [
-        "Two cookies, both set when you start playing: one that holds your session and " +
+        "Two cookies, both set when you start as a guest or sign in: one that holds your session and " +
         "cannot be read by scripts, and one that says only that you are signed in, so the " +
         "page can show the right links. Your session-reminder setting is kept in your " +
         "browser and never sent anywhere.",
@@ -1074,7 +1107,7 @@ export const privacy = {
         "Payments are taken by Stripe, on Stripe's own page. Your card details go to Stripe " +
         "and never reach this site; what Stripe does with them is covered by Stripe's " +
         "privacy policy. When a purchase is started, Stripe is sent the amount and a random " +
-        "reference for it — not your name, your email address or your account.",
+        "reference for it, not your name, your email address or your account.",
         "This site keeps a record of each purchase: the amount, the date, how many points it " +
         "was for, and Stripe's reference. That record is kept even if you delete your " +
         "account, because it is a financial record and may be needed for a refund or for " +
@@ -1090,8 +1123,8 @@ export const privacy = {
         "You can change your display name, withdraw or delete anything you have written, and " +
         "delete your account, all from the account page. Deleting an account takes effect " +
         "at once: your email, password, name, messages and articles are removed. Your past " +
-        "forecasts remain as anonymous entries, because other people's results and the " +
-        "season's standings were worked out from them.",
+        "predictions remain as anonymous entries, because other people's results and the " +
+        "month's ranking were worked out from them.",
       ],
     },
     {
@@ -1132,25 +1165,25 @@ export const asOf = {
   // Printed as "As of <the time>. Dates and times are in UTC."
   label: "As of",
   zone: "Dates and times are in UTC.",
-  looking: "That is a while ago. Newer figures are being fetched.",
-  gaveUp: "Newer figures could not be fetched just now.",
+  looking: "That is a while ago. Newer figures are loading.",
+  gaveUp: "Newer figures could not be read just now. Reload in a minute and they should be back.",
 };
 
 /** Shown inside a link to a question while its page is on the way: the first
  * after half a second, the second only if it is still not there after six. */
-export const FETCHING = "Fetching…";
-export const FETCHING_SLOWLY = "The server was resting. This can take up to a minute.";
+export const FETCHING = "Loading…";
+export const FETCHING_SLOWLY = "This is taking longer than usual. It can take up to a minute.";
 
 export const movesPage = {
-  metaTitle: "What moved: the biggest changes in prediction market odds",
+  metaTitle: "What people think: the biggest changes in prediction market odds",
   metaDescription:
-    "The questions whose chances changed most over the last day and week, and from what to " +
-    "what. Results being settled are left out. No tips, and nothing to bet.",
+    "What people trading on a real prediction market think will happen, and where that " +
+    "changed most in the last day and week. No tips, and nothing to bet.",
 
-  title: "What moved",
+  title: "What people think will happen",
   lede:
-    "The questions whose chance of yes changed most in the last day and the last week, " +
-    "read from Polymarket.",
+    "The questions whose chance changed most in the last day and the last week. The " +
+    "chances come from people trading on Polymarket with real money.",
   notATipLine: "Each change is reported here, not explained, and none of it is a tip.",
   // Over each list: when its "then" is, a day or a week before the change
   // figures were read. "Now" is the page's own time, in its "As of" line.
@@ -1159,41 +1192,42 @@ export const movesPage = {
   dayTitle: "In the last day",
   weekTitle: "In the last week",
   count: (shown: number) =>
-    shown === 1 ? "1 question, the largest move first" : `${shown} questions, the largest move first`,
+    shown === 1 ? "1 question" : `${shown} questions, the biggest change first`,
   windowWords: { day: "in a day", week: "in a week" },
   // A move whose own figure was read at another time than the rest of the
   // list, so its "then" is another moment: its own start.
   rowFrom: (start: string) => `Measured from ${start}`,
   emptyDay: (size: string) =>
-    `Nothing has moved by ${size} percentage points or more in the last day.`,
+    `No chance has changed by ${size} percentage points or more in the last day.`,
   emptyWeek: (size: string) =>
-    `Nothing has moved by ${size} percentage points or more in the last week.`,
+    `No chance has changed by ${size} percentage points or more in the last week.`,
   unavailable:
-    "The figures could not be fetched just now, or are being read again. That takes a " +
-    "minute or two. The rest of the site is unaffected.",
+    "The chances could not be read just now. Reload in a minute or two and they should be " +
+    "back. The rest of the site still works.",
 
   keyTitle: "How to read a row",
   keyThen: "then",
   keyNow: "now",
   key: [
-    "Hollow is where the chance of yes stood at the start; filled is where it is now.",
-    "Every row has the same track from 0% to 100%, so a longer arrow is a bigger move.",
+    "The hollow mark is the chance people gave then. The filled mark is the chance they give now.",
+    "Every row has the same track from 0% to 100%, so a longer arrow is a bigger change.",
   ],
 
-  rulesTitle: "What counts as a move",
+  rulesTitle: "What counts as a change",
   rules: (day: string, week: string, hours: number, margin: string) => [
     `At least ${day} percentage points in a day, or ${week} in a week.`,
     `Open questions only, more than ${hours} hours before they close.`,
     `None within ${margin} percentage points of 0% or 100%: that is a result arriving.`,
-    "From where it stood then to its price now, so a move that came back is not listed.",
+    "From the chance then to the chance now, so a change that came back is not listed.",
   ],
 
-  notATipTitle: "A move is not a tip",
+  notATipTitle: "A change is not a tip",
   notATip: [
-    "A price moves when the people trading change their minds, or when one large trade " +
-      "pushes it. Sometimes that is news arriving. Sometimes it is one opinion in a thin market.",
-    "This page cannot tell you which, and neither can anyone who says they can. Some moves " +
-      "hold and many drift back. Nothing here says what happens next.",
+    "A chance changes when the people trading change their minds, or when one large trade " +
+      "pushes the price. Sometimes that is news arriving. Sometimes it is one opinion in a " +
+      "market with few traders.",
+    "This page cannot tell you which, and neither can anyone who says they can. Some " +
+      "changes hold and many drift back. Nothing here says what happens next.",
   ],
 
   allLink: "Browse every question",
@@ -1223,7 +1257,7 @@ export const questionsPage = {
   others: "Other questions",
   // Where a family's questions differ, read aloud in its heading.
   slot: "…",
-  unavailable: "The list of questions could not be fetched just now. Try again in a minute or two.",
+  unavailable: "The list of questions could not be read just now. Reload in a minute and it should be back.",
   empty: "There are no questions to list yet. They are read from the market every hour.",
   count: (shown: number) => (shown === 1 ? "1 question" : `${shown} questions`),
 
@@ -1265,8 +1299,8 @@ export const questionPage = {
     unfollowed: "No longer followed",
   },
   states: {
-    open: (closes: string) => `Forecasts close on ${closes}.`,
-    closed: (when: string) => `Closed to forecasts on ${when}, and waiting for its result.`,
+    open: (closes: string) => `Predictions close on ${closes}.`,
+    closed: (when: string) => `Closed to predictions on ${when}, and waiting for its result.`,
     resolved: (when: string) => `Settled on ${when}.`,
     void: "Its source called it off, so nobody was right or wrong about it.",
     unfollowed: (when: string) => `The price shown is the last one ${APP_NAME} read, on ${when}.`,
@@ -1274,7 +1308,7 @@ export const questionPage = {
   lastPrice: "Last price",
   answerWord: "was the answer",
 
-  changesTitle: "How it has changed",
+  changesTitle: "What people thought before",
   // Each over a track: "In the last day 97% → 22%", from where it stood then
   // to the price at the top of the page.
   windows: { day: "In the last day", week: "In the last week" },
@@ -1313,13 +1347,13 @@ export const questionPage = {
     own: `The chance of yes as ${APP_NAME} recorded it, with gaps where it was not running.`,
     none: "There is no price history to show for this question.",
   },
-  chartScale: "The scale is always 0% to 100%, so a small move looks small.",
+  chartScale: "The scale is always 0% to 100%, so a small change looks small.",
 
   meaningTitle: "What the number means",
   meaning: {
-    live: (inHundred: string, band: string) => `The market gives yes ${inHundred} in 100: ${band}.`,
+    live: (inHundred: string, band: string) => `People give yes ${inHundred} in 100: ${band}.`,
     last: (inHundred: string, band: string) =>
-      `At its last price, the market gave yes ${inHundred} in 100: ${band}.`,
+      `At its last price, people gave yes ${inHundred} in 100: ${band}.`,
     fewerThanOne: "fewer than 1",
     moreThan99: "more than 99",
     // For a price held on the game's band, which says only "1% or less".
@@ -1346,14 +1380,14 @@ export const questionPage = {
     estimate:
       "That is an estimate by the people trading, weighted by their money. It is not " +
       "knowledge, and it can stay wrong for a long time.",
-    closed: "Forecasts are closed while the market waits for the result.",
+    closed: "Predictions are closed while the market waits for the result.",
     resolved: (outcome: string) => `The answer was ${outcome}.`,
     resolvedRange: (low: string, high: string) =>
       `In its last week of trading, the market's chance of yes ran between ${low} and ${high}.`,
     // When its figures cover less than that week (see rangeSince).
     resolvedRangeFrom: (from: string, low: string, high: string) =>
       `From ${from} to its result, the market's chance of yes ran between ${low} and ${high}.`,
-    void: "Its source cancelled it, so there is no answer to measure a forecast against.",
+    void: "Its source cancelled it, so there is no answer to measure a prediction against.",
     unfollowed: `${APP_NAME} no longer reads this market, so the figures above are the last it saw.`,
   },
   meaningLink: "How to read prediction market odds",
@@ -1362,33 +1396,33 @@ export const questionPage = {
   decidedIntro: "In the market's own words.",
   decidedMore: "Read the rest of the rules",
 
-  playTitle: "Your own forecast",
+  playTitle: "What do you think is going to happen?",
   playBody:
     "Say what you think with points instead of money. The points are free, and there is " +
     "nothing else to win or lose.",
-  playCta: "Make a forecast",
+  playCta: "Make a prediction",
   // Shown in that panel when the game's price for this question sits on the
   // edge of its band and so differs from the market's figure above. Every
   // figure in it prints as the game prints a chance.
   playBand: (low: string, high: string, yes: string, no: string) =>
-    `The game prices every pick between ${low} and ${high}, so here yes is at ${yes} and no at ${no}.`,
+    `${APP_NAME} prices every pick between ${low} and ${high}, so here yes is at ${yes} and no at ${no}.`,
 
   // Under the line that dates the page, when the chance shown is the
   // market's own last reading and that is a while older than the page.
   readingAt: (when: string) => `The chance shown is the market's latest reading, from ${when}.`,
-  movesLink: "See what else moved",
+  movesLink: "See what else changed",
 };
 
 export const articlesPage = {
-  metaTitle: "Articles on odds, prediction markets and quitting gambling",
+  metaTitle: "Guides to odds, prediction markets and quitting gambling",
   metaDescription:
-    "Plain-English guides to how betting odds and prediction markets really work, and to " +
-    "stepping back from gambling — with sources, and no affiliate links.",
+    "Plain-English guides to how betting odds and prediction markets work, and to " +
+    "stepping back from gambling, with sources and no affiliate links.",
 
   // The page's name, the word the header and every guide's trail use for it.
   title: "Guides",
   lede:
-    "How odds and prediction markets really work, and how to step back from gambling when " +
+    "How odds and prediction markets work, and how to step back from gambling when " +
     "it stops being fun. Each guide lists its sources at the end.",
 
   // The way in for somebody new: the first guide shown large, the next two
@@ -1420,13 +1454,18 @@ export const articlesPage = {
         "What they are, what a price means, and how the real-money and play-money kinds differ.",
     },
     odds: {
-      title: "How odds really work",
+      title: "How odds work",
       blurb:
         "Where a bookmaker's margin sits, why it multiplies, and what your mind does with a near miss.",
     },
     "stepping-back": {
       title: "Stepping back from gambling",
       blurb: "Practical steps, the tools that block betting, and the people who can help.",
+    },
+    // The round 2 group; its words are `gamblingGuides` below.
+    "what-gambling-does": {
+      title: "What gambling does",
+      blurb: "What it costs, how it works on the brain, and where else it now turns up.",
     },
   },
 
@@ -1437,7 +1476,7 @@ export const articlesPage = {
 
   writeTitle: "Have something worth saying?",
   writeBody:
-    "Anyone with an account can write here — what worked, what did not, what you wish you " +
+    "Anyone with an account can write here: what worked, what did not, what you wish you " +
     "had known sooner. Everything is read by a person before it is published.",
   writeCta: "Write an article",
 
@@ -1452,13 +1491,17 @@ export const articlesPage = {
 // Support
 // ---------------------------------------------------------------------------
 
+const DONATE_TERMS =
+  "A coffee buys nothing here: no points, no perks, no badge. Payment is taken by Stripe on " +
+  "Stripe's page, which shows the amount before you pay, and this site never sees your card.";
+
 export const support = {
   metaTitle: `Support ${APP_NAME}`,
   metaDescription:
     `How ${APP_NAME} is paid for: no advertising and no gambling money, only optional ` +
     "support from the people who use it. What your money does, and the limits on taking it.",
 
-  title: "Keeping this going",
+  title: "Support Middlemost",
   lede:
     "There is no advertising here and no money from gambling companies. That is the point of " +
     "the place, and it means the bills are paid by the person who built it and by the " +
@@ -1471,7 +1514,7 @@ export const support = {
 
   nothingYet:
     "Right now there is nothing to pay for: donations are not open and nothing is for sale. " +
-    "If that changes, this page will say so first, and the game will stay free either way.",
+    `If that changes, this page will say so first, and ${APP_NAME} will stay free either way.`,
 
   costsTitle: "What the money is for",
   costs: [
@@ -1482,12 +1525,15 @@ export const support = {
     "need an advertiser.",
   ],
 
-  donateTitle: "Donate",
-  donateBody:
-    "The simplest way to help. A donation buys nothing — no points, no perks, no badge — it " +
-    "just helps this continue. Payment is taken by Stripe on Stripe's page, which shows the " +
-    "amount before you pay, and this site never sees your card.",
-  donateCta: "Donate",
+  // "Buy me a coffee" on the button, with one plain sentence on what it pays
+  // for (donatePays), then what it does not buy and who takes the payment
+  // (donateTerms). donateBody is the two together, for a page that prints one
+  // paragraph.
+  donateTitle: DONATE_LABEL,
+  donatePays: DONATE_PAYS,
+  donateTerms: DONATE_TERMS,
+  donateBody: `${DONATE_PAYS} ${DONATE_TERMS}`,
+  donateCta: DONATE_LABEL,
   donateNote: "Opens Stripe's secure payment page.",
   donatePayee: (name: string) =>
     `Stripe's page will name ${name} as who you are paying. That is the account of the ` +
@@ -1497,31 +1543,30 @@ export const support = {
   pointsBody: (rules: GameRules) =>
     `You never need to: everyone starts with ${rules.signup_bonus.display} points and gets ` +
     `${rules.daily_topup.display} more every day, free. But if you would like a bigger ` +
-    "balance to play with you can buy one, and the money goes to keeping the site running.",
+    "balance you can buy one, and the money goes to keeping the site running.",
   pointsPriceLabel: "Packs",
-  pointsPack: (pointsDisplay: string, cost: string) => `${pointsDisplay} points — ${cost}`,
+  pointsPack: (pointsDisplay: string, cost: string) => `${pointsDisplay} points for ${cost}`,
   pointsTermsTitle: "The terms, in full",
   pointsTerms: (rules: GameRules) => [
     "Points have no cash value. They cannot be cashed out, transferred or exchanged for " +
     "anything, whether they were bought or free. You are paying to support the site and " +
-    "to have more to play with, and for nothing else.",
+    "to have more points, and for nothing else.",
     "One price per point. A bigger pack is never cheaper per point, so there is no reason " +
     "to buy more than you want.",
     `No account can spend more than ${price(rules.shop.monthly_cap_cents, rules.shop.currency)} ` +
     "in a calendar month. You can set a lower limit of your own, down to zero, which closes " +
     "the shop for you. Lowering it takes effect at once; raising it takes a day.",
-    "Nothing is sold to anyone on a break, and buying points does not raise a daily " +
-    "forecast limit.",
+    "Nothing is sold to anyone on a break, and buying points does not raise a daily limit.",
     `You must be ${rules.shop.min_age} or over and have an account.`,
   ],
   pointsCta: "Buy points",
-  pointsCtaNote: "On your account page, in the game.",
+  pointsCtaNote: "On your account page.",
 
   cautionTitle: "If buying points starts to feel like chasing",
   cautionBody:
     "Running out and wanting to win it back is the feeling this site was built to get people " +
     "away from. If you notice it here, treat it as a signal rather than a plan: set your " +
-    "spending limit to zero on the Safer play page, and let the free points be enough. And " +
+    "spending limit to zero under Limits and breaks, and let the free points be enough. And " +
     "if it is a feeling you know from somewhere else,",
   cautionLink: "there is free, confidential help.",
 
@@ -1542,11 +1587,11 @@ export const support = {
       cta: "Write an article",
     },
     {
-      title: "Tell one person",
+      title: "Tell others about us",
       body:
         "Somebody you know likes calling elections or the price of Bitcoin, or is trying to " +
-        "bet less. A link from a friend does more than any advertisement this site will " +
-        "never buy.",
+        "bet less. A link from a friend does more than any advertisement, and this site " +
+        "buys none.",
       href: "/",
       cta: "Go to the front page",
     },
@@ -1573,4 +1618,525 @@ export const notFoundPage = {
     "on one page.",
   questionsLink: "See every question",
   homeLink: "Go to the front page",
+};
+
+// ---------------------------------------------------------------------------
+// The market news, said as people talk (round 2)
+//
+// The owner: "news based on market should be clear. people think this." So a
+// change in a chance is a sentence somebody would say: "People now give this
+// a 44% chance. Yesterday it was 16%." The figures are passed in as the page
+// prints them (lib/viz.ts: pct, pctHeld, printedChange), and a change is
+// never written in "points": points are what a player holds.
+//
+// "People" are the people trading on Polymarket. A page that uses these
+// sentences says so once (`who`, or its own intro).
+// ---------------------------------------------------------------------------
+
+/** A printed chance said aloud: "≤1%" is "1% or less", "<0.1%" is "less than 0.1%". */
+function spoken(figure: string): string {
+  const bare = figure.replace(/^[<>≤≥]/, "");
+  if (figure.startsWith("≤")) return `${bare} or less`;
+  if (figure.startsWith("≥")) return `${bare} or more`;
+  if (figure.startsWith("<")) return `less than ${bare}`;
+  if (figure.startsWith(">")) return `more than ${bare}`;
+  return figure;
+}
+
+/** "a 44% chance", "an 8% chance", "a 1% chance or less", "less than a 0.1% chance". */
+function aChance(figure: string): string {
+  const bare = figure.replace(/^[<>≤≥]/, "");
+  const chance = `${articleFor(bare).toLowerCase()} ${bare} chance`;
+  if (figure.startsWith("≤")) return `${chance} or less`;
+  if (figure.startsWith("≥")) return `${chance} or more`;
+  if (figure.startsWith("<")) return `less than ${chance}`;
+  if (figure.startsWith(">")) return `more than ${chance}`;
+  return chance;
+}
+
+const THEN = { day: "Yesterday", week: "A week ago" } as const;
+
+export const peopleThink = {
+  // The name of the news: the front page's section and the page of changes.
+  title: "What people think will happen",
+  // Who "people" are, for a page that does not say it in its own intro.
+  who: "The chances come from people trading on Polymarket with real money.",
+
+  // "People now give this a 44% chance."
+  now: (now: string) => `People now give this ${aChance(now)}.`,
+  // "Yesterday it was 16%." / "A week ago it was 16%."
+  was: (was: string, window: "day" | "week") => `${THEN[window]} it was ${spoken(was)}.`,
+  // For a change measured from another moment: "On Nov 27, 14:00 it was 16%."
+  wasOn: (was: string, when: string) => `On ${when} it was ${spoken(was)}.`,
+
+  // The row's sentence: "People now give this a 44% chance. Yesterday it was 16%."
+  changed: (now: string, was: string, window: "day" | "week") =>
+    `People now give this ${aChance(now)}. ${THEN[window]} it was ${spoken(was)}.`,
+  changedSince: (now: string, was: string, when: string) =>
+    `People now give this ${aChance(now)}. On ${when} it was ${spoken(was)}.`,
+  // When the two figures print the same.
+  unchanged: (now: string, window: "day" | "week") =>
+    `People give this ${aChance(now)}, the same as ${THEN[window].toLowerCase()}.`,
+  // Where a sentence does not fit (a narrow row, a caption): "44% now, 16% yesterday".
+  short: (now: string, was: string, window: "day" | "week") =>
+    `${now} now, ${was} ${THEN[window].toLowerCase()}`,
+
+  // The direction in words, so it is never read from an arrow or a colour alone.
+  likelier: {
+    up: "More likely than before",
+    down: "Less likely than before",
+    flat: "No change",
+  },
+
+  // A question that has closed or been resolved: its last reading.
+  last: (last: string) => `At the last reading, people gave this ${aChance(last)}.`,
+};
+
+// ---------------------------------------------------------------------------
+// The front page, round 2: the sections the owner asked for after seeing the
+// redesign live. Builders import these keys; the round 2 copy deck says what
+// each one is for. The hero's h1 and lede, the three steps' lines, the market
+// news, the margin, the questions and the close stay in `landing`.
+// ---------------------------------------------------------------------------
+
+export const home = {
+  // ----- hero ---------------------------------------------------------------
+  // Under the h1 (landing.headline) and the one sentence on what the site is
+  // (landing.lede): the question, then the main button (t.navStart) with
+  // landing.heroSecondary beside it and the age line (t.adultsConfirm).
+  heroQuestion: "What do you think is going to happen?",
+
+  // ----- a prediction in three steps ------------------------------------------
+  // Each step's title and line: landing.steps(rules, chance).
+  steps: {
+    title: "A prediction in three steps",
+    // A small caption over each panel: what the fragment is.
+    panels: ["Questions", "Your pick", "Your slip"],
+    // When the live questions cannot be read, the panels show a worked example
+    // instead, marked once. Never an error message in a panel.
+    exampleTag: "An example",
+    exampleNote:
+      "The live questions could not be read just now, so this is an example with made-up " +
+      "figures. Reload in a minute for the real ones.",
+    // The example as data, so every figure a panel prints goes through the
+    // same arithmetic as a live question (lib/viz.ts). Weather on purpose:
+    // nobody will take it for news about a real election or a real price.
+    example: {
+      stake: 100,
+      category: "Weather",
+      questions: [
+        { question: "Will it rain in Milan tomorrow?", yes: 0.62 },
+        { question: "Will it snow in Milan before January?", yes: 0.18 },
+        { question: "Will tomorrow be warmer than today?", yes: 0.45 },
+      ],
+    },
+    // A picture's spoken label in the example state: "An example. <the label>".
+    exampleLabel: (label: string) => `An example. ${label}`,
+  },
+
+  // ----- the brain on gambling ------------------------------------------------
+  // The explainers are not games: nothing in them is staked, spun or won. The
+  // simulations builder fills in every figure from the writers' evidence
+  // sheet and names its source under each one; nothing here states a number.
+  // A title that makes a claim holds only while that sheet carries it.
+  brain: {
+    title: "The brain on gambling: how it works",
+    lede:
+      "Gambling products use a few things the human brain does anyway. Three of them are " +
+      "taken apart here, each with the research behind it.",
+    notAGame: "These are explanations. Nothing here can be staked, spun or won.",
+    // The three explainers as a short list beside the one shown (the front
+    // page shows one at a time on a wide screen): the list's spoken name,
+    // and what each button opens.
+    tabsLabel: "The three explainers",
+    tabs: {
+      edge: "See the house edge",
+      nearMiss: "See the near miss",
+      random: "See random wins",
+    },
+    // For any picture that tells the science more simply than the paper does.
+    simplified: "This picture is simpler than the science. The guide has the full account.",
+    again: "Run it again",
+    source: (label: string) => `Source: ${label}`,
+    figuresOpen: "Show the figures",
+    figuresCaption: (title: string) => `The figures behind: ${title}`,
+    // The guide the explainers are drawn from, and the paper behind each
+    // picture under a short name. Every link is one of that guide's sources.
+    guideHref: "/articles/how-gambling-hacks-the-brain",
+    sources: {
+      harrigan: {
+        label: "Harrigan and Dixon, 2009, Journal of Gambling Issues",
+        href: "https://doi.org/10.4309/jgi.2009.23.5",
+      },
+      clark: {
+        label: "Clark and others, 2009, Neuron",
+        href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2658737/",
+      },
+      pisklak: {
+        label: "Pisklak, Yong and Spetch, 2020, Journal of Gambling Studies",
+        href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7214505/",
+      },
+      james: {
+        label: "James, O'Malley and Tunney, 2016, Frontiers in Psychology",
+        href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4735408/",
+      },
+    },
+
+    sims: {
+      // The house edge over many bets. Its arithmetic is shown in one line.
+      // Amounts are money in the reader's words ("$10"), never points.
+      edge: {
+        kicker: "A simulation",
+        title: "The house edge always arrives",
+        what: "The same small edge, taken from every bet.",
+        // The figures, all from one paper (sources.harrigan): three versions
+        // of one video slot, by the share of the money bet that each pays
+        // back; a spin about every 3 seconds, which is 1,200 an hour; and
+        // the paper's own $1 a spin. The 40 players are the picture's choice.
+        versions: [0.962, 0.925, 0.85],
+        bets: 1200,
+        stake: 1,
+        secondsPerBet: 3,
+        players: 40,
+        intro:
+          "Three versions of one video slot look the same to a player. Each pays back a " +
+          "different share of the money bet.",
+        choose: "Choose a version",
+        version: (returns: string) => `Pays back ${returns}`,
+        legend: {
+          paths: "Simulated players",
+          expected: "The average, by arithmetic",
+          start: "Where everyone starts",
+          others: "The other two versions, on average",
+        },
+        result: (bets: string, stake: string, loss: string) =>
+          `After ${bets} bets of ${stake}, the average player is down ${loss}.`,
+        arithmetic: (edge: string, bets: string, stake: string, loss: string) =>
+          `House edge ${edge} × ${bets} bets × ${stake} = ${loss}`,
+        ahead: (ahead: number, players: number, bets: string) =>
+          ahead === 0
+            ? `None of these ${players} simulated players is ahead after ${bets} bets.`
+            : `${ahead} of these ${players} simulated players ${ahead === 1 ? "is" : "are"} ` +
+              `ahead after ${bets} bets.`,
+        everAhead: (ever: number, players: number) =>
+          ever === players
+            ? `All ${players} were ahead at some point on the way.`
+            : `${ever} of the ${players} were ahead at some point on the way.`,
+        hook:
+          "Being ahead for a while is common. Over more bets, the edge catches up with " +
+          "almost everyone.",
+        hour: (bets: string, seconds: string) =>
+          `${bets} bets is about an hour on a video slot, at a spin every ${seconds} seconds.`,
+        // The one place the picture is simpler than the machine.
+        model: (stake: string) =>
+          `Each simulated bet wins ${stake} or loses ${stake}. A real slot pays in many sizes, ` +
+          "and only its average is modelled here.",
+        aheadMark: (ahead: number) => `${ahead} ahead`,
+        axisBets: (bets: string) => `${bets} bets`,
+        // The chart in words, for a reader who cannot see it.
+        alt: (version: string, result: string, ahead: string, everAhead: string) =>
+          `A chart of a slot that ${version.toLowerCase()}. ${result} ${ahead} ${everAhead}`,
+        table: {
+          version: "Version",
+          edge: "House edge",
+          average: (bets: string, stake: string) => `Average after ${bets} bets of ${stake}`,
+          everAhead: (players: number) => `Ahead at some point, of ${players} simulated players`,
+          ahead: (players: number, bets: string) =>
+            `Ahead after ${bets} bets, of ${players} simulated players`,
+          exact: (bets: string) => `Chance of being ahead after ${bets} bets, by arithmetic`,
+        },
+      },
+      // The near miss: a field of outcomes, in the shares the cited study used.
+      nearMiss: {
+        kicker: "A study from 2009",
+        title: "A near miss is a loss",
+        what: "What a near miss pays, and how people in a study rated it.",
+        // The study's own design (sources.clark): 60 spins, a win on 1 in 6,
+        // a near miss on 2 in 6, a clear miss on 3 in 6. A win paid £0.50 and
+        // nothing else paid. 40 volunteers rated the spins; 15 more were scanned.
+        spins: { win: 10, nearMiss: 20, miss: 30 },
+        winPays: 0.5,
+        volunteers: 40,
+        intro: (volunteers: string, spins: string) =>
+          `${volunteers} volunteers each played ${spins} spins of a simple slot game. The symbol ` +
+          "they needed stopped on the line, one step from it, or further away.",
+        legend: { win: "Win", nearMiss: "Near miss", miss: "Clear miss" },
+        where: { win: "On the line", nearMiss: "One step from the line", miss: "Further away" },
+        plural: { win: "wins", nearMiss: "near misses", miss: "clear misses" },
+        of: (count: string, total: string) => `${count} of ${total}`,
+        nothing: "nothing",
+        kind: (count: string, total: string, plural: string, paid: string) =>
+          `${count} of the ${total} spins were ${plural}. Each paid ${paid}.`,
+        // One spin, when a reader points at it: "Spin 14: Near miss. It paid nothing."
+        cellPaid: (cell: string, paid: string) => `${cell}. It paid ${paid}.`,
+        // The measured response. The paper reports each difference as a
+        // test, with no averages in its text, so a row gives a direction
+        // ("up", "down") and never a size.
+        after: "After a near miss, compared with a clear miss",
+        responses: [
+          {
+            what: "How pleased people said they were",
+            result: "Less",
+            direction: "down",
+            reported: "t(39) = −2.75, p = 0.009",
+          },
+          {
+            what: "How much they wanted to keep playing",
+            result: "More",
+            direction: "up",
+            reported: "t(39) = 2.66, p = 0.011",
+          },
+          {
+            what: "Activity in two brain areas that also respond to wins",
+            result: "More",
+            direction: "up",
+            reported: "15 more volunteers, in a brain scanner",
+          },
+        ],
+        ratingsNote:
+          "The two ratings are from spins where the volunteer chose the symbol. The paper " +
+          "reports each difference as a test, so the arrows show direction and not size.",
+        machines:
+          "Machines are built to show near misses. On one real reel, the top symbol stopped " +
+          "on the line 1 time in 72. It stopped next to the line 10 times in 72.",
+        debate:
+          "Whether near misses make people gamble for longer is still debated. A 2020 review " +
+          "found “inconsistent results and inconclusive evidence”.",
+        table: {
+          outcome: "Outcome",
+          where: "Where the symbol stopped",
+          spins: (total: string) => `Spins, of ${total}`,
+          paid: "Paid",
+          measure: "Measured",
+          direction: "After a near miss, compared with a clear miss",
+          reported: "As the paper reports it",
+        },
+        shares: (wins: string, nearMisses: string, misses: string, total: string) =>
+          `Of ${total} spins, ${wins} win, ${nearMisses} are near misses and ${misses} are ` +
+          "clear misses.",
+        pays: "A near miss pays exactly what a clear miss pays: nothing.",
+        cell: (index: number, kind: string) => `Spin ${index}: ${kind}`,
+      },
+      // Random rewards. The evidence compares wins that are common with wins
+      // that are rare, both at random. It does not show that random pay holds
+      // people longer than other kinds of random pay (the paper says studies
+      // comparing random-ratio with variable-ratio schedules "have not shown clear differences"), so the picture is the
+      // experiment's own two groups and `debate` says what is not known.
+      random: {
+        kicker: "An experiment from 2016",
+        title: "Rare, random wins kept people gambling for longer",
+        what: "Two groups, paid at random on most gambles or on few. Then the wins stopped.",
+        // The experiment's design (sources.james): 122 people, wins at
+        // random on 70% or 30% of gambles, then 50 gambles on which no win
+        // was possible. The picture's own choices: 50 simulated gambles
+        // before the wins stop, and a losing run of 5 as the thing to find.
+        rates: [0.7, 0.3],
+        people: 122,
+        after: 50,
+        before: 50,
+        run: 5,
+        intro: (people: string, high: string, low: string, after: string) =>
+          `${people} people played a simulated slot machine that paid at random. Some were paid ` +
+          `on ${high} of gambles, others on ${low}. Then, with no warning, it stopped paying ` +
+          `for ${after} gambles.`,
+        finding: (low: string, after: string) =>
+          `The people paid on ${low} of gambles chose to gamble on more of those ${after}.`,
+        reason: "A common explanation, not tested in this experiment: when wins are rare, a run of losses looks like normal play.",
+        paidOn: (rate: string) => `Paid on ${rate} of gambles`,
+        zones: {
+          before: (gambles: string) => `${gambles} gambles while the machine pays`,
+          after: (gambles: string) => `${gambles} gambles after the wins stop`,
+        },
+        legend: {
+          win: "A win",
+          loss: "No win",
+          run: (run: string) => `${run} or more losses in a row`,
+        },
+        // The figure over each row, and its arithmetic in one line.
+        runChance: (run: string) => `Chance that ${run} gambles in a row all lose`,
+        oneIn: (times: string) => `1 in ${times}`,
+        arithmetic: (lose: string, run: number, chance: string) =>
+          `${Array.from({ length: run }, () => lose).join(" × ")} = ${chance}`,
+        measured: {
+          label: "In the experiment",
+          high: "Stopped gambling sooner",
+          low: "Kept gambling for longer",
+        },
+        // One row in words, for a reader who cannot see it.
+        alt: (paidOn: string, wins: string, before: string, runs: number, run: string, after: string) =>
+          `${paidOn}: ${wins} wins in ${before} simulated gambles, with ` +
+          (runs === 0
+            ? `no run of ${run} or more losses`
+            : runs === 1
+              ? `1 run of ${run} or more losses`
+              : `${runs} runs of ${run} or more losses`) +
+          `. Then ${after} gambles with no win.`,
+        simulated:
+          "The dots are a simulation of the experiment's design, not its data. The paper " +
+          "gives its group averages only as a chart.",
+        debate:
+          "Whether random pay holds people longer than other kinds of random pay is less clear. " +
+          "Studies comparing random-ratio with variable-ratio schedules “have not shown clear differences”, the same authors write.",
+        table: {
+          group: "Group",
+          lose: "Chance that one gamble loses",
+          run: (run: string) => `Chance that ${run} in a row all lose`,
+          oneIn: "About 1 time in",
+          runs: (run: string, before: string) =>
+            `Runs of ${run} or more losses in the ${before} simulated gambles`,
+          measured: "In the experiment, after the wins stopped",
+        },
+      },
+      // Optional fourth: a "win" smaller than the stake.
+      lossWin: {
+        title: "A win that is a loss",
+        what: "A spin that pays back less than it cost.",
+        legend: { staked: "Staked", returned: "Returned" },
+        result: (staked: string, returned: string, lost: string) =>
+          `This spin returns ${returned} on a stake of ${staked}. The player is down ${lost}.`,
+      },
+    },
+
+    // The four new guides, beside the explainers. Each guide's own title and
+    // one-line takeaway come from the guide; this introduces the set.
+    guidesTitle: "Guides about gambling, with sources",
+    guidesIntro:
+      "Four guides: what gambling costs, how it works on the brain, why so much now works " +
+      "like gambling, and what researchers in Canada found when a bottle refund became a lottery.",
+    guideCta: "Read the guide",
+    // The order the four are listed in (their slugs under /articles): what it
+    // costs, how it works on the brain, where else it turns up, the Canadian
+    // test. A guide of the same topic that is not named here follows them.
+    guideOrder: [
+      "why-gambling-is-bad",
+      "how-gambling-hacks-the-brain",
+      "why-everything-is-gambling",
+      "bottle-deposit-lottery-canada",
+    ],
+  },
+
+  // ----- stop gambling ----------------------------------------------------------
+  // Five short lines, set large: each is true, none shames, and the last is
+  // the way out. `more` is one plain sentence under a line, where there is room.
+  stop: {
+    label: "Stop gambling",
+    // "5 things to know before the next bet": the count is the lines' own.
+    title: (count: number) => `${count} things to know before the next bet`,
+    lines: [
+      {
+        line: "The house always takes its cut.",
+        more:
+          "Every bet is priced so the operator keeps a share. Over time, that share is what " +
+          "players lose.",
+      },
+      {
+        line: "A near miss is a loss.",
+        more: "It pays the same as any other loss: nothing. It only looks closer.",
+      },
+      {
+        line: "Winning it back is a wish, not a plan.",
+        more: "The next bet carries the same edge as the last. A loss does not make a win due.",
+      },
+      {
+        line: "Getting hooked is not weakness.",
+        more:
+          "Many gambling products are designed to keep people playing. Getting caught says " +
+          "nothing about your character.",
+      },
+      {
+        line: "You can stop, and you do not have to do it alone.",
+        more: "Free, confidential help is run by people who do this every day.",
+      },
+    ],
+    helpCta: "Get free help",
+    helpHref: "/help",
+    guideCta: "Read how to stop gambling",
+    guide: "how-to-stop-gambling",
+  },
+
+  // ----- this month's ranking -----------------------------------------------------
+  // Over the Standings table: what the rank counts, in one sentence.
+  ranking: {
+    title: "This month's ranking",
+    counts:
+      "The rank counts the points each player gained on predictions settled this month, " +
+      "and how much they staked to gain them.",
+    note: "Nobody is named, and there are no prizes.",
+    // Under the table on a phone or a tablet, when more than five are ranked
+    // (the front page lists five there, so the section keeps to its screen).
+    firstFive: "A small screen shows the first five.",
+  },
+
+  // ----- the ask ------------------------------------------------------------------
+  // Inside the page, never a pop-up: near the end of the front page, at the
+  // end of a guide and after a confirmed prediction (the compact lines).
+  ask: {
+    title: "Do you like what we do?",
+    body:
+      `${APP_NAME} carries no adverts and takes no gambling money. It grows when one person ` +
+      "tells another.",
+    // The share button, where the browser can share; otherwise the copy button.
+    share: "Tell others about us",
+    copy: "Copy the link",
+    // Said quietly beside the button, and announced to a screen reader.
+    shared: "Thank you for telling others.",
+    copied: "Link copied. Paste it in a message to share it.",
+    copyFailed: "The link could not be copied. Copy the address from your browser's bar instead.",
+    // What a share carries, with the site's address.
+    shareTitle: `${APP_NAME}: we love predicting, we hate gambling`,
+    shareText: "Predict real questions with free points that can never be cashed out.",
+    // The donation: shown only when DONATE_URL is set.
+    donate: DONATE_LABEL,
+    donatePays: DONATE_PAYS,
+    donateNote: "Opens Stripe's secure payment page.",
+    // The compact variant: one line, then the same two buttons.
+    compactLine: "Tell others about us, or buy me a coffee.",
+    compactLineShareOnly: "Tell others about us.",
+  },
+
+  // ----- about me -------------------------------------------------------------------
+  // The owner's words, in the first person, from the facts they gave and
+  // nothing else. Clouds and cycling are one light touch.
+  about: {
+    title: "About me",
+    name: "Sina Dehesh",
+    photoAlt: "Sina Dehesh in sunglasses, both fists raised, under a blue sky with big white clouds.",
+    body: [
+      "I'm Sina Dehesh, a behavioural scientist based in Milan.",
+      "In 2018 I was a volunteer researcher at the Salami Rehabilitation Center in Shiraz, " +
+        "Iran. From January to September I worked with people in treatment for " +
+        "methamphetamine and heroin addiction, and carried out 200 interviews.",
+      "That is why I care about addiction. I see betting on everything as a new kind of " +
+        `addiction, so I built ${APP_NAME} to keep the predicting and leave the gambling out.`,
+      "I also love clouds and cycling. One of the two became an app.",
+    ],
+    linksTitle: "More of my work",
+    linksIntro: "Two Android app locks that teach you something instead of saying no, and my website.",
+    links: [
+      {
+        label: "ShroomLock",
+        note: "Name a mushroom before a distracting app opens.",
+        href: "https://play.google.com/store/apps/details?id=com.shroomlock.app",
+      },
+      {
+        label: "CloudLock",
+        note: "The same idea, with clouds.",
+        href: "https://play.google.com/store/apps/details?id=com.cloudlock.app",
+      },
+      {
+        label: "sinadehesh.com",
+        note: "My website.",
+        href: "https://sinadehesh.com",
+      },
+    ],
+  },
+};
+
+/**
+ * The four round 2 guides as a group of their own, if the guides index gives
+ * them one (the three topics in `articlesPage.topics` stay as they are).
+ */
+export const gamblingGuides = {
+  title: "What gambling does",
+  blurb: "What it costs, how it works on the brain, and where else it now turns up.",
 };
