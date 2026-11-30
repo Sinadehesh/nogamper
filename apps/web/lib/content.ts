@@ -2073,8 +2073,16 @@ export const home = {
   ask: {
     title: "Do you like what we do?",
     body:
-      `${APP_NAME} carries no adverts and takes no gambling money. It grows when one person ` +
-      "tells another.",
+      `${APP_NAME} is free, has no adverts and takes no money from gambling companies. ` +
+      "It is kept going by one person, and by people like you.",
+    // The three things a coffee keeps true, set as a list under the heading.
+    reasons: [
+      "You keep a free place to predict that will never sell you a bet.",
+      "You keep it free of adverts and of money from betting companies.",
+      "You pay for the servers that read the live market chances every minute.",
+      "You help someone who wants the thrill of calling it, without the gambling.",
+    ],
+    donateLead: "Every coffee keeps Middlemost free for everyone. Thank you.",
     // The share button, where the browser can share; otherwise the copy button.
     share: "Tell others about us",
     copy: "Copy the link",
@@ -2097,6 +2105,44 @@ export const home = {
   // ----- about me -------------------------------------------------------------------
   // The owner's words, in the first person, from the facts they gave and
   // nothing else. Clouds and cycling are one light touch.
+  // ----- the words on this site, explained --------------------------------
+  terms: {
+    title: "The words, explained",
+    lede: "Six words you will see everywhere on Middlemost, each with an example.",
+    items: [
+      {
+        term: "Question",
+        meaning: "Something real that has not happened yet, with a yes or no answer.",
+        example: "Will Bitcoin dip to $55,000 in November?",
+      },
+      {
+        term: "Chance",
+        meaning: "How likely people trading on a real market think yes is, out of 100.",
+        example: "62% means they expect yes about 62 times in 100.",
+      },
+      {
+        term: "Points",
+        meaning: "What you predict with. You get 1,000 free and 200 more each day. They can never be bought for an edge or cashed out.",
+        example: "Points have no money value at all.",
+      },
+      {
+        term: "Pick",
+        meaning: "Your answer to one question: yes or no.",
+        example: "Yes at 62%.",
+      },
+      {
+        term: "Slip",
+        meaning: "Your picks together with the points you put on them. Up to 5 picks, and every one must be right for the slip to pay.",
+        example: "2 picks, 100 points.",
+      },
+      {
+        term: "Pays",
+        meaning: "What a slip gives back if it is right: the points times 1 divided by the chance. Nothing is taken off.",
+        example: "100 points on 62% pays 161.",
+      },
+    ],
+  },
+
   about: {
     title: "About me",
     name: "Sina Dehesh",
@@ -2108,8 +2154,17 @@ export const home = {
         "methamphetamine and heroin addiction, and carried out 200 interviews.",
       "That is why I care about addiction. I see betting on everything as a new kind of " +
         `addiction, so I built ${APP_NAME} to keep the predicting and leave the gambling out.`,
+      "Why I love predicting: it is a skill you can train. Chicken sexers learn to tell a " +
+        "day-old chick's sex at a glance, not from a rule but from thousands of tries, each " +
+        "followed by the right answer. Predicting works the same way. You say a number, the world " +
+        "answers, and slowly your fast gut and your slow reasoning learn to agree. That is how " +
+        "I got better at seeing how complicated things really work, and why I wanted a place to " +
+        "practise it without money on the line.",
       "I also love clouds and cycling. One of the two became an app.",
+      "I am open to work. If you would like to work with me, write to me through sinadehesh.com.",
     ],
+    readGuide: "Read the guide: what chicken sexers teach us about predicting",
+    readGuideHref: "/articles/chicken-sexing-and-thinking-fast-and-slow",
     linksTitle: "More of my work",
     linksIntro: "Two Android app locks that teach you something instead of saying no, and my website.",
     links: [

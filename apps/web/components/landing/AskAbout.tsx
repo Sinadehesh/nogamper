@@ -33,6 +33,11 @@ export function About() {
               {paragraph}
             </p>
           ))}
+          <p className="lp-me__guide">
+            <a className="link" href={about.readGuideHref}>
+              {about.readGuide}
+            </a>
+          </p>
           <p className="lp-me__more-title">{about.linksIntro}</p>
           <ul className="lp-me__links">
             {about.links.map((link) => (

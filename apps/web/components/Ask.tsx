@@ -81,7 +81,7 @@ export function Ask({
   const coffee = donations ? (
     <a
       href={donateUrl}
-      className={variant === "full" ? "btn btn--primary" : "btn btn--secondary"}
+      className="btn btn--coffee"
       rel="noopener noreferrer"
       target="_blank"
     >
@@ -114,17 +114,18 @@ export function Ask({
         {ask.title}
       </Heading>
       <p className="ask__body">{ask.body}</p>
+      <ul className="ask__reasons">
+        {ask.reasons.map((reason) => (
+          <li key={reason}>{reason}</li>
+        ))}
+      </ul>
+      {donations ? <p className="ask__lead">{ask.donateLead}</p> : null}
       <div className="ask__actions">
         {coffee}
         {shareButton}
       </div>
       {live}
-      {donations ? (
-        <>
-          <p className="ask__pays">{ask.donatePays}</p>
-          <p className="ask__fine">{ask.donateNote}</p>
-        </>
-      ) : null}
+      {donations ? <p className="ask__fine">{ask.donateNote}</p> : null}
     </section>
   );
 }
