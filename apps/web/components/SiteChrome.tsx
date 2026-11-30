@@ -212,6 +212,11 @@ function NavActions({ quiet }: { quiet: boolean }) {
   return (
     <div className="nav__actions" id="site-nav-actions">
       {signIn("bar")}
+      {quiet ? null : (
+        <Link className="btn btn--coffee nav__coffee" href="/support" prefetch={false}>
+          {t.navCoffee}
+        </Link>
+      )}
       {quiet ? null : <MainAction />}
       {signIn("sheet")}
     </div>

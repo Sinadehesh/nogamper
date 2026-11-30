@@ -1017,3 +1017,17 @@
     animation-duration: 0s;
   }
 }
+
+/* ---- Donations: a warm, happy colour of their own ------------------------- */
+.btn.btn--coffee {
+  background: #ffc83d !important;
+  color: #3a2300 !important;
+  border-color: transparent !important;
+  font-weight: 600;
+  box-shadow: 0 8px 22px -10px rgb(255 170 0 / 0.75);
+}
+.btn.btn--coffee::before { content: "\2615\00a0"; }
+.btn.btn--coffee:hover, .btn.btn--coffee:focus-visible { background: #ffb703 !important; transform: translateY(-1px); }
+.nav__coffee { margin-right: 8px; }
+@media (max-width: 1100px) { .nav__actions .nav__coffee { display: none; } }
+.lp-me__guide { margin: 8px 0 0; font-size: 18px; }

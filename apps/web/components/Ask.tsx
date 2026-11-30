@@ -81,7 +81,7 @@ export function Ask({
   const coffee = donations ? (
     <a
       href={donateUrl}
-      className={variant === "full" ? "btn btn--primary" : "btn btn--secondary"}
+      className="btn btn--coffee"
       rel="noopener noreferrer"
       target="_blank"
     >

@@ -58,6 +58,7 @@ export const t = {
   notOpenLink: "Read the guides",
   navAbout: "How it works",
   navHelp: "Worried about gambling?",
+  navCoffee: "Buy me a coffee",
   navSignIn: "Sign in",
   navSignUp: "Create account",
   navAdmin: "Admin",

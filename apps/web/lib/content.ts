@@ -2077,11 +2077,12 @@ export const home = {
       "It is kept going by one person, and by people like you.",
     // The three things a coffee keeps true, set as a list under the heading.
     reasons: [
-      "No adverts, ever, and no money from betting companies.",
-      "Free for everyone: every point stays free, nothing to buy to play.",
-      "The servers that read the live market prices every minute.",
+      "You keep a free place to predict that will never sell you a bet.",
+      "You keep it free of adverts and of money from betting companies.",
+      "You pay for the servers that read the live market chances every minute.",
+      "You help someone who wants the thrill of calling it, without the gambling.",
     ],
-    donateLead: "One coffee keeps it going.",
+    donateLead: "Every coffee keeps Middlemost free for everyone. Thank you.",
     // The share button, where the browser can share; otherwise the copy button.
     share: "Tell others about us",
     copy: "Copy the link",
@@ -2153,8 +2154,17 @@ export const home = {
         "methamphetamine and heroin addiction, and carried out 200 interviews.",
       "That is why I care about addiction. I see betting on everything as a new kind of " +
         `addiction, so I built ${APP_NAME} to keep the predicting and leave the gambling out.`,
+      "Why I love predicting: it is a skill you can train. Chicken sexers learn to tell a " +
+        "day-old chick's sex at a glance, not from a rule but from thousands of tries, each " +
+        "followed by the right answer. Predicting works the same way. You say a number, the world " +
+        "answers, and slowly your fast gut and your slow reasoning learn to agree. That is how " +
+        "I got better at seeing how complicated things really work, and why I wanted a place to " +
+        "practise it without money on the line.",
       "I also love clouds and cycling. One of the two became an app.",
+      "I am open to work. If you would like to work with me, write to me through sinadehesh.com.",
     ],
+    readGuide: "Read the guide: what chicken sexers teach us about predicting",
+    readGuideHref: "/articles/chicken-sexing-and-thinking-fast-and-slow",
     linksTitle: "More of my work",
     linksIntro: "Two Android app locks that teach you something instead of saying no, and my website.",
     links: [
