@@ -2073,8 +2073,15 @@ export const home = {
   ask: {
     title: "Do you like what we do?",
     body:
-      `${APP_NAME} carries no adverts and takes no gambling money. It grows when one person ` +
-      "tells another.",
+      `${APP_NAME} is free, has no adverts and takes no money from gambling companies. ` +
+      "It is kept going by one person, and by people like you.",
+    // The three things a coffee keeps true, set as a list under the heading.
+    reasons: [
+      "No adverts, ever, and no money from betting companies.",
+      "Free for everyone: every point stays free, nothing to buy to play.",
+      "The servers that read the live market prices every minute.",
+    ],
+    donateLead: "One coffee keeps it going.",
     // The share button, where the browser can share; otherwise the copy button.
     share: "Tell others about us",
     copy: "Copy the link",
@@ -2097,6 +2104,44 @@ export const home = {
   // ----- about me -------------------------------------------------------------------
   // The owner's words, in the first person, from the facts they gave and
   // nothing else. Clouds and cycling are one light touch.
+  // ----- the words on this site, explained --------------------------------
+  terms: {
+    title: "The words, explained",
+    lede: "Six words you will see everywhere on Middlemost, each with an example.",
+    items: [
+      {
+        term: "Question",
+        meaning: "Something real that has not happened yet, with a yes or no answer.",
+        example: "Will Bitcoin dip to $55,000 in November?",
+      },
+      {
+        term: "Chance",
+        meaning: "How likely people trading on a real market think yes is, out of 100.",
+        example: "62% means they expect yes about 62 times in 100.",
+      },
+      {
+        term: "Points",
+        meaning: "What you predict with. You get 1,000 free and 200 more each day. They can never be bought for an edge or cashed out.",
+        example: "Points have no money value at all.",
+      },
+      {
+        term: "Pick",
+        meaning: "Your answer to one question: yes or no.",
+        example: "Yes at 62%.",
+      },
+      {
+        term: "Slip",
+        meaning: "Your picks together with the points you put on them. Up to 5 picks, and every one must be right for the slip to pay.",
+        example: "2 picks, 100 points.",
+      },
+      {
+        term: "Pays",
+        meaning: "What a slip gives back if it is right: the points times 1 divided by the chance. Nothing is taken off.",
+        example: "100 points on 62% pays 161.",
+      },
+    ],
+  },
+
   about: {
     title: "About me",
     name: "Sina Dehesh",

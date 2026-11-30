@@ -14,6 +14,7 @@ import { Margin } from "@/components/landing/Margin";
 import { Moved } from "@/components/landing/Moved";
 import { Ranking } from "@/components/landing/Ranking";
 import { Stop } from "@/components/landing/Stop";
+import { Terms } from "@/components/landing/Terms";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { landing } from "@/lib/content";
 import { organizationLd, pageMetadata, websiteLd } from "@/lib/seo";
@@ -65,6 +66,7 @@ export default async function LandingPage() {
       <main id="main">
         <Hero rules={data.rules} hero={data.hero} />
         <GameSteps rules={data.rules} step={data.step} others={data.others} asOf={asOf} />
+        <Terms />
         <Moved
           moved={data.moved}
           asOf={asOf}
