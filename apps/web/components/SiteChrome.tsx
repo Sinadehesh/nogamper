@@ -113,8 +113,9 @@ export function MainAction({
 // The header
 // ---------------------------------------------------------------------------
 
-// `wide`: only in the bar from 1280px (and always in the phone's sheet). A
-// small laptop's bar holds the other words, the logo and the button.
+// `wide`: only in the bar from 1440px (and always in the phone's sheet). A
+// laptop's bar holds the other words, the logo and the buttons; the widths
+// are measured in app/globals.css, beside the rule that hides these.
 type Item = { id: string; href: string; label: string; panel?: boolean; wide?: boolean };
 
 const ITEMS: Item[] = [

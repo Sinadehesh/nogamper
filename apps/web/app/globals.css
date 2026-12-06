@@ -320,11 +320,47 @@
     }
   }
 
-  /* A small laptop's bar (1024 to 1279) holds the logo, five words and the
-     button, not six words and Sign in too: Mission and Sign in step out of it
-     there (data-wide-only). Both stay in the footer and the phone's sheet,
-     and the button's page asks a signed-out visitor to sign in anyway. */
-  @media (min-width: 1024px) and (max-width: 1279px) {
+  /* The bar's room, measured. The logo, six words, Sign in, the coffee
+     button and the main button need about 1,225px even with the words set
+     close, and the bar is never wider than 1,280px (narrower below 1440). So
+     the words sit as close at every width as a small laptop's always did,
+     and what does not fit steps out of the bar in order, each step keeping
+     at least 24px spare so nothing ever runs into the button beside it:
+       1024 to 1259: the logo, five words and the main button;
+       1260 to 1439: the coffee button joins them (see "Donations" below);
+       1440 and up:  Mission and Sign in too (data-wide-only).
+     Whatever steps out stays in the footer and the phone's sheet, and the
+     main button's page asks a signed-out visitor to sign in anyway. The
+     game's own bar is left alone: it has no data-driver. */
+  @media (min-width: 1024px) {
+    .nav[data-driver="react"] .nav__bar {
+      gap: var(--s-6);
+    }
+    .nav[data-driver="react"] .nav__links {
+      gap: 0;
+    }
+    .nav[data-driver="react"] .nav__link {
+      padding: 0 var(--s-2);
+    }
+    .nav[data-driver="react"] .nav__link::before,
+    .nav[data-driver="react"] .nav__link[aria-current="page"]::after {
+      left: var(--s-2);
+      right: var(--s-2);
+    }
+  }
+  /* An iPad held sideways (1024px) would keep only 8px spare at that gap;
+     24px between the logo, the words and the button gives it 24px. */
+  @media (min-width: 1024px) and (max-width: 1099px) {
+    .nav[data-driver="react"] .nav__bar {
+      gap: var(--s-5);
+    }
+  }
+  @media (min-width: 1440px) {
+    .nav[data-driver="react"] .nav__bar {
+      gap: var(--s-7);
+    }
+  }
+  @media (min-width: 1024px) and (max-width: 1439px) {
     .nav [data-wide-only] {
       display: none;
     }
@@ -1029,5 +1065,6 @@
 .btn.btn--coffee::before { content: "\2615\00a0"; }
 .btn.btn--coffee:hover, .btn.btn--coffee:focus-visible { background: #ffb703 !important; transform: translateY(-1px); }
 .nav__coffee { margin-right: 8px; }
-@media (max-width: 1100px) { .nav__actions .nav__coffee { display: none; } }
+/* Only in a bar with room for it (from 1260px; the header's notes above). */
+@media (max-width: 1259px) { .nav__actions .nav__coffee { display: none; } }
 .lp-me__guide { margin: 8px 0 0; font-size: 18px; }
